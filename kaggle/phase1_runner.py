@@ -18,7 +18,12 @@ def save(name, data):
 def sample(number=0, width=1200, height=900, value=None):
     im = Image.new('RGB', (width, height), 'white')
     draw = ImageDraw.Draw(im)
-    font = ImageFont.truetype('DejaVuSans.ttf', max(18, width // 40))
+    font_size = max(18, width // 40)
+    try:
+        font = ImageFont.truetype('DejaVuSans.ttf', font_size)
+    except OSError:
+        # Kaggle images may omit system fonts. Pillow ships a scalable default.
+        font = ImageFont.load_default(size=font_size)
     draw.text((40, 40), 'FICTIONAL COLLEGE - UG HOSTEL FEE', fill='black', font=font)
     values = [['Fee (INR)', 'Plan A', 'Plan B'], ['Hostel rent', value or str(12000 + number),
                str(15000 + number)], ['Deposit', '5000', '5000']]
