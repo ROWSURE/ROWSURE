@@ -1,8 +1,10 @@
 import pytest
 from pydantic import ValidationError
+import json
+from pathlib import Path
 
 from rowsure.amounts import campus_fee, generic_lookup
-from rowsure.contracts import RECORD_TYPES, Decision, Read, Request, Witness
+from rowsure.contracts import RECORD_TYPES, Decision, Evidence, Read, Request, Witness
 from rowsure.fakes import load_case
 
 
@@ -41,5 +43,25 @@ def test_amount_grammar():
 
 
 def test_ocr_engines():
-    from pathlib import Path
     assert Witness.model_validate_json(Path('fixtures/tesserocr_witness.json').read_text()).engine == 'tesserocr'
+
+
+def test_frozen_schema_exports_and_optional_fields():
+    for model in RECORD_TYPES:
+        exported = json.loads(Path(f'schemas/{model.__name__.lower()}.json').read_text(encoding='utf-8'))
+        assert exported == model.model_json_schema()
+    case = load_case('common')
+    read = case['read']
+    read.update(token_scores=[{'token_id': 12, 'probability': .9, 'char_start': 0, 'char_end': 1}],
+                marks=['blur'], table_html='<table></table>', native_abstain=False,
+                fence_stripped=True, hit_cap=False, n_out_tokens=1)
+    read['cells'][0].update(scale_text='INR', sign='positive')
+    assert Read.model_validate(read).token_scores[0].probability == .9
+    witness = case['witness']
+    witness.update(model_sha256='a'*64, raw_text='12,000', confidence=.9)
+    witness['tables'][0]['flags'] = ['EDGE']
+    assert Witness.model_validate(witness).tables[0].flags == ['EDGE']
+    evidence = case['evidence']
+    evidence.update(closure_reasons=['all slots present'], second_value='12,000', readings_agree=True,
+                    value_min_prob=.9, marks=['blur'])
+    assert Evidence.model_validate(evidence).readings_agree

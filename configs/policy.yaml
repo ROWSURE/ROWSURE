@@ -1,5 +1,5 @@
 allow_common: true
-contract_status: proposed
+contract_status: frozen
 common_arms: [S, F]
 generic_borderless:
   S: aligned_row_and_heading

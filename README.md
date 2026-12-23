@@ -15,7 +15,7 @@ uv run --no-project python scripts/smoke.py
 uv run --no-project python evaluate.py --mode replay --config configs/experiments.yaml --split smoke --seed 7301
 ```
 
-The smoke demo writes `private/phase1/smoke.html` (open it in a browser). It uses explicit synthetic fixtures and exercises the record interfaces, pure gate, HTML decision and evaluation counts. These counts are for software sanity only. Real image reconciliation, layout closure and blind evaluation are future phases.
+The smoke demo writes `private/phase1/smoke.html` (open it in a browser). It uses explicit synthetic fixtures and exercises the record interfaces, pure gate, HTML decision and evaluation counts. These counts are for software sanity only. Real image reconciliation, layout closure and blind evaluation are future phases. See [Phase 1 verification](docs/phase1.md) for the reproducibility steps and OCR comparison.
 
 ### OCR
 
@@ -31,7 +31,7 @@ With Microsoft Edge installed, run `python generator/pilot.py` using the CPU env
 
 ## Contract changes
 
-`src/rowsure/contracts.py` is the source for JSON schemas in `schemas/`. Regenerate fixture schemas with `python scripts/build_fixtures.py` after an approved contract change. Review all contract changes with the team. Phase 1 rules are proposed until the contract approval is recorded and tagged.
+`src/rowsure/contracts.py` is the source for JSON schemas in `schemas/`. The `contracts-v1` tag identifies the Phase 1 interface snapshot. Regenerate fixture schemas with `python scripts/build_fixtures.py` after an approved contract change. Review all contract changes with the team.
 
 ## License
 
