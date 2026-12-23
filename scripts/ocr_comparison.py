@@ -65,12 +65,9 @@ def normalize(text):
     return unicodedata.normalize('NFC',text).strip()
 
 
-def main():
+def compare_samples(samples, records, out, tessdata):
     import tesserocr
-    out=ROOT/'private/phase1/ocr_comparison'
-    samples=out/'samples'
-    records=build_samples(samples)
-    tesseract={lang:tesserocr.PyTessBaseAPI(path=str(ROOT/'private/tessdata'),lang=lang,
+    tesseract={lang:tesserocr.PyTessBaseAPI(path=str(tessdata),lang=lang,
                     psm=tesserocr.PSM.SINGLE_LINE) for lang in ('eng','hin')}
     for rec in records:
         with Image.open(samples/rec['file']) as image:
@@ -110,6 +107,13 @@ def main():
     print(json.dumps(report,indent=2))
     for api in tesseract.values():
         api.End()
+
+
+def main():
+    out=ROOT/'private/phase1/ocr_comparison'
+    samples=out/'samples'
+    records=build_samples(samples)
+    compare_samples(samples, records, out, ROOT/'private/tessdata')
 
 
 if __name__=='__main__':

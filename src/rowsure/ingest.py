@@ -24,6 +24,8 @@ def _worker(data, index, dpi, path, conn):
         if data.startswith(b'%PDF-'):
             import pypdfium2 as pdfium
             doc = pdfium.PdfDocument(data)
+            if pdfium.raw.FPDF_GetSecurityHandlerRevision(doc) >= 0:
+                raise ValueError('encrypted PDF')
             if len(doc) > MAX_PAGES or index >= len(doc):
                 raise ValueError('page count or page index exceeds limit')
             page = doc[index]
@@ -31,17 +33,32 @@ def _worker(data, index, dpi, path, conn):
             width, height = page.get_size()
             if (width * scale + 1) * (height * scale + 1) > MAX_PIXELS:
                 raise ValueError('pixel limit exceeded')
-            image = page.render(scale=scale).to_pil().convert('RGB')
+            bitmap = page.render(scale=scale)
+            image = bitmap.to_pil().convert('RGB')
+            conv = bitmap.get_posconv(page)
+            x0,y0 = conv.to_page(0,0)
+            x1,y1 = conv.to_page(image.width,0)
+            x2,y2 = conv.to_page(0,image.height)
+            a,b = (x1-x0)/image.width,(y1-y0)/image.width
+            c,d = (x2-x0)/image.height,(y2-y0)/image.height
+            determinant = a*d-b*c
+            a,b,c,d = d/determinant,-b/determinant,-c/determinant,a/determinant
+            transform = [a,b,c,d,-a*x0-c*y0,-b*x0-d*y0]
+            bitmap.close()
             doc.close()
-            transform = [scale, 0.0, 0.0, -scale, 0.0, float(image.height)]
         else:
             if index != 0:
                 raise ValueError('image has only one page')
             with Image.open(io.BytesIO(data), formats=['PNG', 'JPEG']) as source:
                 if source.width * source.height > MAX_PIXELS:
                     raise ValueError('pixel limit exceeded')
+                width,height=source.size
+                orientation=source.getexif().get(274,1)
                 image = ImageOps.exif_transpose(source).convert('RGB')
-            transform = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+            matrices = {1:[1,0,0,1,0,0],2:[-1,0,0,1,width,0],3:[-1,0,0,-1,width,height],
+                        4:[1,0,0,-1,0,height],5:[0,1,1,0,0,0],6:[0,1,-1,0,height,0],
+                        7:[0,-1,-1,0,height,width],8:[0,-1,1,0,0,width]}
+            transform = [float(n) for n in matrices.get(orientation,matrices[1])]
         image.save(path, format='PNG')
         conn.send((image.width, image.height, transform))
     except Exception as exc:

@@ -24,6 +24,7 @@ def test_hash_repeat_and_rotation(tmp_path):
     second=render(data,0,output_dir=tmp_path)
     assert isinstance(first, Page) and first.page_hash == second.page_hash
     assert (first.width, first.height)==(100,300)
+    assert first.transform == [0.,1.,-1.,0.,100.,0.]
 
 
 def test_bad_inputs(tmp_path):
@@ -38,3 +39,10 @@ def test_multi_page(tmp_path):
     image.save(out,format='PDF',save_all=True,append_images=[image])
     assert isinstance(render(out.getvalue(),1,output_dir=tmp_path),Page)
     assert isinstance(render(out.getvalue(),2,output_dir=tmp_path),Fault)
+
+
+def test_clipped_image_keeps_visible_extent(tmp_path):
+    out=io.BytesIO()
+    Image.new('RGB',(300,150),'white').crop((0,0,199,150)).save(out,format='PNG')
+    page=render(out.getvalue(),0,output_dir=tmp_path)
+    assert isinstance(page,Page) and (page.width,page.height)==(199,150)
