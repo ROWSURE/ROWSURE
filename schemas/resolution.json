@@ -1,0 +1,81 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "page_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Page Hash",
+      "type": "string"
+    },
+    "arm": {
+      "enum": [
+        "B0",
+        "B1",
+        "O",
+        "S",
+        "U",
+        "I",
+        "F",
+        "G"
+      ],
+      "title": "Arm",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "decision_id": {
+      "minLength": 1,
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "manual",
+        "unresolved"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "expected_version": {
+      "minimum": 0,
+      "title": "Expected Version",
+      "type": "integer"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "run_id",
+    "page_hash",
+    "arm",
+    "request_id",
+    "decision_id",
+    "action",
+    "expected_version",
+    "value"
+  ],
+  "title": "Resolution",
+  "type": "object"
+}

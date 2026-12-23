@@ -1,0 +1,6 @@
+﻿# Kaggle Phase 1 pinned overlay. Preserve the platform CUDA PyTorch/torchvision.
+# The notebook saves the exact runtime package versions in environment.json.
+transformers==4.57.6
+accelerate==1.16.0
+einops==0.8.2
+huggingface-hub==0.36.2

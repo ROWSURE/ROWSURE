@@ -1,0 +1,13 @@
+{
+  "configuration_patram15.py": "c1dd6bd386711cd6ffc7f1fe21400a072ce25dbd7759de5b7ae4dbf37191ed6d",
+  "image_processing_patram15.py": "0593eae724a3249930e8d4b4fdbd8ef4cf76b6177253effecbf8e332f1ca1504",
+  "modeling_patram15.py": "c5b8fcd7c7a8b39085ae2f905bef717e10a7544b39d65aa56c171375462c8275",
+  "processing_patram15.py": "7792b35d2221507eae224695cd16426b888aac3a8ee8243eb4c76865b0550265",
+  "video_processing_patram15.py": "86260ac3f3f03aa0ceed601f06ec64b9fc572804b83c76b7f2d5eef3c1958609",
+  "vision_ops_patram15.py": "ca428a5da4781b1cbf53b54857d738c612d35acd47bc43dbb0d96da4b63d5d08",
+  "examples/hf_examples.py": "3875523c1b4a6c8079a8d239edecc173348cc5f313c0787da0fabab66f1d9322",
+  "examples/inference_hf.py": "2ec88bbb80f2c056e6df17e41fc2b2d9894f2206817988fb007892d50788a8e1",
+  "examples/vllm_examples.py": "1f6a5f10190c6411b355e669214f792a18cec9d8d4ddbf859d57a03928c68ac7",
+  "vllm_patch/patram15_vllm0.30.0_patched.py": "3367bcfbeb323baabc40b0da9e2c4cb170792a052137ee6784d497dc06cd4274",
+  "vllm_patch/register_arch.py": "786fee5d30057b8dcfdf4cfa0ef676af74034f5633022454a82b742fba8fc56e"
+}

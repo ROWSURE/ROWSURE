@@ -1,0 +1,8 @@
+transformers==4.57.6
+accelerate
+einops
+huggingface_hub
+pillow
+pydantic>=2,<3
+pyyaml
+# Keep Kaggle's compatible CUDA PyTorch and torchvision builds; record actual versions.

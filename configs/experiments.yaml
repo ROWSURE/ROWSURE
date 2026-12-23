@@ -1,0 +1,7 @@
+seed: 7301
+model: bharatgenai/Patram1.5-7B
+revision: 02bef1fe7f87ee19288aacca852a7314567e3d96
+precision: fp16
+arms: [B0, B1, O, S, U, I, F, G]
+splits:
+  smoke: [common, specific, row, question, fault, absent, need_column, nit_b5]

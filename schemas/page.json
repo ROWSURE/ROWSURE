@@ -1,0 +1,94 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "page_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Page Hash",
+      "type": "string"
+    },
+    "arm": {
+      "enum": [
+        "B0",
+        "B1",
+        "O",
+        "S",
+        "U",
+        "I",
+        "F",
+        "G"
+      ],
+      "title": "Arm",
+      "type": "string"
+    },
+    "page_id": {
+      "minLength": 1,
+      "title": "Page Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "page_index": {
+      "minimum": 0,
+      "title": "Page Index",
+      "type": "integer"
+    },
+    "image_path": {
+      "minLength": 1,
+      "title": "Image Path",
+      "type": "string"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "dpi": {
+      "exclusiveMinimum": 0,
+      "title": "Dpi",
+      "type": "integer"
+    },
+    "transform": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Transform",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "page_hash",
+    "arm",
+    "page_id",
+    "source_sha256",
+    "page_index",
+    "image_path",
+    "width",
+    "height",
+    "dpi",
+    "transform"
+  ],
+  "title": "Page",
+  "type": "object"
+}

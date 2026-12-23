@@ -1,0 +1,40 @@
+import io
+
+from PIL import Image
+
+from rowsure.contracts import Fault, Page
+from rowsure.ingest import render
+
+
+def bytes_image(size=(300, 100), orientation=None):
+    out=io.BytesIO()
+    source=Image.new('RGB',size,'white')
+    if orientation:
+        exif=source.getexif()
+        exif[274]=orientation
+        source.save(out, format='JPEG', exif=exif)
+    else:
+        source.save(out, format='PNG')
+    return out.getvalue()
+
+
+def test_hash_repeat_and_rotation(tmp_path):
+    data=bytes_image(orientation=6)
+    first=render(data,0,output_dir=tmp_path)
+    second=render(data,0,output_dir=tmp_path)
+    assert isinstance(first, Page) and first.page_hash == second.page_hash
+    assert (first.width, first.height)==(100,300)
+
+
+def test_bad_inputs(tmp_path):
+    for data in (b'bad', b'\x89PNG\r\n\x1a\ncorrupt', b'x'*(10*1024*1024+1),
+                 bytes_image((4000,4000))):
+        assert isinstance(render(data,0,output_dir=tmp_path),Fault)
+
+
+def test_multi_page(tmp_path):
+    out=io.BytesIO()
+    image=Image.new('RGB', (100,100), 'white')
+    image.save(out,format='PDF',save_all=True,append_images=[image])
+    assert isinstance(render(out.getvalue(),1,output_dir=tmp_path),Page)
+    assert isinstance(render(out.getvalue(),2,output_dir=tmp_path),Fault)

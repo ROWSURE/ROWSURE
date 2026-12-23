@@ -1,0 +1,93 @@
+{
+  "schema_version": "1",
+  "run_id": "fixture-specific",
+  "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+  "arm": "F",
+  "engine": "tesserocr",
+  "engine_version": "fixture",
+  "box_level": "word",
+  "status": "read",
+  "confidence_scale": "0-100",
+  "cells": [
+    {
+      "table_id": "t1",
+      "row": "Seat rent",
+      "col": "Plan A",
+      "bbox": {
+        "x0": 305.0,
+        "y0": 150.0,
+        "x1": 590.0,
+        "y1": 230.0
+      },
+      "raw": "12,000",
+      "header_path": [
+        "Amount (INR)",
+        "Plan A"
+      ],
+      "section": "Fictional UG hostel fee"
+    },
+    {
+      "table_id": "t1",
+      "row": "Seat rent",
+      "col": "Plan B",
+      "bbox": {
+        "x0": 590.0,
+        "y0": 150.0,
+        "x1": 875.0,
+        "y1": 230.0
+      },
+      "raw": "12,000",
+      "header_path": [
+        "Amount (INR)",
+        "Plan B"
+      ],
+      "section": "Fictional UG hostel fee"
+    }
+  ],
+  "words": [
+    {
+      "bbox": {
+        "x0": 305.0,
+        "y0": 150.0,
+        "x1": 590.0,
+        "y1": 230.0
+      },
+      "raw_text": "12,000",
+      "confidence": 100.0,
+      "confidence_scale": "0-100"
+    },
+    {
+      "bbox": {
+        "x0": 590.0,
+        "y0": 150.0,
+        "x1": 875.0,
+        "y1": 230.0
+      },
+      "raw_text": "12,000",
+      "confidence": 100.0,
+      "confidence_scale": "0-100"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t1",
+      "bbox": {
+        "x0": 20.0,
+        "y0": 70.0,
+        "x1": 875.0,
+        "y1": 230.0
+      },
+      "title_text": "Fictional UG hostel fee",
+      "rules_x": [
+        20.0,
+        305.0,
+        590.0,
+        875.0
+      ],
+      "n_cols_rules": 2,
+      "n_cols_gutters": 2,
+      "n_cols_amount": 2,
+      "flags": []
+    }
+  ]
+}

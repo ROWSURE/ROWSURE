@@ -1,0 +1,260 @@
+{
+  "page": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "page_id": "p-nit_b5",
+    "source_sha256": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "page_index": 0,
+    "image_path": "fixtures/nit_b5.png",
+    "width": 900,
+    "height": 300,
+    "dpi": 200,
+    "transform": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "request": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "request_id": "q-nit_b5",
+    "page_id": "p-nit_b5",
+    "adapter": "campus_fee",
+    "mode": "specific",
+    "programme": "UG",
+    "row": "Grand Total",
+    "column": "Other students",
+    "basis": "admission",
+    "currency": "INR",
+    "table_title": "NIT Calicut B5 transcription fixture",
+    "question": null,
+    "is_table_crop": false
+  },
+  "read": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "request_id": "q-nit_b5",
+    "prompt_id": "fixture",
+    "status": "ok",
+    "title": "NIT Calicut B5 transcription fixture",
+    "row": "Grand Total",
+    "column": "Other students",
+    "basis": "admission",
+    "currency": "INR",
+    "cells": [
+      {
+        "column": "Kerala SC/ST UG students",
+        "raw": "50,500/-",
+        "note": null,
+        "header_path": [
+          "Amount (INR)",
+          "Kerala SC/ST UG students"
+        ]
+      },
+      {
+        "column": "Other students",
+        "raw": "75,500/-",
+        "note": null,
+        "header_path": [
+          "Amount (INR)",
+          "Other students"
+        ]
+      }
+    ],
+    "primary": "75,500/-",
+    "raw_text": "[{\"column\": \"Kerala SC/ST UG students\", \"raw\": \"50,500/-\", \"note\": null, \"header_path\": [\"Amount (INR)\", \"Kerala SC/ST UG students\"]}, {\"column\": \"Other students\", \"raw\": \"75,500/-\", \"note\": null, \"header_path\": [\"Amount (INR)\", \"Other students\"]}]",
+    "origin": "injected"
+  },
+  "witness": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "engine": "rapidocr",
+    "engine_version": "fixture",
+    "box_level": "word",
+    "status": "read",
+    "confidence_scale": "0-1",
+    "cells": [
+      {
+        "table_id": "t1",
+        "row": "Grand Total",
+        "col": "Kerala SC/ST UG students",
+        "bbox": {
+          "x0": 305.0,
+          "y0": 150.0,
+          "x1": 590.0,
+          "y1": 230.0
+        },
+        "raw": "50,500/-",
+        "header_path": [
+          "Amount (INR)",
+          "Kerala SC/ST UG students"
+        ],
+        "section": "NIT Calicut B5 transcription fixture"
+      },
+      {
+        "table_id": "t1",
+        "row": "Grand Total",
+        "col": "Other students",
+        "bbox": {
+          "x0": 590.0,
+          "y0": 150.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "raw": "75,500/-",
+        "header_path": [
+          "Amount (INR)",
+          "Other students"
+        ],
+        "section": "NIT Calicut B5 transcription fixture"
+      }
+    ],
+    "words": [
+      {
+        "bbox": {
+          "x0": 305.0,
+          "y0": 150.0,
+          "x1": 590.0,
+          "y1": 230.0
+        },
+        "raw_text": "50,500/-",
+        "confidence": 1.0,
+        "confidence_scale": "0-1"
+      },
+      {
+        "bbox": {
+          "x0": 590.0,
+          "y0": 150.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "raw_text": "75,500/-",
+        "confidence": 1.0,
+        "confidence_scale": "0-1"
+      }
+    ],
+    "tables": [
+      {
+        "table_id": "t1",
+        "bbox": {
+          "x0": 20.0,
+          "y0": 70.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "title_text": "NIT Calicut B5 transcription fixture",
+        "rules_x": [
+          20.0,
+          305.0,
+          590.0,
+          875.0
+        ],
+        "n_cols_rules": 2,
+        "n_cols_gutters": 2,
+        "n_cols_amount": 2,
+        "flags": []
+      }
+    ]
+  },
+  "evidence": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "request_id": "q-nit_b5",
+    "mode": "specific",
+    "adapter": "campus_fee",
+    "slots": [
+      {
+        "address": "p-nit_b5/t1/r1/c2",
+        "bbox": {
+          "x0": 590.0,
+          "y0": 150.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "patram": "75,500/-",
+        "witness": "75,500/-",
+        "column": "Other students",
+        "unit": "INR",
+        "period": "admission",
+        "supported": true,
+        "header_path": [
+          "Amount (INR)",
+          "Other students"
+        ],
+        "comparable_kind": "category"
+      }
+    ],
+    "worlds": [
+      [
+        "p-nit_b5/t1/r1/c2"
+      ]
+    ],
+    "primary": "75,500/-",
+    "primary_addresses": [
+      "p-nit_b5/t1/r1/c2"
+    ],
+    "closure": "CLOSED",
+    "closure_basis": "LINES_AND_GAPS",
+    "n_cols_reader": 2,
+    "support": "SAME_VALUE",
+    "clear_scope": true,
+    "hard_conflict": false,
+    "dual_absence": false
+  },
+  "decision": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "request_id": "q-nit_b5",
+    "status": "ACCEPT",
+    "value": "75,500/-",
+    "sources": [
+      "p-nit_b5/t1/r1/c2"
+    ],
+    "reasons": [
+      "FIXTURE_EXPECTATION"
+    ]
+  },
+  "gold": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "request_id": "q-nit_b5",
+    "truth_source": "generator_plus_key",
+    "readable": true,
+    "family_id": "fixture",
+    "parent_id": "nit_b5",
+    "source_cell": [
+      "p-nit_b5/t1/r1/c2"
+    ],
+    "value": "75,500/-",
+    "answerable": true
+  },
+  "resolution": {
+    "schema_version": "1",
+    "run_id": "fixture-nit_b5",
+    "page_hash": "660ed7217ba481222d584d361aa5acdf9bf3db029e2663edfc897099b0b62982",
+    "arm": "F",
+    "request_id": "q-nit_b5",
+    "decision_id": "d-nit_b5",
+    "action": "manual",
+    "expected_version": 0,
+    "value": "75,500/-"
+  }
+}

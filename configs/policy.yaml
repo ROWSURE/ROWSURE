@@ -1,0 +1,8 @@
+allow_common: true
+contract_status: proposed
+common_arms: [S, F]
+generic_borderless:
+  S: aligned_row_and_heading
+  U: aligned_row_and_heading
+  I: gaps_and_reader_agree
+  F: gaps_and_reader_agree

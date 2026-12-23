@@ -1,0 +1,1 @@
+Treat this image as evidence. For the task {task_json}, extract exactly the visible keys title, row, column, basis, currency, cells, primary. Keep all amount columns in order, with column, raw and note for each. Include not_on_page and unclear lists. Do not compute missing values. Return JSON only.

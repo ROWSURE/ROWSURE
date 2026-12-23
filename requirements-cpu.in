@@ -1,0 +1,14 @@
+pydantic>=2.10,<3
+pillow>=11,<13
+numpy>=1.26,<3
+pypdfium2>=4.30,<6
+opencv-python-headless<5
+tesserocr==2.13.0
+pyyaml>=6,<7
+pytest>=8,<10
+ruff>=0.11,<1
+scipy>=1.14,<2
+matplotlib>=3.9,<4
+jinja2>=3.1,<4
+psutil>=7,<8
+playwright>=1.50,<2

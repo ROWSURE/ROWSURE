@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-cpu.lock
+      - run: ruff check .
+      - run: python -m pytest
+      - run: python scripts/smoke.py
+      - run: python -B starter/check.py
+      - run: python scripts/check_repository.py

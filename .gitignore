@@ -1,0 +1,19 @@
+private/
+.env
+.env.*
+kaggle*.json
+*.safetensors
+*.traineddata
+*.sqlite
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+# Internal competition strategy and supplied archives
+docs/*.md
+docs/*.zip
+!docs/status/
+!docs/phase1.md

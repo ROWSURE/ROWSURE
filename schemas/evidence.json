@@ -1,0 +1,413 @@
+{
+  "$defs": {
+    "Box": {
+      "additionalProperties": false,
+      "properties": {
+        "x0": {
+          "title": "X0",
+          "type": "number"
+        },
+        "y0": {
+          "title": "Y0",
+          "type": "number"
+        },
+        "x1": {
+          "title": "X1",
+          "type": "number"
+        },
+        "y1": {
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "Box",
+      "type": "object"
+    },
+    "Fault": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Fault",
+      "type": "object"
+    },
+    "Slot": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "minLength": 1,
+          "title": "Address",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Box"
+        },
+        "patram": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patram"
+        },
+        "witness": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Witness"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Column"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "header_path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Header Path",
+          "type": "array"
+        },
+        "comparable_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comparable Kind"
+        }
+      },
+      "required": [
+        "address",
+        "bbox",
+        "patram",
+        "witness",
+        "column",
+        "unit",
+        "period",
+        "supported"
+      ],
+      "title": "Slot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "page_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Page Hash",
+      "type": "string"
+    },
+    "arm": {
+      "enum": [
+        "B0",
+        "B1",
+        "O",
+        "S",
+        "U",
+        "I",
+        "F",
+        "G"
+      ],
+      "title": "Arm",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "specific",
+        "common",
+        "row",
+        "question"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "adapter": {
+      "enum": [
+        "campus_fee",
+        "generic_lookup"
+      ],
+      "title": "Adapter",
+      "type": "string"
+    },
+    "slots": {
+      "items": {
+        "$ref": "#/$defs/Slot"
+      },
+      "title": "Slots",
+      "type": "array"
+    },
+    "worlds": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Worlds",
+      "type": "array"
+    },
+    "primary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Primary"
+    },
+    "primary_addresses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Primary Addresses",
+      "type": "array"
+    },
+    "closure": {
+      "enum": [
+        "CLOSED",
+        "OPEN"
+      ],
+      "title": "Closure",
+      "type": "string"
+    },
+    "closure_basis": {
+      "anyOf": [
+        {
+          "enum": [
+            "LINES_AND_GAPS",
+            "GAPS_ONLY"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Closure Basis"
+    },
+    "closure_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Closure Reasons",
+      "type": "array"
+    },
+    "n_cols_reader": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "N Cols Reader"
+    },
+    "second_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Second Value"
+    },
+    "readings_agree": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Readings Agree"
+    },
+    "value_min_prob": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Min Prob"
+    },
+    "marks": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Marks"
+    },
+    "support": {
+      "anyOf": [
+        {
+          "enum": [
+            "SAME_VALUE",
+            "SEPARATOR_RULE",
+            "CONFLICT",
+            "UNREADABLE"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Support"
+    },
+    "clear_scope": {
+      "title": "Clear Scope",
+      "type": "boolean"
+    },
+    "hard_conflict": {
+      "title": "Hard Conflict",
+      "type": "boolean"
+    },
+    "dual_absence": {
+      "title": "Dual Absence",
+      "type": "boolean"
+    },
+    "need_column": {
+      "default": false,
+      "title": "Need Column",
+      "type": "boolean"
+    },
+    "is_table_crop": {
+      "default": false,
+      "title": "Is Table Crop",
+      "type": "boolean"
+    },
+    "fault": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Fault"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "run_id",
+    "page_hash",
+    "arm",
+    "request_id",
+    "mode",
+    "adapter",
+    "slots",
+    "worlds",
+    "primary",
+    "primary_addresses",
+    "closure",
+    "clear_scope",
+    "hard_conflict",
+    "dual_absence"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

@@ -1,0 +1,260 @@
+{
+  "page": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "page_id": "p-question",
+    "source_sha256": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "page_index": 0,
+    "image_path": "fixtures/question.png",
+    "width": 900,
+    "height": 300,
+    "dpi": 200,
+    "transform": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "request": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "request_id": "q-question",
+    "page_id": "p-question",
+    "adapter": "generic_lookup",
+    "mode": "question",
+    "programme": null,
+    "row": null,
+    "column": null,
+    "basis": null,
+    "currency": null,
+    "table_title": "Fictional UG hostel fee",
+    "question": "What is the Plan B seat rent?",
+    "is_table_crop": false
+  },
+  "read": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "request_id": "q-question",
+    "prompt_id": "fixture",
+    "status": "ok",
+    "title": "Fictional UG hostel fee",
+    "row": "Seat rent",
+    "column": null,
+    "basis": "semester",
+    "currency": "INR",
+    "cells": [
+      {
+        "column": "Plan A",
+        "raw": "12,000",
+        "note": null,
+        "header_path": [
+          "Amount (INR)",
+          "Plan A"
+        ]
+      },
+      {
+        "column": "Plan B",
+        "raw": "12,000",
+        "note": null,
+        "header_path": [
+          "Amount (INR)",
+          "Plan B"
+        ]
+      }
+    ],
+    "primary": "12,000",
+    "raw_text": "[{\"column\": \"Plan A\", \"raw\": \"12,000\", \"note\": null, \"header_path\": [\"Amount (INR)\", \"Plan A\"]}, {\"column\": \"Plan B\", \"raw\": \"12,000\", \"note\": null, \"header_path\": [\"Amount (INR)\", \"Plan B\"]}]",
+    "origin": "injected"
+  },
+  "witness": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "engine": "rapidocr",
+    "engine_version": "fixture",
+    "box_level": "word",
+    "status": "read",
+    "confidence_scale": "0-1",
+    "cells": [
+      {
+        "table_id": "t1",
+        "row": "Seat rent",
+        "col": "Plan A",
+        "bbox": {
+          "x0": 305.0,
+          "y0": 150.0,
+          "x1": 590.0,
+          "y1": 230.0
+        },
+        "raw": "12,000",
+        "header_path": [
+          "Amount (INR)",
+          "Plan A"
+        ],
+        "section": "Fictional UG hostel fee"
+      },
+      {
+        "table_id": "t1",
+        "row": "Seat rent",
+        "col": "Plan B",
+        "bbox": {
+          "x0": 590.0,
+          "y0": 150.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "raw": "12,000",
+        "header_path": [
+          "Amount (INR)",
+          "Plan B"
+        ],
+        "section": "Fictional UG hostel fee"
+      }
+    ],
+    "words": [
+      {
+        "bbox": {
+          "x0": 305.0,
+          "y0": 150.0,
+          "x1": 590.0,
+          "y1": 230.0
+        },
+        "raw_text": "12,000",
+        "confidence": 1.0,
+        "confidence_scale": "0-1"
+      },
+      {
+        "bbox": {
+          "x0": 590.0,
+          "y0": 150.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "raw_text": "12,000",
+        "confidence": 1.0,
+        "confidence_scale": "0-1"
+      }
+    ],
+    "tables": [
+      {
+        "table_id": "t1",
+        "bbox": {
+          "x0": 20.0,
+          "y0": 70.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "title_text": "Fictional UG hostel fee",
+        "rules_x": [
+          20.0,
+          305.0,
+          590.0,
+          875.0
+        ],
+        "n_cols_rules": 2,
+        "n_cols_gutters": 2,
+        "n_cols_amount": 2,
+        "flags": []
+      }
+    ]
+  },
+  "evidence": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "request_id": "q-question",
+    "mode": "question",
+    "adapter": "generic_lookup",
+    "slots": [
+      {
+        "address": "p-question/t1/r1/c2",
+        "bbox": {
+          "x0": 590.0,
+          "y0": 150.0,
+          "x1": 875.0,
+          "y1": 230.0
+        },
+        "patram": "12,000",
+        "witness": "12,000",
+        "column": "Plan B",
+        "unit": "INR",
+        "period": "semester",
+        "supported": true,
+        "header_path": [
+          "Amount (INR)",
+          "Plan B"
+        ],
+        "comparable_kind": "category"
+      }
+    ],
+    "worlds": [
+      [
+        "p-question/t1/r1/c2"
+      ]
+    ],
+    "primary": "12,000",
+    "primary_addresses": [
+      "p-question/t1/r1/c2"
+    ],
+    "closure": "CLOSED",
+    "closure_basis": "LINES_AND_GAPS",
+    "n_cols_reader": 2,
+    "support": "SAME_VALUE",
+    "clear_scope": true,
+    "hard_conflict": false,
+    "dual_absence": false
+  },
+  "decision": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "request_id": "q-question",
+    "status": "ACCEPT",
+    "value": "12,000",
+    "sources": [
+      "p-question/t1/r1/c2"
+    ],
+    "reasons": [
+      "FIXTURE_EXPECTATION"
+    ]
+  },
+  "gold": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "request_id": "q-question",
+    "truth_source": "generator_plus_key",
+    "readable": true,
+    "family_id": "fixture",
+    "parent_id": "question",
+    "source_cell": [
+      "p-question/t1/r1/c2"
+    ],
+    "value": "12,000",
+    "answerable": true
+  },
+  "resolution": {
+    "schema_version": "1",
+    "run_id": "fixture-question",
+    "page_hash": "a2d8becf4a4a28a89dfc9c38101fcc305a98be968dc688abc71f2d4153d4002b",
+    "arm": "F",
+    "request_id": "q-question",
+    "decision_id": "d-question",
+    "action": "manual",
+    "expected_version": 0,
+    "value": "12,000"
+  }
+}

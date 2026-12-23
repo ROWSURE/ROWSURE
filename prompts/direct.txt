@@ -1,0 +1,1 @@
+In the "{column}" column, what is the amount for "{row}"? Give it exactly as printed.

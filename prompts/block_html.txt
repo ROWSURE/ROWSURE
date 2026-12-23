@@ -1,0 +1,1 @@
+Parse this table to HTML. Keep merged cells with rowspan and colspan.
