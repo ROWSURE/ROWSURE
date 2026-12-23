@@ -25,7 +25,9 @@ Tesseract is the selected engine under the planned Hindi criterion. The numeric 
 
 ## GPU qualification
 
-The notebook under `kaggle/` records the frozen Patram revision, file hashes, device placement, adapter parity, input shapes, timing and stress results. It requires a private notebook with an enabled read-only Hugging Face secret and dual T4 accelerator. The initial cloud run confirmed two T4 devices and stopped during secret retrieval. Live output is required to finish GPU qualification.
+The notebook under `kaggle/` records the frozen Patram revision, file hashes, device placement, adapter parity, input shapes, timing and stress results. It requires a private notebook with an enabled read-only Hugging Face secret and dual T4 accelerator.
+
+The second GPU run retrieved the pinned model snapshot and hashed 44 files. Its device map covered 38 entries across the two T4s (17 on GPU 0 and 21 on GPU 1). Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0 and Transformers 4.57.6 were observed. The official helper and adapter agreed exactly on chat text, input token IDs, image tensor shape, generated IDs and raw response. The adapter generated 1,185 output tokens in 102.77 seconds without a reported fault. The profiling pages failed to render because the platform lacked the selected system font. The notebook now uses a Pillow bundled font when necessary. A third run is required to finish six-page profiling and stress qualification.
 
 ## Data
 

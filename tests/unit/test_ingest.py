@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 
 from PIL import Image
 
@@ -46,3 +47,10 @@ def test_clipped_image_keeps_visible_extent(tmp_path):
     Image.new('RGB',(300,150),'white').crop((0,0,199,150)).save(out,format='PNG')
     page=render(out.getvalue(),0,output_dir=tmp_path)
     assert isinstance(page,Page) and (page.width,page.height)==(199,150)
+
+
+def test_encrypted_pdfs_rejected(tmp_path):
+    for name in ('encrypted-locked.pdf','encrypted-empty-password.pdf'):
+        data=(Path(__file__).resolve().parents[2]/'fixtures'/name).read_bytes()
+        result=render(data,0,output_dir=tmp_path)
+        assert isinstance(result,Fault) and result.code=='DECODE_FAULT'
