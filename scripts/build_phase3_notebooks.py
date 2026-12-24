@@ -28,61 +28,164 @@ def _code(source):
 
 
 RUN_SHARD_SETUP = """
-import json
 from pathlib import Path
 
+ROWSURE_REF = "origin/phase3"
 PRECISION = "fp16"  # "fp16" (2x T4) or "bf16" (20GB+ GPU)
 SHARD_INDEX = 0
 NUM_SHARDS = 1
-WORKER_ROOT = Path("/kaggle/input/rowsure-worker")
-OUT_DIR = Path("/kaggle/working/shard_out")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+WORKER_DATASET = "rowsure-phase-3-pilot"
+OUT_DIR = Path(f"/kaggle/working/shard_out/{SHARD_INDEX}")
+"""
+
+BOOTSTRAP = """
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import torch
+
+if PRECISION == "fp16":
+    if torch.cuda.device_count() != 2 or any(
+        "T4" not in torch.cuda.get_device_name(i) for i in range(2)
+    ):
+        raise RuntimeError("Select GPU T4 x2 for FP16.")
+elif PRECISION == "bf16":
+    if (torch.cuda.device_count() != 1 or torch.cuda.get_device_capability()[0] < 8
+            or torch.cuda.get_device_properties(0).total_memory < 20_000_000_000):
+        raise RuntimeError("Select one native BF16 CUDA GPU with at least 20 GB (for example, L4).")
+else:
+    raise ValueError("Unknown precision")
+
+repo = Path("/kaggle/working/rowsure-code")
+if not repo.exists():
+    subprocess.run(["git", "clone", "--no-checkout", "https://github.com/ROWSURE/ROWSURE.git", str(repo)], check=True)
+subprocess.run(["git", "checkout", "--detach", ROWSURE_REF], cwd=repo, check=True)
+code_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+os.chdir(repo)
+sys.path.insert(0, str(repo / "src"))
+subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements-gpu.lock",
+                       "pydantic==2.14.4", "pillow==12.3.0"])
+"""
+
+SNAPSHOT = """
+import json
+
+from rowsure.patram import MODEL_ID, REVISION, hash_files, load
+
+def model_snapshot(attached=None):
+    if attached and attached.is_dir():
+        snapshot = attached
+    else:
+        from huggingface_hub import snapshot_download
+        from kaggle_secrets import UserSecretsClient
+
+        try:
+            token = UserSecretsClient().get_secret("HF_TOKEN")
+            snapshot = Path(snapshot_download(MODEL_ID, revision=REVISION, token=token,
+                                             local_dir="/kaggle/temp/rowsure-patram"))
+        except Exception:
+            raise RuntimeError("Check HF_TOKEN, internet, Patram approval and available disk.") from None
+    hashes = hash_files(snapshot)
+    reviewed = json.loads((repo / "kaggle/reviewed_code_hashes.json").read_text(encoding="utf-8"))
+    if {name: digest for name, digest in hashes.items() if name.endswith(".py")} != reviewed:
+        raise ValueError("Patram snapshot contains unreviewed code.")
+    os.environ.pop("HF_TOKEN", None)
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    return snapshot, hashes
 """
 
 RUN_SHARD_EXEC = """
 from rowsure.contracts import Page, Request
-from rowsure.patram import load
 from rowsure.reader import PatramReader
-from rowsure.runner import run_batch
+from rowsure.runner import atomic, cached, digest, encode
 
-tasks = json.loads((WORKER_ROOT / "tasks.json").read_text(encoding="utf-8"))
-shard = [t for idx, t in enumerate(tasks) if idx % NUM_SHARDS == SHARD_INDEX]
-processor, model = load(str(WORKER_ROOT / "snapshot"), precision=PRECISION)
+if not 0 <= SHARD_INDEX < NUM_SHARDS:
+    raise ValueError("Invalid shard settings")
+mounts = [p for p in Path("/kaggle/input").rglob(WORKER_DATASET) if (p / "tasks.json").is_file()]
+if len(mounts) != 1:
+    raise ValueError("Attach exactly one named worker dataset containing tasks.json and pages/.")
+worker = mounts[0].resolve()
+task_bytes = (worker / "tasks.json").read_bytes()
+tasks = json.loads(task_bytes)
+pairs = []
+for item in tasks:
+    request = Request.model_validate(item["request"])
+    page = Page.model_validate(item["page"])
+    path = (worker / page.image_path).resolve()
+    if not path.is_relative_to(worker / "pages") or digest(path.read_bytes()) != page.page_hash:
+        raise ValueError("Worker image path or hash mismatch")
+    if (request.run_id, request.page_id, request.page_hash) != (page.run_id, page.page_id, page.page_hash):
+        raise ValueError("Worker request and page provenance mismatch")
+    pairs.append((request, page.model_copy(update={"image_path": str(path)})))
+if len({q.request_id for q, _ in pairs}) != len(pairs):
+    raise ValueError("Duplicate worker request ID")
+shard = pairs[SHARD_INDEX::NUM_SHARDS]
+if not shard:
+    raise ValueError("Empty shard")
+
+snapshot, hashes = model_snapshot(worker / "snapshot")
+settings = dict(precision=PRECISION, revision=REVISION, commit=code_commit,
+                tasks_sha256=digest(task_bytes), model_hash=digest(encode(hashes)),
+                devices=[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+                python=sys.version.split()[0], torch=str(torch.__version__), cuda=torch.version.cuda)
+processor, model = load(str(snapshot), precision=PRECISION)
 reader = PatramReader(processor, model)
-requests = [Request.model_validate(item["request"]) for item in shard]
-pages = {item["page"]["page_id"]: Page.model_validate(item["page"]) for item in shard}
-reads = run_batch(requests, pages, reader, OUT_DIR / "reads.json")
-(OUT_DIR / "run.json").write_text(
-    json.dumps({"precision": PRECISION, "shard": SHARD_INDEX, "count": len(reads)}, indent=2),
-    encoding="utf-8",
-)
-print(f"Completed shard {SHARD_INDEX}/{NUM_SHARDS}: {len(reads)} reads")
+reads = []
+for index, (request, page) in enumerate(shard, 1):
+    for arm in ("B0", "B1"):
+        reads.append(cached(reader, request, page, arm, settings, OUT_DIR).model_dump())
+    print(f"Completed {index}/{len(shard)} requests", flush=True)
+data = encode(reads)
+atomic(OUT_DIR / "reads.json", data)
+atomic(OUT_DIR / "run.json", encode(dict(settings=settings, shard=SHARD_INDEX,
+       shards=NUM_SHARDS, count=len(reads), reads_sha256=digest(data))))
+print(f"Saved {len(reads)} reads with {sum(bool(r['fault']) for r in reads)} faults.")
 """
 
 JUDGE_DEMO_CONFIG = """
 from pathlib import Path
 
-PRECISION = "bf16"  # "bf16" for 20GB+ GPU or "fp16" for 2x T4
-IMAGE_PATH = Path("/kaggle/input/demo/page.png")
-PROGRAMME = "BTech"
-ROW_LABEL = "Tuition Fee"
-COLUMN_LABEL = "Plan A"
+ROWSURE_REF = "origin/phase3"
+PRECISION = "fp16"  # "bf16" for a native BF16 GPU with 20 GB+ or "fp16" for 2x T4
+IMAGE_PATH = Path("fixtures/specific.png")  # Or use an absolute path to an attached image.
+PROGRAMME = "UG"
+ROW_LABEL = "Seat rent"
+COLUMN_LABEL = "Plan B"
+TABLE_TITLE = "Fictional UG hostel fee"
 BASIS = "semester"
 CURRENCY = "INR"
 """
 
 JUDGE_DEMO_RUN = """
-import json
+import urllib.request
+import yaml
 from rowsure.contracts import Request
 from rowsure.locate import RealWitness
-from rowsure.patram import load
 from rowsure.pipeline import Pipeline, ingest_and_run
 from rowsure.reader import PatramReader
 from rowsure.reconcile import RealReconciler
+from rowsure.runner import digest
 
-processor, model = load("/kaggle/working/snapshot", precision=PRECISION)
+subprocess.check_call([sys.executable, "-m", "pip", "install", "tesserocr==2.13.0",
+                       "opencv-python-headless==4.14.0.94", "pypdfium2==5.16.0", "pyyaml==6.0.5"])
+tessdata = repo / "private/tessdata"
+tessdata.mkdir(parents=True, exist_ok=True)
+expected = yaml.safe_load((repo / "configs/scope.yaml").read_text())["ocr"]["traineddata_sha256"]
+for language in ("eng", "hin"):
+    path = tessdata / f"{language}.traineddata"
+    if not path.exists():
+        url = f"https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/{path.name}"
+        with urllib.request.urlopen(url, timeout=60) as response:
+            path.write_bytes(response.read())
+    if digest(path.read_bytes()) != expected[language]:
+        raise ValueError(f"Unexpected Tesseract data hash for {language}")
+
+snapshot, _ = model_snapshot()
+processor, model = load(str(snapshot), precision=PRECISION)
 reader = PatramReader(processor, model)
-witness = RealWitness(tessdata="private/tessdata")
+witness = RealWitness(tessdata=tessdata)
 pipeline = Pipeline(reader, witness, RealReconciler(), {"allow_common": True})
 
 req = Request(
@@ -98,6 +201,7 @@ req = Request(
     column=COLUMN_LABEL,
     basis=BASIS,
     currency=CURRENCY,
+    table_title=TABLE_TITLE,
     is_table_crop=False,
 )
 decision = ingest_and_run(IMAGE_PATH.read_bytes(), 0, req, pipeline, "F", output_dir="/kaggle/working/demo")
@@ -109,6 +213,8 @@ def run_shard_notebook():
     return _nb([
         _md(["# RowSure Phase 3 · Sharded Worker Runner\n", "Runs one shard of requests in `fp16` (dual T4) or `bf16` (20 GB+ GPU)."]),
         _code(RUN_SHARD_SETUP),
+        _code(BOOTSTRAP),
+        _code(SNAPSHOT),
         _code(RUN_SHARD_EXEC),
     ])
 
@@ -117,6 +223,8 @@ def judge_demo_notebook():
     return _nb([
         _md(["# RowSure Phase 3 · Organizer Judge Demo\n", "Upload one page, specify row and column, and run the end-to-end verified pipeline."]),
         _code(JUDGE_DEMO_CONFIG),
+        _code(BOOTSTRAP),
+        _code(SNAPSHOT),
         _code(JUDGE_DEMO_RUN),
     ])
 

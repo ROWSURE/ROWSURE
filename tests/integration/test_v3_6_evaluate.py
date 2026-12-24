@@ -85,6 +85,26 @@ def test_v3_6_fresh_matches_replay_and_writes_ten_files(tmp_path):
         assert len(rows) == 8
 
 
+def test_replay_keeps_b0_separate_and_writes_calibration_scores(tmp_path):
+    item, = _sample_items(1)
+    read = item.pop("read")
+    item["reads"] = {
+        "B0": read.model_copy(update={"arm": "B0", "primary": "1", "prompt_id": "direct"}),
+        "B1": read.model_copy(update={"arm": "B1"}),
+    }
+    scores = tmp_path / "calibration.json"
+    summary = run_evaluation(
+        mode="replay", config_path=CONFIG, split="calibration", seed=7301,
+        out_dir=tmp_path / "report", items=[item], calibration_scores_path=scores,
+    )
+    assert summary["shipped_arm"] in {"S", "U", "I", "F"}
+    assert set(json.loads(scores.read_bytes())) == {"S", "U", "I", "F"}
+    with (tmp_path / "report/metrics.csv").open() as f:
+        rows = {row["arm"]: row for row in csv.DictReader(f)}
+    assert float(rows["B0"]["silent_errors"]) == 1.0
+    assert float(rows["B1"]["silent_errors"]) == 0.0
+
+
 def test_v3_6_family_stats_four_hand_worked_cases():
     # Case 1 & 4: 0 errors across 20 accepted items -> exact 95% upper bound & non-[0,0] bootstrap
     zero_base = [

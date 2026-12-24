@@ -82,6 +82,7 @@ def test_v3_0_real_ingest_and_locate_boxes(tmp_path):
 def test_v3_0_pipeline_end_to_end_accept(tmp_path):
     case = load_case("common")
     request, _ = load_request_page("common")
+    request = request.model_copy(update={"page_hash": "0" * 64})
     pipeline = Pipeline(
         AlignedFakeReader(case),
         _LocateWithFixtureWordsWitness(case),

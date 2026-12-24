@@ -27,7 +27,7 @@ def score(decisions: list[Decision], gold: list[Gold]):
     correct = sum(
         truth[d.request_id].answerable
         and d.value == truth[d.request_id].value
-        and set(d.sources) == set(truth[d.request_id].source_cell)
+        and (d.arm in ("B0", "B1") or set(d.sources) == set(truth[d.request_id].source_cell))
         for d in accepted
     )
     return dict(
@@ -45,7 +45,7 @@ def _eval_row(d: Decision, g: Gold):
         d.status == "ACCEPT"
         and g.answerable
         and d.value == g.value
-        and (not g.source_cell or set(d.sources) == set(g.source_cell))
+        and (d.arm in ("B0", "B1") or not g.source_cell or set(d.sources) == set(g.source_cell))
     )
     return dict(
         id=d.request_id,
@@ -78,6 +78,7 @@ def run_evaluation(
     items: list[dict] | None = None,
     reader_factory=None,
     witness_factory=None,
+    calibration_scores_path: Path | None = None,
 ):
     """Run fresh or zero-call replay evaluation and write all 10 §10.6 output files."""
     start = time.perf_counter()
@@ -112,7 +113,9 @@ def run_evaluation(
                 d_a = arms.run(q_a, p_a, {r_a.arm: r_a}, w_a, arm, {"allow_common": True})
                 arm_rows[arm].append(_eval_row(d_a, g))
     else:
-        records = items if items is not None else []
+        if not items:
+            raise ValueError(f"no input records for split {split}")
+        records = items
         seen_ids = set()
         for item in records:
             q = Request.model_validate(item["request"])
@@ -123,22 +126,31 @@ def run_evaluation(
             g = Gold.model_validate(item["gold"])
             if g.request_id != q.request_id:
                 raise ValueError("decision and gold ID mismatch")
-            if mode == "fresh":
+            if mode == "replay" and "reads" in item:
+                reads = {arm: Read.model_validate(data) for arm, data in item["reads"].items()}
+                if set(reads) != {"B0", "B1"} or any(
+                    (r.arm, r.request_id, r.page_hash, r.run_id) != (a, q.request_id, q.page_hash, q.run_id)
+                    for a, r in reads.items()
+                ):
+                    raise ValueError(f"invalid B0/B1 replay pair for {q.request_id}")
+                w = Witness.model_validate(item["witness"])
+            elif mode == "fresh":
                 if reader_factory is None or witness_factory is None:
                     raise ValueError("fresh mode requires reader_factory and witness_factory")
                 r = reader_factory(item).read(page, q, "B1")
                 w = witness_factory(item).extract(page, "en")
+                reads = {a: r.model_copy(update={"arm": a}) for a in ("B0", "B1")}
             else:
                 r = Read.model_validate(item["read"])
                 w = Witness.model_validate(item["witness"])
-            predictions_out.append(r.model_dump())
+                reads = {a: r.model_copy(update={"arm": a}) for a in ("B0", "B1")}
+            predictions_out.extend(r.model_dump() for r in reads.values())
             gold.append(g)
             for arm in arms.ARMS:
                 q_a = q.model_copy(update={"arm": arm})
                 p_a = page.model_copy(update={"arm": arm})
-                r_a = r.model_copy(update={"arm": "B0" if arm == "B0" else "B1"})
                 w_a = w.model_copy(update={"arm": arm})
-                d_a = arms.run(q_a, p_a, {r_a.arm: r_a}, w_a, arm, {"allow_common": True})
+                d_a = arms.run(q_a, p_a, reads, w_a, arm, {"allow_common": True})
                 arm_rows[arm].append(_eval_row(d_a, g))
                 if arm == q.arm:
                     decisions.append(d_a)
@@ -182,6 +194,13 @@ def run_evaluation(
         failures_md=failures_md,
         resources=dict(mode=mode, split=split, elapsed_seconds=round(time.perf_counter() - start, 4)),
     )
+    if calibration_scores_path is not None:
+        from rowsure.freeze import select_shipped_arm
+        from rowsure.runner import atomic, encode
+
+        chosen_arm, scores = select_shipped_arm(arm_rows)
+        atomic(calibration_scores_path, encode(scores))
+        summary = dict(summary, shipped_arm=chosen_arm)
     return summary
 
 
@@ -192,13 +211,26 @@ def main():
     p.add_argument("--split", required=True)
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--out", type=Path, default=None)
+    p.add_argument("--items", type=Path, help="JSON records with request, page, B0/B1 reads, witness and gold")
+    p.add_argument("--calibration-scores", type=Path, help="Select E1's arm and save the candidate scores")
     args = p.parse_args()
+    if args.calibration_scores is not None and args.split != "calibration":
+        p.error("--calibration-scores is only available on the calibration split")
+    items = None
+    if args.split != "smoke":
+        if args.mode != "replay" or args.items is None:
+            p.error("non-smoke runs use --mode replay --items PATH")
+        items = json.loads(args.items.read_text(encoding="utf-8"))
+        if not isinstance(items, list) or not items or any("reads" not in item for item in items):
+            p.error("--items must contain a nonempty array with B0/B1 read pairs")
     summary = run_evaluation(
         mode=args.mode,
         config_path=args.config,
         split=args.split,
         seed=args.seed,
         out_dir=args.out,
+        items=items,
+        calibration_scores_path=args.calibration_scores,
     )
     print(json.dumps(summary, sort_keys=True))
 
