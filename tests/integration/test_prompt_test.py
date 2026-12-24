@@ -79,10 +79,12 @@ def batch(tmp_path_factory):
     # Linux CI has no Arial. Any scalable font exercises the same code.
     original = ImageFont.truetype
 
-    def truetype(name, size):
+    def truetype(font=None, size=10, *args, **kwargs):
         try:
-            return original(name, size)
+            return original(font, size, *args, **kwargs)
         except OSError:
+            if not isinstance(font, str):
+                raise  # Pillow loads its own default font through this function too.
             return ImageFont.load_default(size)
 
     ImageFont.truetype = truetype
