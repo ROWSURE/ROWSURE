@@ -242,3 +242,38 @@ def extract(page, lang="en", *, tessdata="private/tessdata"):
     from rowsure.witness import extract as ocr
 
     return locate(page, ocr(page, lang, tessdata=tessdata))
+
+
+class RealWitness:
+    """Pipeline-compatible witness adapter running OCR and layout location."""
+
+    def __init__(self, tessdata="private/tessdata"):
+        self.tessdata = tessdata
+
+    def extract(self, page, lang="en"):
+        return extract(page, lang, tessdata=self.tessdata)
+
+
+def extract_boxes(witness):
+    """Return detected table and cell bounding boxes from a Witness record."""
+    return {
+        "tables": [
+            {
+                "table_id": t.table_id,
+                "bbox": t.bbox.model_dump(),
+                "title_text": t.title_text,
+                "flags": list(t.flags),
+            }
+            for t in witness.tables
+        ],
+        "cells": [
+            {
+                "table_id": c.table_id,
+                "row": c.row,
+                "col": c.col,
+                "bbox": c.bbox.model_dump(),
+                "raw": c.raw,
+            }
+            for c in witness.cells
+        ],
+    }
