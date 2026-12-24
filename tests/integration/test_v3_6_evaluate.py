@@ -92,6 +92,7 @@ def test_replay_keeps_b0_separate_and_writes_calibration_scores(tmp_path):
         "B0": read.model_copy(update={"arm": "B0", "primary": "1", "prompt_id": "direct"}),
         "B1": read.model_copy(update={"arm": "B1"}),
     }
+    item["complete"] = True
     scores = tmp_path / "calibration.json"
     summary = run_evaluation(
         mode="replay", config_path=CONFIG, split="calibration", seed=7301,

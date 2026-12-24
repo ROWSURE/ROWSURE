@@ -15,26 +15,42 @@ def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def select_shipped_arm(arm_rows_by_arm, *, candidates=("S", "U", "I", "F")):
-    """Score candidate arms (E1) and return (shipped_arm, scores_by_arm)."""
-    scores = {}
+CANDIDATES = ("S", "U", "I", "F")  # Simplest first.
+WRONG_PENALTY = 5
+CHECK_PENALTY = 10
+TIE_MARGIN = 2.0  # Points per 100 requests.
+
+
+def pick_arm(scores, *, field="selection_score", candidates=CANDIDATES):
+    """Return the simplest arm within the tie margin of the best score."""
+    best = max(scores[arm][field] for arm in candidates)
+    return next(arm for arm in candidates if best - scores[arm][field] <= TIE_MARGIN + 1e-9)
+
+
+def select_shipped_arm(arm_rows_by_arm, *, candidates=CANDIDATES):
+    """Apply the E1 rule and return (shipped_arm, scores_by_arm).
+
+    Each arm scores correct accepts minus five times wrong accepts, per 100 requests.
+    REVIEW and ABSTAIN score 0. Candidates are ordered from simplest to most complex.
+    """
+    scores, ids = {}, None
     for arm in candidates:
         rows = arm_rows_by_arm.get(arm)
         if not rows:
             raise ValueError(f"missing calibration rows for arm {arm}")
-        scores[arm] = metrics(rows)
-
-    def rank_key(arm):
-        m = scores[arm]
-        return (
-            -(m["silent_errors"] or 0.0),
-            m["correct_yield"] or 0.0,
-            m["source_accuracy"] or 0.0,
-            -candidates.index(arm),
+        arm_ids = {r["id"] for r in rows}
+        if ids is not None and arm_ids != ids:
+            raise ValueError("candidate arms must be scored on the same requests")
+        ids = arm_ids
+        m = metrics(rows)
+        correct = m["accepted"] - m["wrong"]
+        scores[arm] = dict(
+            m,
+            correct=correct,
+            selection_score=100 * (correct - WRONG_PENALTY * m["wrong"]) / m["n"],
+            selection_score_10=100 * (correct - CHECK_PENALTY * m["wrong"]) / m["n"],
         )
-
-    shipped = max(candidates, key=rank_key)
-    return shipped, scores
+    return pick_arm(scores, candidates=candidates), scores
 
 
 def seal_gold(gold_records):

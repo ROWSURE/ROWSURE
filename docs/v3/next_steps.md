@@ -62,6 +62,10 @@ Your laptop doesn't have a GPU to run the 7B Patram AI model, so you run it on K
 ## Step 5: Collect Human Labels ("Gold") & Pick Your Shipped Arm
 1. Have the researcher prepare the 90 calibration requests and corresponding label-free worker input. Run the shard notebook with that dataset for both B0 and B1 reads. Keep the blind split separate and have the independent custodian retain its adjudicated gold through the freeze.
 2. After two independent labellers and adjudication, assemble the pilot and calibration records in the JSON format in Step 7. Run `python evaluate.py --mode replay --config configs/experiments.yaml --split calibration --seed 7301 --items private/pilot-and-calibration.json --calibration-scores private/calibration-scores.json`. The CLI calls `select_shipped_arm(...)`, prints the winner, and saves the candidate scores.
+   - Each record also needs `complete`, copied from the adjudicated label: `true` when the full scope was visible, otherwise `false`.
+   - `source_cell` entries may start with the page ID or the request ID. Amounts are compared by value, so `12,000` and `12000` match.
+   - A wrong common-mode release by any candidate, or a decision by F on an incomplete scope, switches common mode off and rescores every arm. If the output says `"allowed": false`, set `allow_common: false` in `configs/policy.yaml` before the freeze.
+   - If the output contains `warning`, no candidate released an answer. Do not treat the printed arm as a finding.
 
 ---
 
