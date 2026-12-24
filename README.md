@@ -2,6 +2,10 @@
 
 RowSure is a document table lookup prototype for BharatGen Track 3. Given a page and a request, the intended system uses frozen Patram and independent OCR to release a supported printed amount (ACCEPT), request human review (REVIEW), or identify confirmed absence (ABSTAIN). Every non-accept decision has a null value.
 
+## Phase 2 pilot
+
+Start with [the runbook and measured CPU results](docx/README.md) or the [one-page decision report](docx/RowSure-Phase-2.docx). The development batch has 48 pages. Its injected wiring replay is separate from the live Patram pilot. The latter requires independent labels and a private GPU worker. Only the fixture API serves decisions locally in this phase.
+
 ## Phase 1 foundation
 
 Python 3.12, uv, and the CPU lock are required. Run these commands from the project root:
