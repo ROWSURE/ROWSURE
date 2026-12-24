@@ -91,7 +91,7 @@ def detect(gray, words):
         ys = [y + i for i in runs(horizontal[y : y + bh, x : x + bw].mean(1) > 0.45)]
         if len(xs) >= 3 and len(ys) >= 3:
             grids.append((xs, ys, True))
-        else:
+        elif len(xs) > 0:
             global_flags.add("OPEN_SIDE")
     if not grids:
         gaps = gutters(words)

@@ -120,7 +120,7 @@ def build(q, page, reads, w, adapter):
     ):
         return stop("UNIT_OR_SCOPE")
     if not local and (
-        key(r.title) != key(table.title_text)
+        ((q.adapter == "campus_fee" or q.table_title or r.title) and key(r.title) != key(table.title_text))
         or (q.programme and not has(table.title_text, q.programme))
     ):
         return stop("WRONG_SECTION")
