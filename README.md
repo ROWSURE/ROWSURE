@@ -4,7 +4,7 @@ RowSure is a document table lookup prototype for BharatGen Track 3. Given a page
 
 ## Phase 2 pilot
 
-Start with [the runbook and measured CPU results](docx/README.md) or the [one-page decision report](docx/RowSure-Phase-2.docx). The development batch has 48 pages. Its injected wiring replay is separate from the live Patram pilot. The latter requires independent labels and a private GPU worker. Only the fixture API serves decisions locally in this phase.
+The [live development pilot](docx/Phase-2-results.md) is complete. Patram returned 96 records across 48 fictional pages. The full verifier held every request, so automatic release stays off pending a revised prompt and fresh evaluation. The evaluation used generator-checked references without third-person adjudication. Read the [one-page decision](docx/RowSure-Phase-2.docx) or [technical runbook](docx/README.md). The local API still uses fixtures.
 
 ## Phase 1 foundation
 

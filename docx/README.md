@@ -2,9 +2,9 @@
 
 [Coordinator checklist](Phase-2-closeout.md) / [Prabhav’s Kaggle instructions](Prabhav.md) / [Account setup and offline reading](Access-and-pilot.md) / [One-page Word report](RowSure-Phase-2.docx) / [Phase 1 foundation](../docs/phase1.md) / [Private GPU notebook template](../kaggle/phase2.ipynb)
 
-**Decision on 24 December 2026 — Keep the pilot open.** The local CPU run covers all 48 development pages. We have no adjudicated labels or live Phase 2 Patram reads. The measured layout figures below answer an engineering question. They do not establish an improvement in model accuracy.
+**24 December 2026 — [Live Phase 2 results and P4 decision](Phase-2-results.md).** The exploratory batch is complete. All 96 model reads were retained. The full verifier sent all 48 requests to review. Hold automated release and both proposed extensions. We resolved the two submissions against the generated sources without a third reader. Keep these results separate from an independently adjudicated evaluation.
 
-## What we ran
+## Earlier CPU work and injected rehearsal
 
 We rendered 24 fictional parent and sibling pairs with the existing generator, seed 7301, in Edge on Windows. We ran English Tesseract 5.5.4 through tesserocr 2.13.0 with the pinned English data. The Hindi data file also matched its configured hash. Hindi OCR accuracy was not measured. Use the pinned Linux environment for the official run.
 
@@ -53,7 +53,7 @@ We also rendered [48 additional pages](Access-and-pilot.md#separate-development-
 | Blank plan | 6 | 0 | 6 | Missing support |
 | Annual exception on a semester page | 6 | 0 | 6 | Open scope |
 
-In our first development pass the OCR-only control held every common request by construction. We fixed that control to compare the full row on its own. We also changed the common direct prompt to ask for one amount because its parser expects a scalar. No live prompts had run. The original specific prompt is unchanged.
+In our first development pass the OCR-only control held every common request by construction. We fixed that control to compare the full row on its own. We also changed the common direct prompt to ask for one amount because its parser expects a scalar. At that point no live Phase 2 prompts had run. The original specific prompt is unchanged.
 
 **The corrected OCR-only control and F agreed on all 48 routing decisions.** Each accepted 30 and held 18. F received an injected first nonblank proposal and the generated row. The control received only OCR. Neither result measures Patram accuracy. This experiment establishes no advantage for F over OCR. Keep common mode on hold pending independent labels, real reads and the safety audit.
 
@@ -151,8 +151,8 @@ The approved source declaration is a user assertion. It cannot detect a misdecla
 
 ## Experiment status and remaining work
 
-- **P2 and P4.** Packets prepared. Independent labels, adjudication, live reads, error ledger and promotion decision pending.
-- **I1, I3, I5 and I6.** Local API, layout traps, branch faults and restart tests run. We repeated the OCR exercise under Ubuntu. GPU interruption and actual call costs remain open. Merged headers and cases where both readers agree on an error remain important limits.
-- **D1 and D2.** Six previously inspected notice editions remain private development material. [Split checker](../scripts/check_splits.py) validates supplied lineage and permissions. It cannot discover duplicate clusters automatically. A custodian must assign unseen institutions and templates and complete the rights register. See [data protocol](Data-protocol.md).
-- **I2 and study.** No live prompt ranking or participant results. The consent text and task rules are prepared. The team must confirm 18 independent adult volunteers before measuring human effort.
-- **Next integration.** Keep the Phase 1 fake smoke path intact. Wire real inputs into the application only after the separate module checks and the pilot decision. No recalibration against held-out answers.
+- **P2 and P4.** We used generator-based resolution after 48 disagreements. The [live audit](Phase-2-results.md) includes the decision, error counts and the scope of the evidence. Raw reads, reference files and the error ledger remain private.
+- **I1, I3, I5 and I6.** Local API, layout traps, branch isolation, cache restart and two-platform OCR checks ran. The GPU log establishes runtime for a completed batch. It does not demonstrate interruption recovery on Kaggle.
+- **D1 and D2.** The six previously seen notices remain development material. The independent custodian still needs to check permissions, allocate unseen institutions and validate separation with the [split checker](../scripts/check_splits.py). See [data protocol](Data-protocol.md).
+- **I2 and study.** One direct and one structured prompt ran. No ranking across alternative prompt versions is available. The [study rotation](../study/rotation.md) is a proposal. Attendance by 18 adults remains unconfirmed.
+- **Integration.** Keep the fixture smoke test and development replay available. Re-evaluate on fresh pages before enabling release. Never tune against held-out answers.
