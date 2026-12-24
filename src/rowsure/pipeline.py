@@ -1,8 +1,12 @@
 """Connect records and route module failures to a null REVIEW."""
-from rowsure.contracts import Decision, Fault
-from rowsure.fakes import FakeReader, FakeReconciler, FakeWitness, load_case
+import json
+from pathlib import Path
+
+from rowsure.contracts import Decision, Fault, Read
+from rowsure.fakes import FakeReader, FakeReconciler, FakeWitness, _align_provenance, load_case
 from rowsure.ingest import render
 from rowsure.policy import decide
+from rowsure.reconcile import RealReconciler
 
 
 class Pipeline:
@@ -61,3 +65,38 @@ def ingest_and_run(data: bytes, page_index: int, request, pipeline: Pipeline, ar
         page_id=rendered.page_id, page_hash=rendered.page_hash, arm=arm
     ))
     return pipeline.run(aligned_request, rendered, arm)
+
+
+class SavedReader:
+    """Reader that replays precomputed Read records from memory or a JSON file."""
+
+    def __init__(self, reads, *, align_provenance=False):
+        self.align_provenance = align_provenance
+        self._by_arm = {}
+        self._by_request = {}
+        if isinstance(reads, (str, Path)):
+            reads = json.loads(Path(reads).read_text(encoding='utf-8'))
+        items = reads if isinstance(reads, list) else (
+            [reads] if isinstance(reads, Read) or ('request_id' in reads and 'prompt_id' in reads)
+            else list(reads.values())
+        )
+        for item in items:
+            record = Read.model_validate(item)
+            self._by_arm[(record.request_id, record.arm)] = record
+            self._by_request.setdefault(record.request_id, record)
+
+    def read(self, page, request, arm):
+        record = self._by_arm.get((request.request_id, arm)) or self._by_request.get(request.request_id)
+        if record is None:
+            raise KeyError(f'missing saved read for {request.request_id} ({arm})')
+        return _align_provenance(record, request, page) if self.align_provenance else record
+
+
+def saved_pipeline(reads, witness, config=None, *, align_provenance=False):
+    """Build a Pipeline using SavedReader, the given witness, and RealReconciler."""
+    return Pipeline(
+        SavedReader(reads, align_provenance=align_provenance),
+        witness,
+        RealReconciler(),
+        config if config is not None else {'allow_common': True},
+    )

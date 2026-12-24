@@ -224,3 +224,72 @@ def score(root, out, traps_passed=False):
     atomic(out / "ledger.json", encode(ledger))
     atomic(out / "summary.json", encode(result))
     return result
+
+
+def i4_ablation(items, config=None):
+    """Compare address-only, digits-only, and combined (both) evidence checks (I4)."""
+    from rowsure.amounts import parse
+    from rowsure.contracts import Decision
+    from rowsure.policy import decide
+    from rowsure.reconcile import build
+
+    cfg = config if config is not None else {"allow_common": True}
+    modes = ("address_only", "digits_only", "both")
+    counts = {m: dict(total=0, accept=0, correct=0, wrong=0, review=0, abstain=0) for m in modes}
+
+    def record(mode, decision, gold):
+        c = counts[mode]
+        c["total"] += 1
+        if decision.status == "ACCEPT":
+            c["accept"] += 1
+            ok = (
+                gold.answerable
+                and parse(gold_adapter[mode], decision.value) == parse(gold_adapter[mode], gold.value)
+                and (not gold.source_cell or set(decision.sources) == set(gold.source_cell))
+            )
+            c["correct" if ok else "wrong"] += 1
+        elif decision.status == "ABSTAIN":
+            c["abstain"] += 1
+        else:
+            c["review"] += 1
+
+    for q, page, read, witness, gold in items:
+        gold_adapter = {m: q.adapter for m in modes}
+        e = build(q, page, [read], witness, q.adapter)
+        both_dec = decide(e, cfg)
+        record("both", both_dec, gold)
+
+        addr_slots = [s.model_copy(update=dict(witness=s.patram, supported=True)) for s in e.slots]
+        addr_e = e.model_copy(update=dict(slots=addr_slots, readings_agree=True, support="SAME_VALUE"))
+        record("address_only", decide(addr_e, cfg), gold)
+
+        p_val = parse(q.adapter, read.primary)
+        matched = [
+            f"{q.page_id}/{c.table_id}"
+            for c in witness.cells
+            if p_val is not None and parse(q.adapter, c.raw) == p_val
+        ]
+        if p_val is not None and matched:
+            digits_dec = Decision(
+                run_id=q.run_id,
+                page_hash=q.page_hash,
+                arm=q.arm,
+                request_id=q.request_id,
+                status="ACCEPT",
+                value=read.primary,
+                reasons=["DIGITS_ONLY"],
+                sources=sorted(set(matched)),
+            )
+        else:
+            digits_dec = Decision(
+                run_id=q.run_id,
+                page_hash=q.page_hash,
+                arm=q.arm,
+                request_id=q.request_id,
+                status="REVIEW",
+                value=None,
+                reasons=["NO_DIGIT_MATCH"],
+            )
+        record("digits_only", digits_dec, gold)
+
+    return counts

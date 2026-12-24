@@ -223,3 +223,10 @@ def build(q, page, reads, w, adapter):
             )
         )
     )
+
+
+class RealReconciler:
+    """Pipeline-compatible reconciler delegating to reconcile.build."""
+
+    def build(self, request, page, reads, witness, adapter):
+        return build(request, page, reads, witness, adapter)
