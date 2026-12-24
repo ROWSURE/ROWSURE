@@ -1,6 +1,6 @@
 # RowSure Phase 2 implementation and handoff
 
-[Account setup and offline reading](Access-and-pilot.md) / [One-page Word report](RowSure-Phase-2.docx) / [Phase 1 foundation](../docs/phase1.md) / [Private GPU notebook template](../kaggle/phase2.ipynb)
+[Coordinator checklist](Phase-2-closeout.md) / [Prabhav’s Kaggle instructions](Prabhav.md) / [Account setup and offline reading](Access-and-pilot.md) / [One-page Word report](RowSure-Phase-2.docx) / [Phase 1 foundation](../docs/phase1.md) / [Private GPU notebook template](../kaggle/phase2.ipynb)
 
 **Decision on 24 December 2026 — Keep the pilot open.** The local CPU run covers all 48 development pages. We have no adjudicated labels or live Phase 2 Patram reads. The measured layout figures below answer an engineering question. They do not establish an improvement in model accuracy.
 
@@ -113,6 +113,8 @@ python scripts/phase2.py export
 Run the second lock command only when the first reported unresolved IDs. The seal records agreement, adjudicated IDs, input digests and a digest of the manifest. Existing locks and exports are protected against accidental overwrite. Use a fresh batch for any change. The worker ZIP contains 48 pages, permitted task fields and the seal digest. It excludes all labels and parent or sibling metadata.
 
 First verify model access using the [CPU-only access notebook](../kaggle/access_check.ipynb). Use the private [Kaggle notebook](../kaggle/phase2.ipynb) with the worker ZIP, the authorised HF_TOKEN secret and two T4 GPUs. The notebook reuses the Phase 1 installation and pinned snapshot download. It verifies reviewed Python sources before loading the model. Run `python scripts/build_phase2_notebook.py` after changing an embedded module. The local tests compare the notebook to its generator and compile the cells. They do not qualify hosted execution.
+
+When a teammate runs the model, use the [coordinator checklist](Phase-2-closeout.md). The final cell packages reads.json and run.json into RowSure-Results.zip for private return. The local collector verifies that archive and uses the Linux OCR rerun. The commands below are an alternative for a local worker. Use a fresh output directory with matching witness data.
 
 An equivalent worker with a reviewed snapshot can run the command below. Keep cache and output private. Copy the returned worker directory, including reads.json and run.json, to the local private worker path. Never put the labelled source tree on the GPU worker.
 

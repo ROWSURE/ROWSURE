@@ -90,6 +90,12 @@ def index(rows):
     return out
 
 
+class Disagreements(ValueError):
+    def __init__(self, ids):
+        self.ids = ids
+        super().__init__(f"adjudicate exactly these IDs: {ids}")
+
+
 def lock(root, a, b, adjudication=None):
     import re
 
@@ -144,7 +150,7 @@ def lock(root, a, b, adjudication=None):
             first = checked(settled[uid])
         rows.append(first)
     if set(conflicts) != set(settled):
-        raise ValueError(f"adjudicate exactly these IDs: {conflicts}")
+        raise Disagreements(conflicts)
     out = Path(root) / "review" / "locked.json"
     out.parent.mkdir(exist_ok=True)
     payload = encode(

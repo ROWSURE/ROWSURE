@@ -8,6 +8,9 @@ from rowsure import pilot
 from rowsure.metrics import score, freeze
 from rowsure.fakes import load_case
 from scripts.check_splits import validate
+from scripts import handoff
+from rowsure.patram import REVISION
+from scripts.build_phase2_notebook import RETURN
 
 
 def test_toy_packet_chain(tmp_path):
@@ -52,7 +55,7 @@ def test_toy_packet_chain(tmp_path):
             f"pages/x{i}.png" for i in range(48)
         }
         assert all(t["value"] is None for t in json.loads(z.read("labels.json")))
-    a, b = review / "a.json", review / "b.json"
+    a, b = review / "A.json", review / "B.json"
     a.write_bytes(encode(labels))
     b.write_bytes(encode(labels[1:]))
     with pytest.raises(ValueError):
@@ -60,10 +63,17 @@ def test_toy_packet_chain(tmp_path):
     b.write_bytes(encode([labels[0] | {"value": "11000"}] + labels[1:]))
     with pytest.raises(ValueError):
         pilot.lock(tmp_path, a, b)
-    fix = review / "fixed.json"
+    witness = tmp_path / "witnesses.json"
+    witness.write_bytes(encode(ocr))
+    with pytest.raises(ValueError, match="Adjudicate"):
+        handoff.prepare(tmp_path, witness)
+    assert [c["id"] for c in json.loads((review / "disputes.json").read_bytes())] == ["x0"]
+    assert not (review / "worker.zip").exists()
+    fix = review / "resolved.json"
     fix.write_bytes(encode(labels[:1]))
-    seal = pilot.lock(tmp_path, a, b, fix)
-    pilot.export(tmp_path)
+    packet = handoff.prepare(tmp_path, witness)
+    assert handoff.prepare(tmp_path, witness) == packet
+    seal = digest((review / "locked.json").read_bytes())
     with ZipFile(review / "worker.zip") as z:
         assert all(
             name.startswith("pages/") or name in ["manifest.json", "lock.sha256"]
@@ -113,6 +123,62 @@ def test_toy_packet_chain(tmp_path):
     report = score(tmp_path, tmp_path)
     assert report["gate"]["inventory"] == "inconclusive" and report["gate"]["common"] == "hold"
     assert report["arms"]["F"]["accepted"] == 48 and report["arms"]["F"]["joint_correct"] == 48
+    # Synthetic return uses the actual Kaggle packaging cell and a temporary output root.
+    settings = dict(
+        seal=seal,
+        tasks_hash=pilot.worker_hash(tmp_path),
+        revision=REVISION,
+        sample=False,
+        precision="fp16",
+        devices=["Tesla T4", "Tesla T4"],
+    )
+
+    def archive(name, values, options):
+        folder = tmp_path / name
+        folder.mkdir()
+        raw = encode(values)
+        (folder / "reads.json").write_bytes(raw)
+        (folder / "run.json").write_bytes(
+            encode(dict(block="block_json", settings=options, reads=digest(raw)))
+        )
+        dst = folder / "result.zip"
+        cell = RETURN.replace('Path("/kaggle/working/worker")', "folder").replace(
+            'Path("/kaggle/working/RowSure-Results.zip")', "dst"
+        )
+        exec(cell, {"folder": folder, "dst": dst})
+        return dst
+
+    valid = [
+        v
+        | dict(
+            origin="model",
+            prompt_id="direct" if v["arm"] == "B0" else "block_json",
+            raw_text="12000",
+        )
+        for v in reads
+    ]
+    destination = tmp_path / "pilot-evaluation"
+    for name, values, options in [
+        ("wrong_seal", valid, settings | dict(seal="x")),
+        ("bad_device", valid, settings | dict(devices=[])),
+        ("duplicate", valid[:-1] + valid[:1], settings),
+        ("injected", valid[:-1] + [valid[-1] | dict(origin="injected")], settings),
+        ("wrong_prompt", valid[:-1] + [valid[-1] | dict(prompt_id="block_table")], settings),
+        ("missing_raw", valid[:-1] + [valid[-1] | dict(raw_text=None)], settings),
+    ]:
+        with pytest.raises(ValueError):
+            handoff.collect(tmp_path, witness, archive(name, values, options), destination)
+        assert not destination.exists()
+    result = archive("mock", valid, settings)
+    handoff.collect(tmp_path, witness, result, destination)
+    assert "47/48" in (destination / "P4.md").read_text(encoding="utf8")
+    assert len(json.loads((destination / "ledger.json").read_bytes())) == 48
+    with pytest.raises(FileExistsError):
+        handoff.collect(tmp_path, witness, result, destination)
+    with ZipFile(result, "a") as archive_file:
+        archive_file.writestr("labels.json", "[]")
+    with pytest.raises(ValueError, match="Return only"):
+        handoff.collect(tmp_path, witness, result, tmp_path / "should_not_exist")
     with pytest.raises(FileExistsError):
         freeze(tmp_path, tmp_path, witness, tmp_path)
     (tmp_path / "predictions.json").write_text("[]")
@@ -153,3 +219,12 @@ def test_worker_notebook():
     for cell in expected["cells"]:
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), "worker", "exec")
+
+
+def test_pack_contents(tmp_path):
+    pack = tmp_path / "Prabhav.zip"
+    handoff.make_pack(pack)
+    with ZipFile(pack) as z:
+        assert sorted(z.namelist()) == ["START-HERE.md", "access_check.ipynb", "phase2.ipynb"]
+    with pytest.raises(FileExistsError):
+        handoff.make_pack(pack)

@@ -61,6 +61,29 @@ def access_notebook():
     )
 
 
+RETURN = """from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+import json
+from rowsure.runner import digest
+
+
+def save_result(folder, destination):
+    run = (folder / "run.json").read_bytes()
+    raw = (folder / "reads.json").read_bytes()
+    rows = json.loads(raw)
+    if len(rows) != 96 or digest(raw) != json.loads(run)["reads"]:
+        raise ValueError("Incomplete or changed model records")
+    with ZipFile(destination, "x", ZIP_DEFLATED) as archive:
+        archive.writestr("reads.json", raw)
+        archive.writestr("run.json", run)
+    print("Saved 96 records. Faults retained", sum(bool(r.get("fault")) for r in rows))
+    print("Return only", destination)
+
+
+save_result(Path("/kaggle/working/worker"), Path("/kaggle/working/RowSure-Results.zip"))
+"""
+
+
 def build():
     nb = json.loads((ROOT / "kaggle/phase1.ipynb").read_bytes())
     nb["cells"] = nb["cells"][:1]
@@ -135,6 +158,7 @@ verify_worker(jobs)
         bootstrap,
         download,
         "print(infer(jobs,Path('/kaggle/working/worker'),snapshot,block='block_json'))\n",
+        RETURN,
     ]:
         compile(src, "worker", "exec")
         nb["cells"].append(
@@ -153,7 +177,7 @@ verify_worker(jobs)
             metadata={},
             source=[
                 "# RowSure Phase 2 private pilot\n",
-                "Use the approved dual T4 runtime and HF_TOKEN secret. Attach only the private, label-free worker export after adjudication. Keep output private. Restore a prior cache to /kaggle/working/worker/cache before resuming.",
+                "Use the approved dual T4 runtime and HF_TOKEN secret. Attach only the private, label-free worker export after adjudication. Keep output private. Restore a prior cache to /kaggle/working/worker/cache before resuming. Return only RowSure-Results.zip from the last cell.",
             ],
         ),
     )
