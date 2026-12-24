@@ -1,6 +1,6 @@
 # Phase 2 | Coordinator checklist
 
-**Status before model inference.** We have a validated batch of 48 named-column pages, its Linux OCR records, two independently shuffled blank forms and a separate 48-page common-mode exercise. We have zero independent submissions on file and zero live Phase 2 reads. No accuracy gain, winner or P4 promotion can be claimed.
+**Completed development run.** The [pilot decision](Phase-2-results.md) records the 96 returned model reads and the automated resolution used for this run. The checklist below describes the separate human-adjudicated procedure for future batches. The development pilot has no third-reader sign-off.
 
 ## Which file goes to whom?
 

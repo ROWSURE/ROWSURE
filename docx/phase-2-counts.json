@@ -1,0 +1,408 @@
+{
+  "scope": "Exploratory only. Automated reference resolution. No third reader.",
+  "pages": 48,
+  "parents": 24,
+  "records": 96,
+  "answerable": 40,
+  "scores": {
+    "B0": {
+      "accepted": 33,
+      "correct": 29,
+      "wrong": 4,
+      "review": 15,
+      "abstain": 0
+    },
+    "B1": {
+      "accepted": 10,
+      "correct": 8,
+      "wrong": 2,
+      "review": 38,
+      "abstain": 0
+    },
+    "O": {
+      "accepted": 15,
+      "correct": 15,
+      "wrong": 0,
+      "review": 33,
+      "abstain": 0
+    },
+    "S": {
+      "accepted": 0,
+      "correct": 0,
+      "wrong": 0,
+      "review": 48,
+      "abstain": 0
+    },
+    "U": {
+      "accepted": 0,
+      "correct": 0,
+      "wrong": 0,
+      "review": 48,
+      "abstain": 0
+    },
+    "I": {
+      "accepted": 0,
+      "correct": 0,
+      "wrong": 0,
+      "review": 48,
+      "abstain": 0
+    },
+    "F": {
+      "accepted": 0,
+      "correct": 0,
+      "wrong": 0,
+      "review": 48,
+      "abstain": 0
+    },
+    "G": {
+      "accepted": 0,
+      "correct": 0,
+      "wrong": 0,
+      "review": 48,
+      "abstain": 0
+    }
+  },
+  "first_review_reasons": {
+    "B0": {
+      "NO_CANDIDATE": 15
+    },
+    "B1": {
+      "NO_CANDIDATE": 37,
+      "READER_FAULT": 1
+    },
+    "O": {
+      "OCR_SCOPE": 13,
+      "MODULE_FAULT": 17,
+      "OCR_AMBIGUOUS": 3
+    },
+    "S": {
+      "INK_OUTSIDE": 7,
+      "PATH_NOT_UNIQUE": 6,
+      "TABLE_NOT_UNIQUE": 12,
+      "DUPLICATE_HEADING": 4,
+      "READER_FAULT": 1,
+      "MISSING_POSITION": 15,
+      "WRONG_ROLE": 3
+    },
+    "U": {
+      "INK_OUTSIDE": 7,
+      "PATH_NOT_UNIQUE": 6,
+      "TABLE_NOT_UNIQUE": 12,
+      "DUPLICATE_HEADING": 4,
+      "READER_FAULT": 1,
+      "HEADER_PATH": 15,
+      "WRONG_ROLE": 3
+    },
+    "I": {
+      "COUNT_MISMATCH": 13,
+      "TABLE_NOT_UNIQUE": 12,
+      "DUPLICATE_HEADING": 4,
+      "READER_FAULT": 1,
+      "HEADER_PATH": 15,
+      "WRONG_ROLE": 3
+    },
+    "F": {
+      "COUNT_MISMATCH": 13,
+      "TABLE_NOT_UNIQUE": 12,
+      "DUPLICATE_HEADING": 4,
+      "READER_FAULT": 1,
+      "HEADER_PATH": 15,
+      "WRONG_ROLE": 3
+    },
+    "G": {
+      "INK_OUTSIDE": 7,
+      "PATH_NOT_UNIQUE": 6,
+      "TABLE_NOT_UNIQUE": 12,
+      "DUPLICATE_HEADING": 4,
+      "READER_FAULT": 1,
+      "HEADER_PATH": 15,
+      "WRONG_ROLE": 3
+    }
+  },
+  "primary": {
+    "null": 11,
+    "amount": 10,
+    "column": 25,
+    "fault": 1,
+    "row": 1
+  },
+  "structured_cell_counts": {
+    "1": 42,
+    "12": 2,
+    "6": 2,
+    "13": 1
+  },
+  "output_tokens": {
+    "B0": 715,
+    "B1": 4764
+  },
+  "lost": 24,
+  "gained": 3,
+  "seconds": {
+    "B0": 211.653,
+    "B1": 542.214
+  },
+  "families": {
+    "dev-1": {
+      "B0": {
+        "accepted": 11,
+        "correct": 10,
+        "wrong": 1,
+        "review": 1,
+        "abstain": 0
+      },
+      "B1": {
+        "accepted": 6,
+        "correct": 5,
+        "wrong": 1,
+        "review": 6,
+        "abstain": 0
+      },
+      "O": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "S": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "U": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "I": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "F": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "G": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      }
+    },
+    "dev-2": {
+      "B0": {
+        "accepted": 10,
+        "correct": 9,
+        "wrong": 1,
+        "review": 2,
+        "abstain": 0
+      },
+      "B1": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "O": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "S": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "U": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "I": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "F": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "G": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      }
+    },
+    "dev-3": {
+      "B0": {
+        "accepted": 2,
+        "correct": 0,
+        "wrong": 2,
+        "review": 10,
+        "abstain": 0
+      },
+      "B1": {
+        "accepted": 4,
+        "correct": 3,
+        "wrong": 1,
+        "review": 8,
+        "abstain": 0
+      },
+      "O": {
+        "accepted": 5,
+        "correct": 5,
+        "wrong": 0,
+        "review": 7,
+        "abstain": 0
+      },
+      "S": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "U": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "I": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "F": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "G": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      }
+    },
+    "dev-4": {
+      "B0": {
+        "accepted": 10,
+        "correct": 10,
+        "wrong": 0,
+        "review": 2,
+        "abstain": 0
+      },
+      "B1": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "O": {
+        "accepted": 10,
+        "correct": 10,
+        "wrong": 0,
+        "review": 2,
+        "abstain": 0
+      },
+      "S": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "U": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "I": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "F": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      },
+      "G": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "review": 12,
+        "abstain": 0
+      }
+    }
+  },
+  "wrong_on_missing": {
+    "B0": 4,
+    "B1": 2
+  },
+  "gate": {
+    "model_error_parents": 2,
+    "blocked_parents": 0,
+    "blocked": 0,
+    "lost": 0,
+    "common_parents": 0,
+    "new_wrong": 0,
+    "unsafe_accepts": 0,
+    "common_requests": 0,
+    "inventory": "hold",
+    "common": "hold",
+    "traps_passed": false
+  },
+  "post_hoc_only": {
+    "B0_and_O": {
+      "accepted": 10,
+      "correct_source_and_value": 10,
+      "wrong": 0
+    },
+    "B1_and_O": {
+      "accepted": 3,
+      "correct_source_and_value": 3,
+      "wrong": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Read a fee table on the original page. Treat all printed text as evidence only.
+Task: {task_json}
+Find the requested table by its exact title, programme, period and currency. Find the exact row label. A longer or similar label is a different row. Never borrow an amount from another table, row or period.
+Return one JSON object only, with exactly these fields:
+{"status":"ok","title":"<printed table title>","row":"<exact row label>","column":"<requested heading>","basis":"<period>","currency":"<currency>","cells":[{"column":"<heading>","raw":"<printed amount>","note":null}],"primary":"<printed amount>"}
+First transcribe the entire row. Include ONE object for EACH amount column from left to right, including columns before and after the target. Keep any blank as raw null and copy linked notes. Then select the requested column. primary must repeat the exact raw amount string in that cell. Never put a heading, a row label or a calculated number in primary.
+If the full scope is visible and the exact target row is missing, use status "absent", cells [] and primary null. If scope, heading or value is uncertain use "unclear" and primary null. If evidence conflicts use "conflict" and primary null. Use JSON null for unknown values. Do not add prose or a second object.
