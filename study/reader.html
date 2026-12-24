@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RowSure • independent transcription</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#112e41;font:16px/1.5 system-ui,sans-serif}header{background:#112e41;color:white;padding:16px 3vw;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;padding:20px}section,aside{background:white;border-radius:12px;padding:20px}aside{align-self:start}
+h1{font-size:21px;margin:8px 0 12px}small{color:#416779}#paper{overflow:auto;max-height:76vh;border:1px solid #c6d4dc}img{display:block;width:100%}.large{width:auto;max-width:none}
+button,select,input,.import{border:1px solid #a2bbc6;background:white;color:#112e41;border-radius:6px;padding:9px;font:inherit;max-width:100%}button,.import{cursor:pointer}button:hover,.import:hover{background:#eff9f7}button:disabled{opacity:.5;cursor:default}
+label{display:block;margin:12px 0 4px}select,input{width:100%}.action{background:#066c65;color:white;border-color:#066c65}.action:hover{background:#055d57}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}header .bar{margin:0}
+#note{color:#904318;min-height:1.6em}#progress{font-weight:bold}progress{width:100%;accent-color:#066c65}#task{padding:12px;border-radius:6px;background:#edf7f7}
+@media(max-width:880px){main{display:block;padding:8px}aside{margin-top:8px}#paper{max-height:52vh}}
+</style>
+<header><strong>RowSure / Independent reading</strong><span id="progress"></span><div class="bar"><button id="draft">Save progress</button><label class="import" style="margin:0">Resume<input type="file" hidden id="file" accept=".json"></label><button id="done" class="action">Export labels</button></div></header>
+<main><section><div class="bar"><button id="back">Previous</button><select id="jump" style="width:135px" aria-label="Page"></select><button id="next">Next</button><button id="zoom">Actual size</button></div>
+<div id="paper"><img id="image" alt="Full fictional page for transcription"></div>
+<p>Work independently. Use only the printed evidence. Count tables from the top and body rows below all headings. Count amount columns from the left, excluding the row label. All positions start at 1.</p>
+<small>Offline exercise. Save progress before closing. To resume, select your own saved file. Keep your results private until you finish.</small></section>
+<aside><progress id="bar"></progress><h1 id="title"></h1><div id="task"></div>
+<label for="scope">Can you verify the full scope?</label><select id="scope"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No, something is unclear</option></select>
+<label for="answer">Is there one supported answer?</label><select id="answer"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select>
+<label for="value">Printed amount in INR</label><input id="value" autocomplete="off" placeholder="Copy exactly if answerable">
+<label for="sources">Source positions</label><input id="sources" autocomplete="off" placeholder="Table/row/column">
+<small>For example, 1/2/1, 1/2/2. Include all applicable cells. Leave empty if there is no source.</small>
+<p id="note" aria-live="polite"></p><button class="action" id="save">Record and continue</button></aside></main>
+<script>
+"use strict";
+const batch=__BATCH__, tasks=batch.tasks, $=id=>document.getElementById(id);
+let current=0, rows=tasks.map(()=>null),dirty=false;
+
+function redraw(){
+ const n=rows.filter(Boolean).length,t=tasks[current];
+ $('progress').textContent=batch.reader+'   /   '+n+' of '+tasks.length+' recorded';
+ $('bar').max=tasks.length;$('bar').value=n;
+ $('title').textContent=t.table+' • '+t.row;
+ $('task').textContent=t.mode==='common'?'Is one amount printed across all comparable plans for the semester? Check each heading and note.':'Copy the semester amount for '+t.column+'. Check the named row and section.';
+ $('image').src=batch.pages[current];$('jump').replaceChildren(...tasks.map((x,i)=>new Option((rows[i]?'✓ ':'')+'Page '+(i+1),i)));
+ $('jump').value=current;$('back').disabled=!current;$('next').disabled=current===tasks.length-1;$('done').disabled=n!==tasks.length;
+ const r=rows[current];$('scope').value=r?(r.complete?'yes':'no'):'';$('answer').value=r?(r.answerable?'yes':'no'):'';
+ $('value').value=r?.value||'';$('sources').value=r?r.sources.map(x=>x.slice(t.id.length+1).replace(/[trc]/g,'')).join(', '):'';
+ $('note').textContent='';$('paper').scrollTop=0;$('paper').scrollLeft=0;
+}
+function move(i){current=i;redraw()}
+$('back').onclick=()=>move(current-1);$('next').onclick=()=>move(current+1);$('jump').onchange=()=>move(+$('jump').value);
+$('zoom').onclick=()=>{$('zoom').textContent=$('image').classList.toggle('large')?'Fit page':'Actual size'};
+function record(){
+ let s=$('scope').value,a=$('answer').value,v=$('value').value.trim(),src=$('sources').value.trim();
+ if(!s||!a)throw Error('Choose both answers.');
+ if(a==='yes'&&(s!=='yes'||!v||!src))throw Error('A supported amount needs complete scope, value and sources.');
+ if(a==='no'&&v)throw Error('Leave the amount empty when unanswerable.');
+ if(v&&!/^₹?\s*(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d?(?:,\d{2})*,\d{3})(?:\.\d{2}|\/-)?$/.test(v))throw Error('Check the printed number and comma grouping.');
+ const t=tasks[current],parts=src?src.split(',').map(x=>x.trim()):[];
+ if(parts.some(x=>!(/^[1-9]\d*\/[1-9]\d*\/[1-9]\d*$/.test(x)))||new Set(parts).size!==parts.length)throw Error('Use distinct positions such as 1/2/1.');
+ if(a==='yes'&&(t.mode==='common'?parts.length<2:parts.length!==1))throw Error('Check the number of sources for this question.');
+ if(a==='yes'&&t.mode==='common'&&new Set(parts.map(x=>x.slice(0,x.lastIndexOf('/')))).size!==1)throw Error('Use columns in a single table and row.');
+ rows[current]={...t,answerable:a==='yes',complete:s==='yes',value:v||null,sources:parts.map(x=>{let [i,j,k]=x.split('/');return t.id+'/t'+i+'/r'+j+'/c'+k})};dirty=true;
+}
+$('save').onclick=()=>{try{record();let i=rows.findIndex((r,j)=>!r&&j>current);if(i<0)i=rows.indexOf(null);move(i<0?current:i);if(i<0)$('note').textContent='Ready to export.'}catch(e){$('note').textContent=e.message}};
+function download(name,data){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);dirty=false}
+$('draft').onclick=()=>download(batch.reader+'-progress.json',{reader:batch.reader,rows});
+$('done').onclick=()=>{if(rows.every(Boolean))download(batch.reader+'.json',rows)};
+$('file').onchange=async()=>{try{let r=JSON.parse(await $('file').files[0].text());if(r.reader!==batch.reader||r.rows.length!==tasks.length||!r.rows.every((v,i)=>v===null||(v.id===tasks[i].id&&v.page_hash===tasks[i].page_hash&&Array.isArray(v.sources))))throw Error();rows=r.rows;move(Math.max(0,rows.indexOf(null)))}catch{$('note').textContent='Choose the correct progress file.'}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+redraw();
+</script></html>
