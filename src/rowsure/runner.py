@@ -77,7 +77,7 @@ def cached(reader, q, page, arm, settings, root):
         or (q.page_hash, q.run_id, q.page_id) != (page.page_hash, page.run_id, page.page_id)
     ):
         raise ValueError("provenance")
-    prompt = "direct" if arm == "B0" else reader.block
+    prompt = getattr(reader, "direct", "direct") if arm == "B0" else reader.block
     spec = dict(
         request=q.model_dump(),
         image=q.page_hash,
@@ -88,7 +88,7 @@ def cached(reader, q, page, arm, settings, root):
         prompt_id=prompt,
         code={
             f: digest(Path(__file__).with_name(f).read_bytes())
-            for f in ("reader.py", "patram.py", "runner.py")
+            for f in ("reader.py", "patram.py", "runner.py", "table_html.py")
         },
     )
     key = digest(encode(spec))

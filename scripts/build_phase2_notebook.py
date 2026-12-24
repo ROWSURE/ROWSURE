@@ -119,6 +119,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
             "patram",
             "adapters",
             "amounts",
+            "table_html",
         )
     ]
     files += ["prompts/" + name + ".txt" for name in ("direct", "block_json", "block_table")]

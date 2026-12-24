@@ -5,6 +5,10 @@ from pathlib import Path
 
 from rowsure.contracts import Fault, Read, ReadCell, TokenScore
 from rowsure.patram import ask
+from rowsure.table_html import lookup
+
+BLOCKS = ("block_json", "block_table", "block_table_candidate", "block_html")
+DIRECT = ("direct", "direct_title")
 
 
 def _unique_pairs(pairs):
@@ -56,13 +60,14 @@ def parse_structured(raw, *, hit_cap=False):
 
 
 class PatramReader:
-    def __init__(self, processor, model, *, prompt_dir="prompts", cap=512, block="block_json", ask_fn=None):
+    def __init__(self, processor, model, *, prompt_dir="prompts", cap=512, block="block_json", direct="direct", ask_fn=None):
         self.processor = processor
         self.model = model
         self.prompt_dir = Path(prompt_dir)
-        if block not in ("block_json", "block_table"):
+        if block not in BLOCKS or direct not in DIRECT:
             raise ValueError("unknown prompt")
         self.block = block
+        self.direct = direct
         self.cap = cap
         self.ask_fn = ask_fn or ask
 
@@ -75,7 +80,7 @@ class PatramReader:
             arm=arm,
             request_id=request.request_id,
             origin="model",
-            prompt_id="direct" if arm == "B0" else self.block,
+            prompt_id=self.direct if arm == "B0" else self.block,
         )
         task = request.model_dump(
             include={
@@ -100,7 +105,11 @@ class PatramReader:
                     "Return ABSENT for a missing row or UNCLEAR for a blank, conflict or uncertainty."
                 )
             else:
-                prompt = (self.prompt_dir / "direct.txt").read_text(encoding="utf8").format(**task)
+                prompt = (self.prompt_dir / f"{self.direct}.txt").read_text(encoding="utf8").format(**task)
+        elif self.block == "block_html":
+            prompt = (self.prompt_dir / "block_html.txt").read_text(encoding="utf8").strip()
+            if request.table_title:
+                prompt += f' Parse only the "{request.table_title}" table.'
         else:
             prompt = (
                 (self.prompt_dir / f"{self.block}.txt")
@@ -132,7 +141,12 @@ class PatramReader:
                 if raw.casefold() in {"absent", "not found", "not on page"}:
                     return Read(**meta, **captured, status="absent", native_abstain=True)
                 return Read(**meta, **captured, status="ok", primary=raw)
-            parsed, fenced = parse_structured(result["raw_text"])
+            if self.block == "block_html":
+                captured["table_html"] = result["raw_text"]
+                parsed, fenced = lookup(result["raw_text"], request)
+                parsed["cells"] = [ReadCell.model_validate(c) for c in parsed["cells"]]
+            else:
+                parsed, fenced = parse_structured(result["raw_text"])
             return Read(
                 **meta,
                 **captured,
