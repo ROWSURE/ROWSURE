@@ -39,6 +39,26 @@ These are 384 decisions over 48 related pages. They are neither independent tria
 
 The original generator makes **48 specific requests and zero common requests**. That makes common-mode benefit unmeasurable on this batch. We kept its questions intact. A separate eight-case fixture check shows how the rules differ. F accepts equal, supported amounts. It holds a dissenting value, unreadable value, unresolved note, open edge and a detected additional column. G releases on that last case. Two known unsafe cases still release under F when both paths omit the same column or misread the same digits. The hidden-column fixture represents identical observed evidence with different underlying truth. It does not simulate a crop detector.
 
+## Linux replication and the common-amount comparison
+
+We repeated the original 48-page run using Python 3.12 and Tesseract 5.5.4 under Ubuntu 24.04 on WSL. We copied the hash-checked English data to local Linux storage and ran three CPU processes. The original page bytes were unchanged. We observed the same aggregate counts as on Windows for text, layout warnings, table columns and the eight routing branches. These checks do not establish byte-for-byte OCR equivalence.
+
+We also rendered [48 additional pages](Access-and-pilot.md#separate-development-batch-for-common-amounts) with seed 8241 and Arial. The 96 page hashes across both batches were distinct. All 48 new pages produced OCR text and all 48 tables had the intended number of ruled columns. Six pages with notes triggered OPEN_SIDE. This flag held the pages without interpreting the footnotes.
+
+| Supplement | Pages | F accepted | F held | Reason for holding |
+|---|---:|---:|---:|---|
+| Equal amounts in every plan | 24 | 24 | 0 | — |
+| Unrelated row changed | 6 | 6 | 0 | — |
+| Different amount in last plan | 6 | 0 | 6 | Conflicting amounts |
+| Blank plan | 6 | 0 | 6 | Missing support |
+| Annual exception on a semester page | 6 | 0 | 6 | Open scope |
+
+In our first development pass the OCR-only control held every common request by construction. We fixed that control to compare the full row on its own. We also changed the common direct prompt to ask for one amount because its parser expects a scalar. No live prompts had run. The original specific prompt is unchanged.
+
+**The corrected OCR-only control and F agreed on all 48 routing decisions.** Each accepted 30 and held 18. F received an injected first nonblank proposal and the generated row. The control received only OCR. Neither result measures Patram accuracy. This experiment establishes no advantage for F over OCR. Keep common mode on hold pending independent labels, real reads and the safety audit.
+
+For the 12-item arithmetic check, eight releases include six correct and two incorrect. Two items go to review and two to abstention. Coverage is 8/12, yield is 6/12 and silent errors are 2/12. Accepted accuracy is 6/8, risk is 2/8 and source accuracy is 5/8. The test also checks the two false abstentions among 11 answerable items and the one release on the sole unanswerable item. This is a crafted test case.
+
 ## Reproduce the CPU work
 
 Run from the repository root using a clean Python 3.12 environment. The CPU lock includes the FastAPI dependency lock. The code uses the Phase 1 schemas and does not regenerate them.
@@ -54,7 +74,7 @@ python scripts/check_repository.py
 python scripts/check_common.py
 ~~~
 
-The smoke path uses eight Phase 1 fixtures. It returned five accepts, two reviews and one abstention. The starter check exercised 23 assertions and 64 combinations. All 84 local tests passed after adding the access and handoff checks. The test client emitted one deprecation warning about its HTTP transport. The automated cases also cover interruption and restart, typed amounts, label conflicts, frozen-record integrity, API isolation, the two known misses and the notebook source check.
+The smoke path uses eight Phase 1 fixtures. It returned five accepts, two reviews and one abstention. The starter check exercised 23 assertions and 64 combinations. The expanded suite includes separate tests for the direct prompt and the OCR-only comparison. The test client emitted one deprecation warning about its HTTP transport. The automated cases also cover interruption and restart, typed amounts, label conflicts, frozen-record integrity, API isolation, the two known misses and the notebook source check.
 
 For a new development batch, put the verified [English](https://github.com/tesseract-ocr/tessdata_best/blob/main/eng.traineddata) and [Hindi](https://github.com/tesseract-ocr/tessdata_best/blob/main/hin.traineddata) files in `private/tessdata`. Match [the configured digests](../configs/scope.yaml). The pilot CPU command checks the English digest before use. Install Edge for the generator or specify another installed Playwright browser channel and log it. Reuse identical page bytes for adjudication, OCR and inference. Do not regenerate over a labelled batch.
 
@@ -130,7 +150,7 @@ The approved source declaration is a user assertion. It cannot detect a misdecla
 ## Experiment status and remaining work
 
 - **P2 and P4.** Packets prepared. Independent labels, adjudication, live reads, error ledger and promotion decision pending.
-- **I1, I3, I5 and I6.** Local API, layout traps, branch faults and restart tests run. GPU interruption, actual call costs and a second Linux OCR run remain open. Merged headers and cases where both readers agree on an error remain important limits.
+- **I1, I3, I5 and I6.** Local API, layout traps, branch faults and restart tests run. We repeated the OCR exercise under Ubuntu. GPU interruption and actual call costs remain open. Merged headers and cases where both readers agree on an error remain important limits.
 - **D1 and D2.** Six previously inspected notice editions remain private development material. [Split checker](../scripts/check_splits.py) validates supplied lineage and permissions. It cannot discover duplicate clusters automatically. A custodian must assign unseen institutions and templates and complete the rights register. See [data protocol](Data-protocol.md).
 - **I2 and study.** No live prompt ranking or participant results. The consent text and task rules are prepared. The team must confirm 18 independent adult volunteers before measuring human effort.
 - **Next integration.** Keep the Phase 1 fake smoke path intact. Wire real inputs into the application only after the separate module checks and the pilot decision. No recalibration against held-out answers.

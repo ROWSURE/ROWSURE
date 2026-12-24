@@ -2,7 +2,7 @@
 
 from rowsure.contracts import Decision, Read, Witness
 from rowsure.reconcile import build, matching, meta, select
-from rowsure.adapters import amount, key, context
+from rowsure.adapters import amount, key, context, has
 from rowsure.policy import decide
 
 ARMS = ("B0", "B1", "O", "S", "U", "I", "F", "G")
@@ -52,8 +52,32 @@ def run(q, page, reads, witness, arm, config=None):
             return result("ACCEPT", "UNVERIFIED_CONTROL", r.primary, f"read/{q.request_id}/{arm}")
         if arm == "O":
             t, entries = select(q, w, q.row, q.table_title)
-            if not context(q, w.raw_text) or t.flags or q.mode == "common":
+            if not context(q, w.raw_text) or t.flags:
                 return review("OCR_SCOPE")
+            if q.mode == "common":
+                values = [amount(q.adapter, c.raw) for _, c in entries]
+                if (
+                    len(entries) < 2
+                    or len(entries) != t.n_cols_rules
+                    or len(entries) != t.n_cols_gutters
+                    or (q.programme and not has(t.title_text, q.programme))
+                    or None in values
+                    or len(set(values)) != 1
+                    or any(
+                        not c.header_path
+                        or c.header_path[-1] != c.col
+                        or any("*" in part for part in c.header_path)
+                        for _, c in entries
+                    )
+                ):
+                    return review("OCR_AMBIGUOUS")
+                return Decision(
+                    **meta(q),
+                    status="ACCEPT",
+                    reasons=["OCR_ONLY"],
+                    value=entries[0][1].raw,
+                    sources=sorted(a for a, _ in entries),
+                )
             hits = [(a, c) for a, c in entries if not q.column or key(c.col) == key(q.column)]
             if len(hits) != 1 or amount(q.adapter, hits[0][1].raw) is None:
                 return review("OCR_AMBIGUOUS")

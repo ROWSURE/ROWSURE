@@ -356,3 +356,39 @@ def test_absence_needs_a_real_column():
     b.primary = None
     b.cells = []
     assert run(q, p, r, w, "F").status == "REVIEW"
+
+
+def test_common_ocr_control_is_independent():
+    q, p, _, w = case("common")
+    result = run(q, p, {}, w, "O")
+    assert result.status == "ACCEPT" and len(result.sources) >= 2
+    for bad in (None, "99,999"):
+        changed = w.model_copy(deep=True)
+        changed.cells[-1].raw = bad
+        assert run(q, p, {}, changed, "O").status == "REVIEW"
+    w.tables[0].flags = ["NOTE"]
+    assert run(q, p, {}, w, "O").status == "REVIEW"
+
+
+def test_direct_common_requests_a_single_answer(monkeypatch):
+    from rowsure import reader
+
+    q, p, _, _ = case("common")
+    prompts = []
+
+    def ask(processor, model, image, prompt, cap):
+        prompts.append(prompt)
+        return dict(
+            raw_text="12,000",
+            hit_cap=False,
+            n_in_tokens=10,
+            n_out_tokens=4,
+            elapsed_seconds=1.0,
+            token_scores=[],
+            fault=None,
+        )
+
+    monkeypatch.setattr(reader, "ask", ask)
+    r = reader.PatramReader(None, None).read(p, q, "B0")
+    assert r.primary == "12,000" and len(prompts) == 1
+    assert q.row in prompts[0] and "single" in prompts[0] and "period" in prompts[0]

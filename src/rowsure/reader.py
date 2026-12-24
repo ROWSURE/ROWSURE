@@ -93,7 +93,10 @@ class PatramReader:
                 prompt = request.question
             elif request.mode == "common":
                 prompt = (
-                    f'For "{request.row}", list the amount in every column, exactly as printed.'
+                    f'In "{request.table_title}", what single {request.currency} amount for '
+                    f'"{request.row}" is shared by every {request.basis} plan? '
+                    "Return just the printed number if all columns agree in amount and period. "
+                    "Return ABSENT for a missing row or UNCLEAR for a blank, conflict or uncertainty."
                 )
             else:
                 prompt = (self.prompt_dir / "direct.txt").read_text(encoding="utf8").format(**task)
