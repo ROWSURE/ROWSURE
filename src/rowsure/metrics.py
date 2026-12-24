@@ -6,7 +6,7 @@ from rowsure.adapters import amount, key
 from rowsure.arms import ARMS, replay
 from rowsure.contracts import Read, Witness
 from rowsure.runner import encode, digest, atomic, jobs
-from rowsure.pilot import index
+from rowsure.pilot import index, worker_hash
 from rowsure.reconcile import matching
 
 
@@ -65,10 +65,16 @@ def gate(ledger, *, traps_passed=False):
     gains = {
         v["F"]["parent"]
         for v in ledger
-        if v["F"]["mode"] == "common" and right(v, "F") and not right(v, "I")
+        if v["F"]["mode"] == "common"
+        and right(v, "F")
+        and v["F"]["source_ok"] is True
+        and not right(v, "I")
     }
     harms = sum(wrong(v, "F") and not wrong(v, "I") for v in ledger)
-    unsafe = sum(accepted(v, "F") and not v["F"]["complete"] for v in ledger)
+    unsafe = sum(
+        accepted(v, "F") and (not v["F"]["complete"] or v["F"]["source_ok"] is not True)
+        for v in ledger
+    )
     return dict(
         model_error_parents=len(errs),
         blocked_parents=len(saved),
@@ -95,6 +101,8 @@ def freeze(root, worker, ocr, out):
 
     config = yaml.safe_load(Path("configs/policy.yaml").read_text())
     run = json.loads((worker / "run.json").read_bytes())
+    if run["settings"].get("tasks_hash") != worker_hash(root):
+        raise ValueError("worker tasks changed")
     raw = (worker / "reads.json").read_bytes()
     if run["reads"] != digest(raw):
         raise ValueError("changed reads")

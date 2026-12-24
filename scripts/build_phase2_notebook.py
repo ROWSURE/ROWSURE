@@ -6,9 +6,85 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+ACCESS = """from kaggle_secrets import UserSecretsClient
+from huggingface_hub import HfApi, hf_hub_download
+
+
+def check_access():
+    try:
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+        if not token or not token.strip():
+            return "Enable HF_TOKEN for this private notebook in Add-ons / Secrets."
+    except Exception:
+        return "Enable HF_TOKEN for this private notebook in Add-ons / Secrets."
+    try:
+        HfApi().whoami(token=token)
+    except Exception:
+        return "Check internet and the Hugging Face credential."
+    try:
+        hf_hub_download("bharatgenai/Patram1.5-7B", "config.json",
+                        revision="02bef1fe7f87ee19288aacca852a7314567e3d96",
+                        token=token, force_download=True, cache_dir="/kaggle/temp/rowsure-check")
+    except Exception:
+        return "Signed in. Check Patram approval, token scope and internet."
+    return "Verified Hugging Face identity and access to the pinned Patram config."
+
+
+print(check_access())
+"""
+
+
+def access_notebook():
+    return dict(
+        nbformat=4,
+        nbformat_minor=4,
+        metadata={
+            "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}
+        },
+        cells=[
+            dict(
+                cell_type="markdown",
+                metadata={},
+                source=[
+                    "# RowSure / Check Patram access on CPU\\n",
+                    "Use a private Kaggle notebook with internet, no accelerator and HF_TOKEN enabled. This checks only identity and config access. No images, model weights or Kaggle API keys are needed.",
+                ],
+            ),
+            dict(
+                cell_type="code",
+                execution_count=None,
+                metadata={},
+                outputs=[],
+                source=ACCESS.splitlines(keepends=True),
+            ),
+        ],
+    )
+
+
 def build():
     nb = json.loads((ROOT / "kaggle/phase1.ipynb").read_bytes())
-    nb["cells"] = nb["cells"][:2]
+    nb["cells"] = nb["cells"][:1]
+    download = """from huggingface_hub import snapshot_download
+from kaggle_secrets import UserSecretsClient
+
+
+def fetch_snapshot():
+    try:
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+        if token and token.strip():
+            return Path(snapshot_download("bharatgenai/Patram1.5-7B",
+                revision="02bef1fe7f87ee19288aacca852a7314567e3d96",
+                token=token, local_dir="/kaggle/temp/rowsure-patram"))
+    except Exception:
+        pass
+    raise RuntimeError("Run access_check.ipynb first. Check Secrets, approval, internet and disk.")
+
+
+snapshot = fetch_snapshot()
+os.environ.pop("HF_TOKEN", None)
+os.environ["HF_HUB_OFFLINE"] = "1"
+"""
+
     files = [
         "src/rowsure/" + name + ".py"
         for name in (
@@ -52,10 +128,12 @@ else:
     seals=list(base.rglob('lock.sha256'))
     assert len(seals)==1, 'Attach exactly one private worker bundle.'
     jobs=seals[0].parent
-from rowsure.pilot import infer  # noqa: E402
+from rowsure.pilot import infer, verify_worker  # noqa: E402
+verify_worker(jobs)
 """
     for src in [
         bootstrap,
+        download,
         "print(infer(jobs,Path('/kaggle/working/worker'),snapshot,block='block_json'))\n",
     ]:
         compile(src, "worker", "exec")
@@ -91,4 +169,7 @@ from rowsure.pilot import infer  # noqa: E402
 
 
 if __name__ == "__main__":
+    (ROOT / "kaggle/access_check.ipynb").write_text(
+        json.dumps(access_notebook(), indent=1) + "\n", encoding="utf8"
+    )
     (ROOT / "kaggle/phase2.ipynb").write_text(json.dumps(build(), indent=1) + "\n", encoding="utf8")

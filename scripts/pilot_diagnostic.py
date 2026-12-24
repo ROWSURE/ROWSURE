@@ -1,5 +1,6 @@
 """Development wiring only. Explicitly injected reads cannot enter the model scorer."""
 
+import argparse
 import sys
 import json
 from pathlib import Path
@@ -19,6 +20,8 @@ def main(root, folder):
     counts = {a: Counter() for a in ARMS}
     stats = Counter()
     results = []
+    groups = {}
+    manifest = {m["id"]: m for m in json.loads((root / "manifest.json").read_bytes())}
     for q, p in jobs(root):
         uid = q.request_id
         row = records[uid]
@@ -38,7 +41,13 @@ def main(root, folder):
             )
         table = layout["tables"][layout["target_table"]]
         target = next((r for r in table["rows"] if r["label"] == q.row), None)
-        primary = target["values"][table["columns"].index(q.column)] if target else None
+        primary = None
+        if target:
+            if q.mode == "common":
+                # A deliberately overconfident proposal even for blanks and dissent.
+                primary = next((v for v in target["values"] if v is not None), None)
+            else:
+                primary = target["values"][table["columns"].index(q.column)]
         cells = (
             [
                 ReadCell(column=c, raw=v, note=None)
@@ -67,6 +76,10 @@ def main(root, folder):
         outcomes = replay(q, p, reads, w, config)
         for a, d in outcomes.items():
             counts[a][d.status] += 1
+        if q.mode == "common":
+            m = manifest[uid]
+            group = "parent" if m["kind"] == "parent" else m["relation"]
+            groups.setdefault(group, Counter())[outcomes["F"].status] += 1
         results.append(
             dict(
                 id=uid,
@@ -76,10 +89,16 @@ def main(root, folder):
         )
     if len(results) != 48:
         raise ValueError("requires full pilot")
-    summary = dict(kind="injected development wiring only", layout=stats, counts=counts)
+    summary = dict(
+        kind="injected development wiring only", layout=stats, counts=counts, common_F=groups
+    )
     atomic(folder / "injected-diagnostic.json", encode(dict(summary=summary, rows=results)))
     print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
-    main(Path("private/pilot"), Path("private/phase2"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path("private/pilot"))
+    parser.add_argument("--out", type=Path, default=Path("private/phase2"))
+    args = parser.parse_args()
+    main(args.root, args.out)

@@ -1,6 +1,6 @@
 # RowSure Phase 2 implementation and handoff
 
-[One-page Word report](RowSure-Phase-2.docx) / [Phase 1 foundation](../docs/phase1.md) / [Private GPU notebook template](../kaggle/phase2.ipynb)
+[Account setup and offline reading](Access-and-pilot.md) / [One-page Word report](RowSure-Phase-2.docx) / [Phase 1 foundation](../docs/phase1.md) / [Private GPU notebook template](../kaggle/phase2.ipynb)
 
 **Decision on 24 December 2026 — Keep the pilot open.** The local CPU run covers all 48 development pages. We have no adjudicated labels or live Phase 2 Patram reads. The measured layout figures below answer an engineering question. They do not establish an improvement in model accuracy.
 
@@ -54,13 +54,14 @@ python scripts/check_repository.py
 python scripts/check_common.py
 ~~~
 
-The smoke path uses eight Phase 1 fixtures. It returned five accepts, two reviews and one abstention. The starter check exercised 23 assertions and 64 combinations. All 77 local tests passed. The test client emitted one deprecation warning about its HTTP transport. The automated cases also cover interruption and restart, typed amounts, label conflicts, frozen-record integrity, API isolation, the two known misses and the notebook source check.
+The smoke path uses eight Phase 1 fixtures. It returned five accepts, two reviews and one abstention. The starter check exercised 23 assertions and 64 combinations. All 84 local tests passed after adding the access and handoff checks. The test client emitted one deprecation warning about its HTTP transport. The automated cases also cover interruption and restart, typed amounts, label conflicts, frozen-record integrity, API isolation, the two known misses and the notebook source check.
 
 For a new development batch, put the verified [English](https://github.com/tesseract-ocr/tessdata_best/blob/main/eng.traineddata) and [Hindi](https://github.com/tesseract-ocr/tessdata_best/blob/main/hin.traineddata) files in `private/tessdata`. Match [the configured digests](../configs/scope.yaml). The pilot CPU command checks the English digest before use. Install Edge for the generator or specify another installed Playwright browser channel and log it. Reuse identical page bytes for adjudication, OCR and inference. Do not regenerate over a labelled batch.
 
 ~~~sh
 python generator/pilot.py --seed 7301
 python scripts/phase2.py packets
+python scripts/reader_forms.py
 python scripts/phase2.py cpu
 python scripts/phase2.py audit
 python scripts/pilot_diagnostic.py
@@ -91,7 +92,7 @@ python scripts/phase2.py export
 
 Run the second lock command only when the first reported unresolved IDs. The seal records agreement, adjudicated IDs, input digests and a digest of the manifest. Existing locks and exports are protected against accidental overwrite. Use a fresh batch for any change. The worker ZIP contains 48 pages, permitted task fields and the seal digest. It excludes all labels and parent or sibling metadata.
 
-Use the private [Kaggle notebook](../kaggle/phase2.ipynb) with the worker ZIP, the authorised HF_TOKEN secret and two T4 GPUs. The notebook reuses the Phase 1 installation and pinned snapshot download. It verifies reviewed Python sources before loading the model. Run `python scripts/build_phase2_notebook.py` after changing an embedded module. The local tests compare the notebook to its generator and compile the cells. They do not qualify hosted execution.
+First verify model access using the [CPU-only access notebook](../kaggle/access_check.ipynb). Use the private [Kaggle notebook](../kaggle/phase2.ipynb) with the worker ZIP, the authorised HF_TOKEN secret and two T4 GPUs. The notebook reuses the Phase 1 installation and pinned snapshot download. It verifies reviewed Python sources before loading the model. Run `python scripts/build_phase2_notebook.py` after changing an embedded module. The local tests compare the notebook to its generator and compile the cells. They do not qualify hosted execution.
 
 An equivalent worker with a reviewed snapshot can run the command below. Keep cache and output private. Copy the returned worker directory, including reads.json and run.json, to the local private worker path. Never put the labelled source tree on the GPU worker.
 
@@ -109,7 +110,7 @@ The [scorer](../src/rowsure/metrics.py) refuses incomplete batches, duplicate ID
 
 Report initial decisions on every request. Among accepted answers, accuracy and selective risk sum to one when any answer is released. Divide correct and incorrect releases by all requests to obtain yield and silent error incidence. Their sum must equal coverage. Report review and abstention independently. Use unanswerable items for the wrong-release denominator and answerable items for false abstention. Undefined rates stay null. Report source and joint correctness, structured faults, direct successes lost and recorded time. Per-branch seconds attribute shared OCR and model calls to each relevant branch. Never sum them as wall time.
 
-Inventory must block errors on at least two distinct parents when moving from U to I, losing no more than one correct release per block. Fewer than two B1 error parents makes the pilot inconclusive. Common mode also needs gains on three distinct common parents, zero new wrong releases and zero unsafe closures. The default is hold. Supply `--traps-passed` only after a separate documented safety audit. The current specific-only pilot cannot meet this requirement. Compare OCR alone at the same workload and document whether the model adds value.
+Inventory must block errors on at least two distinct parents when moving from U to I, losing no more than one correct release per block. Fewer than two B1 error parents makes the pilot inconclusive. Common mode also needs gains with correct physical sources on three distinct common parents, zero new wrong releases and zero unsafe closures. A release with missing or incorrect sources blocks advancement. The default is hold. Supply `--traps-passed` only after a separate documented safety audit. The current specific-only pilot cannot meet this requirement. Compare OCR alone at the same workload and document whether the model adds value.
 
 ## Local review API
 

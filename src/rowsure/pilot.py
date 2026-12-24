@@ -14,6 +14,36 @@ def inputs(root):
     return {q.request_id: (q, p) for q, p in work}
 
 
+def worker_tasks(work):
+    return [
+        dict(
+            id=uid,
+            page_hash=p.page_hash,
+            row=q.row,
+            column=q.column,
+            table_title=q.table_title,
+            mode=q.mode,
+        )
+        for uid, (q, p) in sorted(work.items())
+    ]
+
+
+def worker_hash(root):
+    return digest(encode(worker_tasks(inputs(root))))
+
+
+def check_sources(mode, sources):
+    if mode == "specific":
+        if len(sources) != 1:
+            raise ValueError("specific answers need one source")
+    elif (
+        mode != "common"
+        or len(set(sources)) < 2
+        or len({s.rsplit("/", 1)[0] for s in sources}) != 1
+    ):
+        raise ValueError("common answers need distinct columns in one table and row")
+
+
 def packets(root):
     work = inputs(root)
     output = Path(root) / "review"
@@ -88,6 +118,7 @@ def lock(root, a, b, adjudication=None):
                 type(ok) is not bool
                 or type(c) is not bool
                 or type(s) is not list
+                or not all(isinstance(x, str) for x in s)
                 or len(set(s)) != len(s)
                 or any(not re.fullmatch(uid + r"/t[1-9]\d*/r[1-9]\d*/c[1-9]\d*", x) for x in s)
             ):
@@ -99,6 +130,8 @@ def lock(root, a, b, adjudication=None):
                 and v is not None
             ):
                 raise ValueError("answer/source disagreement")
+            if ok:
+                check_sources(q.mode, s)
             return dict(
                 id=uid, page_hash=p.page_hash, answerable=ok, value=v, sources=sorted(s), complete=c
             )
@@ -134,22 +167,22 @@ def export(root):
     lockbytes = (root / "review/locked.json").read_bytes()
     if json.loads(lockbytes)["manifest"] != digest((root / "manifest.json").read_bytes()):
         raise ValueError("manifest changed")
-    manifest = []
+    manifest = worker_tasks(work)
     with ZipFile(root / "review/worker.zip", "x", ZIP_DEFLATED) as z:
         for uid, (q, p) in work.items():
             z.write(p.image_path, f"pages/{uid}.png")
-            manifest.append(
-                dict(
-                    id=uid,
-                    page_hash=p.page_hash,
-                    row=q.row,
-                    column=q.column,
-                    table_title=q.table_title,
-                    mode=q.mode,
-                )
-            )
         z.writestr("manifest.json", encode(manifest))
         z.writestr("lock.sha256", digest(lockbytes))
+
+
+def verify_worker(root):
+    import re
+
+    tasks_hash = worker_hash(root)
+    seal = (Path(root) / "lock.sha256").read_text()
+    if not re.fullmatch("[0-9a-f]{64}", seal):
+        raise ValueError("missing seal")
+    return tasks_hash, seal
 
 
 def infer(root, out, snapshot, block="block_json"):
@@ -159,12 +192,8 @@ def infer(root, out, snapshot, block="block_json"):
     from rowsure.patram import hash_files, load, REVISION
     from rowsure.reader import PatramReader
     from rowsure.runner import batch
-    import re
 
-    inputs(root)
-    seal = (Path(root) / "lock.sha256").read_text()
-    if not re.fullmatch("[0-9a-f]{64}", seal):
-        raise ValueError("missing seal")
+    tasks_hash, seal = verify_worker(root)
     hashes = hash_files(snapshot)
     reviewed = json.loads(Path("kaggle/reviewed_code_hashes.json").read_bytes())
     if (
@@ -178,6 +207,7 @@ def infer(root, out, snapshot, block="block_json"):
         revision=REVISION,
         model_hash=digest(encode(hashes)),
         seal=seal,
+        tasks_hash=tasks_hash,
         precision="fp16",
         python=platform.python_version(),
         torch=str(torch.__version__),

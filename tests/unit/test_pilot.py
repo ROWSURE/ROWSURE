@@ -70,6 +70,14 @@ def test_toy_packet_chain(tmp_path):
             for name in z.namelist()
         )
         assert "parent_id" not in z.read("manifest.json").decode()
+        extracted = tmp_path / "extracted"
+        z.extractall(extracted)
+        assert pilot.verify_worker(extracted) == (pilot.worker_hash(tmp_path), seal)
+        task_file = extracted / "manifest.json"
+        changed = json.loads(task_file.read_bytes())
+        changed[0]["column"] = "Plan A"
+        task_file.write_bytes(encode(changed))
+        assert pilot.worker_hash(extracted) != pilot.worker_hash(tmp_path)
     with pytest.raises(FileExistsError):
         pilot.lock(tmp_path, a, b, fix)
 
@@ -77,7 +85,12 @@ def test_toy_packet_chain(tmp_path):
         raw = encode(rows)
         (tmp_path / "reads.json").write_bytes(raw)
         (tmp_path / "run.json").write_bytes(
-            encode(dict(reads=digest(raw), settings=dict(seal=seal)))
+            encode(
+                dict(
+                    reads=digest(raw),
+                    settings=dict(seal=seal, tasks_hash=pilot.worker_hash(tmp_path)),
+                )
+            )
         )
 
     witness = tmp_path / "witnesses.json"
@@ -88,6 +101,14 @@ def test_toy_packet_chain(tmp_path):
             freeze(tmp_path, tmp_path, witness, tmp_path)
     # Simulate a complete worker response only inside this temporary unit test.
     write_run([r | dict(origin="model") for r in reads])
+    run_path = tmp_path / "run.json"
+    original = run_path.read_bytes()
+    changed = json.loads(original)
+    changed["settings"]["tasks_hash"] = pilot.worker_hash(extracted)
+    run_path.write_bytes(encode(changed))
+    with pytest.raises(ValueError, match="worker tasks"):
+        freeze(tmp_path, tmp_path, witness, tmp_path)
+    run_path.write_bytes(original)
     freeze(tmp_path, tmp_path, witness, tmp_path)
     report = score(tmp_path, tmp_path)
     assert report["gate"]["inventory"] == "inconclusive" and report["gate"]["common"] == "hold"
