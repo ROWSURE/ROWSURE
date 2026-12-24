@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+import base64
 import hashlib
 import sqlite3
 import time
@@ -11,11 +12,14 @@ import json
 from typing import Literal
 from fastapi import FastAPI, File, Form, Header, HTTPException, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
-from rowsure.contracts import Fault, Request, Strict, Decision, Resolution
+from fastapi.responses import HTMLResponse, JSONResponse
+from rowsure.contracts import Fault, Page, Read, Request, Strict, Decision, Resolution, Witness
 from rowsure.ingest import render, MAX_BYTES
 from rowsure.fakes import load_case, load_request_page
 from rowsure.pipeline import fake_pipeline
+from rowsure.policy import decide
+from rowsure.reconcile import build as reconcile_build
+from rowsure.review_page import render_decision, render_study_screen
 
 DDL = """
 CREATE TABLE IF NOT EXISTS session(id TEXT PRIMARY KEY,secret TEXT,expires INTEGER);
@@ -29,6 +33,9 @@ CREATE TABLE IF NOT EXISTS read(id TEXT PRIMARY KEY,request_id TEXT REFERENCES r
 CREATE TABLE IF NOT EXISTS slot(id TEXT PRIMARY KEY,request_id TEXT REFERENCES request ON DELETE CASCADE,record TEXT);
 CREATE TABLE IF NOT EXISTS resolution(id TEXT PRIMARY KEY,decision_id TEXT REFERENCES decision ON DELETE CASCADE,
   previous_version INTEGER,record TEXT,created INTEGER,UNIQUE(decision_id,previous_version));
+CREATE TABLE IF NOT EXISTS study_event(id TEXT PRIMARY KEY,session TEXT REFERENCES session ON DELETE CASCADE,
+  request_id TEXT REFERENCES request ON DELETE CASCADE,screen TEXT,elapsed_ms INTEGER,clicks INTEGER,
+  answer TEXT,created INTEGER);
 CREATE TRIGGER IF NOT EXISTS immutable BEFORE UPDATE ON decision BEGIN SELECT RAISE(ABORT,'immutable'); END;
 """
 
@@ -51,6 +58,19 @@ class Edit(Strict):
     action: Literal["manual", "unresolved"]
     expected_version: int
     value: str | None
+
+
+class StudyEvent(Strict):
+    request_id: str
+    screen: Literal["page_only", "rowsure"]
+    elapsed_ms: int
+    clicks: int
+    answer: str | None = None
+
+
+class JobImport(Strict):
+    read: Read | None = None
+    witness: Witness | None = None
 
 
 def uid():
@@ -93,7 +113,7 @@ def fixture_result(q, page):
     ), None
 
 
-def create_app(database="private/api.sqlite", ttl=3600):
+def create_app(database="private/api.sqlite", ttl=1800, purge_on_startup=False):
     app = FastAPI(title="RowSure • local fixture replay")
     path = Path(database)
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -117,6 +137,9 @@ def create_app(database="private/api.sqlite", ttl=3600):
     with sqlite3.connect(path) as db:
         db.executescript(DDL)
     db.close()
+    if purge_on_startup:
+        with transaction() as db:
+            db.execute("DELETE FROM session")
     with transaction():
         pass
 
@@ -241,6 +264,138 @@ def create_app(database="private/api.sqlite", ttl=3600):
                 decision=d.model_dump(),
             )
 
+    @app.get("/v1/requests/{rid}/view", response_class=HTMLResponse)
+    def view(rid: str, study: str | None = None, x_session_token: str = Header()):
+        with transaction() as db:
+            sid = auth(db, x_session_token)
+            rec, d = decision(db, sid, rid=rid)
+            req_row = db.execute(
+                "SELECT task, page_id FROM request WHERE id=? AND session=?", (rid, sid)
+            ).fetchone()
+            page_row = db.execute(
+                "SELECT metadata FROM page WHERE id=? AND session=?", (req_row["page_id"], sid)
+            ).fetchone()
+            meta = json.loads(page_row["metadata"])
+            page_obj = Page(**meta, image_path=f"/v1/pages/{req_row['page_id']}/preview")
+            task = Task.model_validate_json(req_row["task"])
+            req_obj = Request(
+                **task.model_dump(),
+                run_id=d.run_id,
+                request_id=rid,
+                arm=d.arm,
+                page_hash=d.page_hash,
+            )
+            slot_rows = db.execute("SELECT record FROM slot WHERE request_id=?", (rid,)).fetchall()
+            slots = [json.loads(r["record"]) for r in slot_rows]
+            boxes = {"tables": [], "cells": [{"col": s.get("column"), "bbox": s["bbox"]} for s in slots]}
+            res_rows = db.execute(
+                "SELECT record FROM resolution WHERE decision_id=? ORDER BY previous_version",
+                (rec["id"],),
+            ).fetchall()
+            resolutions = [json.loads(r["record"]) for r in res_rows]
+            if study in ("page_only", "rowsure"):
+                return render_study_screen(
+                    req_obj,
+                    page_obj,
+                    d,
+                    screen=study,
+                    boxes=boxes,
+                    preview_url=f"/v1/pages/{req_row['page_id']}/preview",
+                )
+            return render_decision(
+                req_obj,
+                page_obj,
+                d,
+                boxes=boxes,
+                mode="REPLAY",
+                resolutions=resolutions,
+                preview_url=f"/v1/pages/{req_row['page_id']}/preview",
+            )
+
+    @app.post("/v1/study/events", status_code=201)
+    def study_event(event: StudyEvent, x_session_token: str = Header()):
+        if event.elapsed_ms < 0 or event.clicks < 0:
+            raise HTTPException(422)
+        with transaction() as db:
+            sid = auth(db, x_session_token)
+            req = db.execute(
+                "SELECT id FROM request WHERE id=? AND session=?", (event.request_id, sid)
+            ).fetchone()
+            if not req:
+                raise HTTPException(404)
+            eid = uid()
+            db.execute(
+                "INSERT INTO study_event VALUES(?,?,?,?,?,?,?,?)",
+                (
+                    eid,
+                    sid,
+                    event.request_id,
+                    event.screen,
+                    event.elapsed_ms,
+                    event.clicks,
+                    event.answer,
+                    int(time.time()),
+                ),
+            )
+            return dict(event_id=eid)
+
+    @app.post("/v1/requests/{rid}/export")
+    def export_job(rid: str, x_session_token: str = Header()):
+        with transaction() as db:
+            sid = auth(db, x_session_token)
+            _, d = decision(db, sid, rid=rid)
+            req_row = db.execute(
+                "SELECT task, page_id FROM request WHERE id=? AND session=?", (rid, sid)
+            ).fetchone()
+            page_row = db.execute(
+                "SELECT metadata, preview FROM page WHERE id=? AND session=?",
+                (req_row["page_id"], sid),
+            ).fetchone()
+            return dict(
+                request_id=rid,
+                page_hash=d.page_hash,
+                task=json.loads(req_row["task"]),
+                image_b64=base64.b64encode(page_row["preview"]).decode("ascii"),
+            )
+
+    @app.post("/v1/requests/{rid}/import")
+    def import_job(rid: str, payload: JobImport, x_session_token: str = Header()):
+        with transaction() as db:
+            sid = auth(db, x_session_token)
+            _, d = decision(db, sid, rid=rid)
+            if payload.read is None:
+                return dict(status="unavailable", decision=d.model_dump())
+            r = payload.read
+            if r.request_id != rid or r.page_hash != d.page_hash:
+                raise HTTPException(409)
+            req_row = db.execute(
+                "SELECT task, page_id FROM request WHERE id=? AND session=?", (rid, sid)
+            ).fetchone()
+            page_row = db.execute(
+                "SELECT metadata FROM page WHERE id=? AND session=?", (req_row["page_id"], sid)
+            ).fetchone()
+            meta = json.loads(page_row["metadata"])
+            page_obj = Page(
+                **(meta | {"run_id": d.run_id, "arm": d.arm, "page_id": req_row["page_id"]}),
+                image_path=f"private/api/{req_row['page_id']}.png",
+            )
+            task = Task.model_validate_json(req_row["task"])
+            req_obj = Request(
+                **task.model_dump(),
+                run_id=d.run_id,
+                request_id=rid,
+                arm=d.arm,
+                page_hash=d.page_hash,
+            )
+            if payload.witness is None:
+                return dict(status="unavailable", decision=d.model_dump())
+            w = payload.witness
+            if w.page_hash != d.page_hash or w.run_id != d.run_id:
+                raise HTTPException(409)
+            evidence = reconcile_build(req_obj, page_obj, [r], w, req_obj.adapter)
+            live_decision = decide(evidence, {"allow_common": True})
+            return dict(status="LIVE", decision=live_decision.model_dump())
+
     @app.post("/v1/decisions/{did}/resolutions", status_code=201)
     def resolve(did: str, edit: Edit, x_session_token: str = Header()):
         with transaction() as db:
@@ -275,3 +430,11 @@ def create_app(database="private/api.sqlite", ttl=3600):
         return Response(status_code=204)
 
     return app
+
+
+def run_local_server(database="private/api.sqlite", port=8000):
+    """Run the loopback-only review server with startup session purge."""
+    import uvicorn
+
+    app = create_app(database=database, ttl=1800, purge_on_startup=True)
+    uvicorn.run(app, host="127.0.0.1", port=port)
