@@ -35,7 +35,7 @@ The prompt rule is section 7 of the build plan, fixed before any result. Another
 
 Then read the arm table. `perfect` is the most each arm can release with these pages and this OCR. If the chosen prompt still releases almost nothing, fix that before calibration.
 
-The rule does not weigh wrong answers. Look at the `wrong` column before accepting its choice.
+The rule counts correct amounts only. It ignores wrong answers and incomplete rows, so it could keep a prompt that the checked arms cannot use. The scorer prints a `CHECK` line when that happens. The team then decides, and records why.
 
 ## Limits
 

@@ -218,6 +218,16 @@ def test_section_7_prompt_rule():
     assert cli.pick_prompt(both) == "block_table_candidate"
 
 
+def test_warns_when_the_chosen_prompt_is_unsafe_or_unusable():
+    reading = {n: dict(wrong=w) for n, w in (("block_json", 4), ("block_html", 1), ("direct", 0))}
+    tables = {n: dict(O=dict(right=40, wrong=0), S=dict(right=r, wrong=0), F=dict(right=r, wrong=w))
+              for n, r, w in (("block_json", 9, 2), ("block_html", 42, 0))}
+    unsafe, unusable = cli.warnings("block_json", reading, tables)
+    assert "block_html" in unsafe and "direct" not in unsafe
+    assert "block_html" in unusable
+    assert cli.warnings("block_html", reading, tables) == []
+
+
 def test_notebook_matches_builder_and_compiles():
     raw = json.loads((ROOT / "kaggle/prompt_test.ipynb").read_text(encoding="utf-8"))
     assert raw == notebook()

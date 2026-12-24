@@ -91,6 +91,24 @@ def pick_prompt(reading):
     return max(allowed, key=lambda x: (reading[x]["right"], -reading[x]["fault"]), default=CONTROL)
 
 
+def warnings(chosen, reading, arm_tables):
+    """Flag what the section 7 prompt rule cannot see: wrong answers and unusable rows."""
+    out = []
+    others = [n for n in reading if VARIANTS[n][0] == "B1" and n != chosen]
+    safer = [n for n in others if reading[n]["wrong"] < reading[chosen]["wrong"]]
+    if safer:
+        out.append(f"{chosen} gives more wrong answers than {', '.join(safer)}.")
+    if arm_tables:
+        def net(name):
+            return max(t["right"] - 5 * t["wrong"] for a, t in arm_tables[name].items() if a != "O")
+
+        better = [n for n in others if net(n) >= net(chosen) + 3]
+        if better:
+            out.append(f"The checked arms do better with {', '.join(better)} than with {chosen}. "
+                       "The team should decide before calibration.")
+    return out
+
+
 def score(root, results, out):
     pairs, tasks_hash = load_tasks(root / "worker")
     truth = {k["gold"]["request_id"]: k for k in json.loads((root / "key/key.json").read_bytes())}
@@ -147,6 +165,7 @@ def score(root, results, out):
                         reasons.update(d.reasons)
                 table[arm] = dict(right=counts["right"], wrong=counts["wrong"], review=counts["REVIEW"],
                                   abstain=counts["ABSTAIN"], reasons=dict(reasons.most_common(4)))
+    report["warnings"] = warnings(chosen, reading, report.get("arms"))
     report["results_sha256"] = digest(Path(results).read_bytes())
     atomic(out, encode(report))
     show(report)
@@ -162,6 +181,8 @@ def show(report):
         print(f"{name:<23}{r['right']:>6}{r['wrong']:>6}{r['full']:>9}{r['absent']:>7}{r['fault']:>7}"
               f"{r['calls']:>6}{r['seconds']:>8}")
     print(f"\nPrompt chosen by the section 7 rule: {report['prompt_by_section_7']}")
+    for text in report["warnings"]:
+        print(f"CHECK: {text}")
     if "arms" not in report:
         print("No OCR in the results, so the arms could not be checked.")
         return
