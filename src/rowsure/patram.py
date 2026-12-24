@@ -16,22 +16,30 @@ def hash_files(root):
     return hashes
 
 
-def load(snapshot):
+def load(snapshot, *, precision='fp16'):
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor
 
-    if torch.cuda.device_count() != 2 or any('T4' not in torch.cuda.get_device_name(i)
-                                            for i in range(2)):
-        raise RuntimeError('Expected two visible T4 GPUs')
+    if precision not in ('fp16', 'bf16'):
+        raise ValueError(f'Unsupported precision: {precision}')
+    count = torch.cuda.device_count()
     kwargs = dict(trust_remote_code=True, local_files_only=True)
     processor = AutoProcessor.from_pretrained(snapshot, use_fast=False, **kwargs)
-    model = AutoModelForImageTextToText.from_pretrained(
-        snapshot, torch_dtype=torch.float16, device_map='auto',
-        max_memory={0: '13GiB', 1: '13GiB'}, **kwargs).eval()
+    if precision == 'fp16':
+        if count != 2 or any('T4' not in torch.cuda.get_device_name(i) for i in range(2)):
+            raise RuntimeError('Expected two visible T4 GPUs')
+        model = AutoModelForImageTextToText.from_pretrained(
+            snapshot, torch_dtype=torch.float16, device_map='auto',
+            max_memory={0: '13GiB', 1: '13GiB'}, **kwargs).eval()
+        devices = {str(x).removeprefix('cuda:') for x in model.hf_device_map.values()}
+        if devices != {'0', '1'}:
+            raise RuntimeError(f'Unexpected placement: {devices}')
+    else:
+        if count < 1:
+            raise RuntimeError('Expected at least one CUDA GPU for BF16')
+        model = AutoModelForImageTextToText.from_pretrained(
+            snapshot, torch_dtype=torch.bfloat16, device_map='auto', **kwargs).eval()
     model.requires_grad_(False)
-    devices = {str(x).removeprefix('cuda:') for x in model.hf_device_map.values()}
-    if devices != {'0', '1'}:
-        raise RuntimeError(f'Unexpected placement: {devices}')
     return processor, model
 
 
@@ -49,14 +57,15 @@ def ask(processor, model, image, prompt, cap=512, *, scores=True):
     n = inputs['input_ids'].shape[1]
     if cap < 1 or n + cap > 32768:
         raise ValueError('context limit')
-    for i in range(2):
+    n_gpus = torch.cuda.device_count()
+    for i in range(n_gpus):
         torch.cuda.synchronize(i)
         torch.cuda.reset_peak_memory_stats(i)
     start = time.perf_counter()
     with torch.inference_mode():
         out = model.generate(**inputs, max_new_tokens=cap, do_sample=False,
                              return_dict_in_generate=True, output_scores=scores)
-    for i in range(2):
+    for i in range(n_gpus):
         torch.cuda.synchronize(i)
     elapsed = time.perf_counter() - start
     seq = out.sequences
@@ -85,4 +94,4 @@ def ask(processor, model, image, prompt, cap=512, *, scores=True):
                 token_scores=token_scores, fault='TOKEN_CAP' if len(ids) >= cap else (
                     'EMPTY_TEXT' if not raw.strip() else None),
                 memory=[{'allocated': torch.cuda.max_memory_allocated(i),
-                         'reserved': torch.cuda.max_memory_reserved(i)} for i in range(2)])
+                         'reserved': torch.cuda.max_memory_reserved(i)} for i in range(n_gpus)])

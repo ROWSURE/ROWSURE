@@ -293,3 +293,198 @@ def i4_ablation(items, config=None):
         record("digits_only", digits_dec, gold)
 
     return counts
+
+
+def compare_precision_decisions(fp16_decisions, bf16_decisions, *, max_diff=1):
+    """Compare FP16 and BF16 final decisions by request_id (Builder A BF16 parity check)."""
+    fp16_map = {d.request_id: d for d in fp16_decisions}
+    bf16_map = {d.request_id: d for d in bf16_decisions}
+    if len(fp16_map) != len(fp16_decisions) or len(bf16_map) != len(bf16_decisions):
+        raise ValueError("duplicate request_id in precision comparison")
+    if fp16_map.keys() != bf16_map.keys():
+        raise ValueError("request_id mismatch between FP16 and BF16 decisions")
+    diff_ids = sorted(
+        rid
+        for rid in fp16_map
+        if (fp16_map[rid].status, fp16_map[rid].value)
+        != (bf16_map[rid].status, bf16_map[rid].value)
+    )
+    return dict(
+        total=len(fp16_map),
+        diffs=len(diff_ids),
+        diff_ids=diff_ids,
+        passed=len(diff_ids) <= max_diff,
+    )
+
+
+def family_stats(baseline_rows, arm_rows, *, seed=7301, n_boot=10000):
+    """Compute family-level counts, t-interval, enrichment, exact bound, LOO, and bootstrap."""
+    import numpy as np
+    from scipy import stats
+
+    base_map = {r["request_id"]: r for r in baseline_rows}
+    arm_map = {r["request_id"]: r for r in arm_rows}
+    if len(base_map) != len(baseline_rows) or len(arm_map) != len(arm_rows):
+        raise ValueError("duplicate request_id")
+    if base_map.keys() != arm_map.keys():
+        raise ValueError("request_id mismatch")
+
+    families = {}
+    for rid, b in base_map.items():
+        a = arm_map[rid]
+        fam = b.get("family_id") or b.get("parent_id") or "default"
+        families.setdefault(fam, []).append((b, a))
+
+    counts = dict(
+        correct=sum(bool(a["correct"]) for a in arm_rows),
+        wrong=sum(a["status"] == "ACCEPT" and not a["correct"] for a in arm_rows),
+        review=sum(a["status"] == "REVIEW" for a in arm_rows),
+        abstain=sum(a["status"] == "ABSTAIN" for a in arm_rows),
+        wrong_blocked=sum(
+            (b["status"] == "ACCEPT" and not b["correct"]) and a["status"] != "ACCEPT"
+            for b, a in ((base_map[k], arm_map[k]) for k in base_map)
+        ),
+        correct_lost=sum(
+            bool(b["correct"]) and not bool(a["correct"])
+            for b, a in ((base_map[k], arm_map[k]) for k in base_map)
+        ),
+        correct_gained=sum(
+            not bool(b["correct"]) and bool(a["correct"])
+            for b, a in ((base_map[k], arm_map[k]) for k in base_map)
+        ),
+        families=len(families),
+        families_with_blocks=sum(
+            any((b["status"] == "ACCEPT" and not b["correct"]) and a["status"] != "ACCEPT" for b, a in pairs)
+            for pairs in families.values()
+        ),
+        families_with_losses=sum(
+            any(bool(b["correct"]) and not bool(a["correct"]) for b, a in pairs)
+            for pairs in families.values()
+        ),
+    )
+
+    fam_diffs = []
+    enrichment_diffs = []
+    for pairs in families.values():
+        n = len(pairs)
+        b_err = sum(b["status"] == "ACCEPT" and not b["correct"] for b, _ in pairs)
+        a_err = sum(a["status"] == "ACCEPT" and not a["correct"] for _, a in pairs)
+        fam_diffs.append(100.0 * (b_err - a_err) / n)
+        withheld = [b for b, a in pairs if a["status"] != "ACCEPT"]
+        accepted = [b for b, a in pairs if a["status"] == "ACCEPT"]
+        if withheld and accepted:
+            w_rate = sum(b["status"] == "ACCEPT" and not b["correct"] for b in withheld) / len(withheld)
+            a_rate = sum(b["status"] == "ACCEPT" and not b["correct"] for b in accepted) / len(accepted)
+            enrichment_diffs.append(w_rate - a_rate)
+
+    arr = np.asarray(fam_diffs, dtype=float)
+    mean_diff = float(arr.mean()) if len(arr) else 0.0
+    if len(arr) >= 2 and float(arr.std(ddof=1)) > 0:
+        se = float(arr.std(ddof=1)) / float(np.sqrt(len(arr)))
+        half = float(stats.t.ppf(0.975, df=len(arr) - 1)) * se
+        t_interval = [mean_diff - half, mean_diff + half]
+    else:
+        t_interval = [mean_diff, mean_diff]
+
+    n_accepted = counts["correct"] + counts["wrong"]
+    exact_upper_95 = (1.0 - 0.05 ** (1.0 / n_accepted)) if counts["wrong"] == 0 and n_accepted > 0 else None
+    loo = (
+        [
+            float(np.delete(arr, i).mean())
+            for i in range(len(arr))
+        ]
+        if len(arr) >= 2
+        else [mean_diff]
+    )
+    loo_range = [min(loo), max(loo)]
+
+    rng = np.random.default_rng(seed)
+    boot_means = [
+        float(arr[rng.integers(0, len(arr), size=len(arr))].mean())
+        for _ in range(n_boot)
+    ] if len(arr) else [0.0]
+    lo, hi = float(np.percentile(boot_means, 2.5)), float(np.percentile(boot_means, 97.5))
+    if lo == hi:
+        lo, hi = lo - 1e-6, hi + 1e-6
+
+    return dict(
+        counts=counts,
+        wrong_per_100_diff=mean_diff,
+        t_interval=t_interval,
+        enrichment_mean=(sum(enrichment_diffs) / len(enrichment_diffs)) if enrichment_diffs else None,
+        exact_upper_95=exact_upper_95,
+        loo_range=loo_range,
+        bootstrap_ci=[lo, hi],
+    )
+
+
+def _svg_bar_chart(title, items, *, y_label):
+    width, height = 560, 280
+    bars = []
+    n = max(1, len(items))
+    bar_w = max(16, min(48, (width - 80) // n - 8))
+    for i, (label, val) in enumerate(items):
+        x = 50 + i * (bar_w + 10)
+        h = int(max(2, min(180, float(val) * 180)))
+        y = 220 - h
+        bars.append(
+            f'<rect x="{x}" y="{y}" width="{bar_w}" height="{h}" fill="#1f6feb"/>'
+            f'<text x="{x + bar_w / 2}" y="240" font-size="11" text-anchor="middle">{label}</text>'
+        )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
+        f'<text x="20" y="24" font-size="14" font-weight="700">{title} ({y_label})</text>'
+        + "".join(bars)
+        + "</svg>"
+    )
+
+
+def write_evaluation_bundle(
+    out_dir,
+    *,
+    manifest,
+    predictions,
+    decisions,
+    metrics_rows,
+    slices_rows,
+    paired_rows,
+    failures_md,
+    resources,
+):
+    """Write all 10 evaluate.py output files (§10.6) atomically."""
+    import csv
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    atomic(out / "manifest.json", encode(manifest))
+    atomic(
+        out / "predictions.jsonl",
+        ("\n".join(json.dumps(r, sort_keys=True) for r in predictions) + ("\n" if predictions else "")).encode("utf-8"),
+    )
+    atomic(
+        out / "decisions.jsonl",
+        ("\n".join(json.dumps(r, sort_keys=True) for r in decisions) + ("\n" if decisions else "")).encode("utf-8"),
+    )
+
+    for fname, rows in (
+        ("metrics.csv", metrics_rows),
+        ("slices.csv", slices_rows),
+        ("paired.csv", paired_rows),
+    ):
+        fieldnames = list(rows[0].keys()) if rows else ["arm"]
+        import io
+
+        sio = io.StringIO()
+        writer = csv.DictWriter(sio, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+        atomic(out / fname, sio.getvalue().encode("utf-8"))
+
+    rc_items = [(r["arm"], r.get("coverage") or 0.0) for r in metrics_rows]
+    ar_items = [(r["arm"], r.get("accepted_accuracy") or 0.0) for r in metrics_rows]
+    atomic(out / "risk_coverage.svg", _svg_bar_chart("Coverage by Arm", rc_items, y_label="coverage").encode("utf-8"))
+    atomic(out / "accuracy_review.svg", _svg_bar_chart("Accepted Accuracy by Arm", ar_items, y_label="accuracy").encode("utf-8"))
+    atomic(out / "failures.md", failures_md.encode("utf-8"))
+    atomic(out / "resources.json", encode(resources))
+    return out

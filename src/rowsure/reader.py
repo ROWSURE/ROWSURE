@@ -56,7 +56,7 @@ def parse_structured(raw, *, hit_cap=False):
 
 
 class PatramReader:
-    def __init__(self, processor, model, *, prompt_dir="prompts", cap=512, block="block_json"):
+    def __init__(self, processor, model, *, prompt_dir="prompts", cap=512, block="block_json", ask_fn=None):
         self.processor = processor
         self.model = model
         self.prompt_dir = Path(prompt_dir)
@@ -64,6 +64,7 @@ class PatramReader:
             raise ValueError("unknown prompt")
         self.block = block
         self.cap = cap
+        self.ask_fn = ask_fn or ask
 
     def read(self, page, request, arm):
         from PIL import Image
@@ -109,7 +110,7 @@ class PatramReader:
         captured = {}
         try:
             with Image.open(page.image_path) as image:
-                result = ask(self.processor, self.model, image, prompt, self.cap)
+                result = self.ask_fn(self.processor, self.model, image, prompt, self.cap)
             captured = {
                 k: result[k]
                 for k in ("raw_text", "hit_cap", "n_in_tokens", "n_out_tokens", "elapsed_seconds")
