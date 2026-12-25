@@ -1,0 +1,1368 @@
+{
+  "page": {
+    "arm": "S",
+    "dpi": 96,
+    "height": 684,
+    "image_path": "pages/eval-1-1-clean.png",
+    "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+    "page_id": "eval-1-1-clean",
+    "page_index": 0,
+    "run_id": "phase4-synthetic-v1",
+    "schema_version": "1",
+    "source_sha256": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+    "transform": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "width": 880
+  },
+  "request": {
+    "adapter": "campus_fee",
+    "arm": "S",
+    "basis": "semester",
+    "column": "Plan C",
+    "currency": "INR",
+    "is_table_crop": false,
+    "mode": "specific",
+    "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+    "page_id": "eval-1-1-clean",
+    "programme": "UG",
+    "question": null,
+    "request_id": "eval-1-1-clean",
+    "row": "Residence charge",
+    "run_id": "phase4-synthetic-v1",
+    "schema_version": "1",
+    "table_title": "Evaluation fee table"
+  },
+  "witness": {
+    "arm": "S",
+    "box_level": "word",
+    "cells": [
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 213.0,
+          "y1": 256.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "25,173",
+        "row": "Fee category 1",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 213.0,
+          "y1": 256.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "53,766",
+        "row": "Fee category 1",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 213.0,
+          "y1": 256.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "94,622",
+        "row": "Fee category 1",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 256.0,
+          "y1": 299.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "16,798",
+        "row": "Fee category 2",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 256.0,
+          "y1": 299.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "40,142",
+        "row": "Fee category 2",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 256.0,
+          "y1": 299.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "47,468",
+        "row": "Fee category 2",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 299.0,
+          "y1": 342.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "17,483",
+        "row": "Fee category 3",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 299.0,
+          "y1": 342.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "37,988",
+        "row": "Fee category 3",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 299.0,
+          "y1": 342.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "17,808",
+        "row": "Fee category 3",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 342.0,
+          "y1": 385.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "26,700",
+        "row": "Residence charge",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 342.0,
+          "y1": 385.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "93,786",
+        "row": "Residence charge",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 342.0,
+          "y1": 385.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "57,916",
+        "row": "Residence charge",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 385.0,
+          "y1": 428.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "57,843",
+        "row": "Fee category 5",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 385.0,
+          "y1": 428.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "56,001",
+        "row": "Fee category 5",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 385.0,
+          "y1": 428.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "17,117",
+        "row": "Fee category 5",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 428.0,
+          "y1": 471.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "37,458",
+        "row": "Fee category 6",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 428.0,
+          "y1": 471.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "50,207",
+        "row": "Fee category 6",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 428.0,
+          "y1": 471.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "89,995",
+        "row": "Fee category 6",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 510.0,
+          "y0": 471.0,
+          "y1": 514.0
+        },
+        "col": "Plan A",
+        "flags": [],
+        "header_path": [
+          "Plan A"
+        ],
+        "raw": "72,592",
+        "row": "Fee category 7",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 670.0,
+          "y0": 471.0,
+          "y1": 514.0
+        },
+        "col": "Plan B",
+        "flags": [],
+        "header_path": [
+          "Plan B"
+        ],
+        "raw": "72,130",
+        "row": "Fee category 7",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 830.0,
+          "y0": 471.0,
+          "y1": 514.0
+        },
+        "col": "Plan C",
+        "flags": [],
+        "header_path": [
+          "Plan C"
+        ],
+        "raw": "80,510",
+        "row": "Fee category 7",
+        "section": "Evaluation fee table",
+        "table_id": "t1"
+      }
+    ],
+    "confidence": null,
+    "confidence_scale": "0-100",
+    "engine": "tesserocr",
+    "engine_version": "2.13.0",
+    "fault": null,
+    "model_sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+    "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+    "raw_text": "FICTIONAL EVALUATION COLLEGE eval-1-1\n\nUG hostel fees | INR per semester\n\nEvaluation fee table\n\nFee description Plan A Plan B Plan C\nFee category 1 25,173 53,766 94,622\nFee category 2 16,798 40,142 47,468\nFee category 3 17,483 37,988 17,808\nResidence charge 26,700 93,786 57,916\nFee category 5 57,843 56,001 17,117\nFee category 6 37,458 50,207 89,995\nFee category 7 72,592 72,130 80,510\n\nFictional evaluation page. Printed amounts only.\n\n",
+    "run_id": "phase4-synthetic-v1",
+    "schema_version": "1",
+    "status": "read",
+    "tables": [
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 830.0,
+          "y0": 170.0,
+          "y1": 514.0
+        },
+        "flags": [],
+        "n_cols_amount": null,
+        "n_cols_gutters": 3,
+        "n_cols_rules": 3,
+        "rules_x": [
+          50.0,
+          350.0,
+          510.0,
+          670.0,
+          830.0
+        ],
+        "table_id": "t1",
+        "title_text": "Evaluation fee table"
+      }
+    ],
+    "words": [
+      {
+        "bbox": {
+          "x0": 52.0,
+          "x1": 176.0,
+          "y0": 33.0,
+          "y1": 50.0
+        },
+        "confidence": 96.4078598022461,
+        "confidence_scale": "0-100",
+        "raw_text": "FICTIONAL"
+      },
+      {
+        "bbox": {
+          "x0": 185.0,
+          "x1": 333.0,
+          "y0": 33.0,
+          "y1": 50.0
+        },
+        "confidence": 96.12150573730469,
+        "confidence_scale": "0-100",
+        "raw_text": "EVALUATION"
+      },
+      {
+        "bbox": {
+          "x0": 343.0,
+          "x1": 454.0,
+          "y0": 33.0,
+          "y1": 50.0
+        },
+        "confidence": 93.29057312011719,
+        "confidence_scale": "0-100",
+        "raw_text": "COLLEGE"
+      },
+      {
+        "bbox": {
+          "x0": 463.0,
+          "x1": 543.0,
+          "y0": 33.0,
+          "y1": 50.0
+        },
+        "confidence": 91.96597290039062,
+        "confidence_scale": "0-100",
+        "raw_text": "eval-1-1"
+      },
+      {
+        "bbox": {
+          "x0": 52.0,
+          "x1": 84.0,
+          "y0": 77.0,
+          "y1": 94.0
+        },
+        "confidence": 96.67012023925781,
+        "confidence_scale": "0-100",
+        "raw_text": "UG"
+      },
+      {
+        "bbox": {
+          "x0": 95.0,
+          "x1": 155.0,
+          "y0": 77.0,
+          "y1": 94.0
+        },
+        "confidence": 96.48493957519531,
+        "confidence_scale": "0-100",
+        "raw_text": "hostel"
+      },
+      {
+        "bbox": {
+          "x0": 163.0,
+          "x1": 207.0,
+          "y0": 77.0,
+          "y1": 94.0
+        },
+        "confidence": 96.4129638671875,
+        "confidence_scale": "0-100",
+        "raw_text": "fees"
+      },
+      {
+        "bbox": {
+          "x0": 217.0,
+          "x1": 219.0,
+          "y0": 77.0,
+          "y1": 99.0
+        },
+        "confidence": 96.4129638671875,
+        "confidence_scale": "0-100",
+        "raw_text": "|"
+      },
+      {
+        "bbox": {
+          "x0": 230.0,
+          "x1": 269.0,
+          "y0": 77.0,
+          "y1": 94.0
+        },
+        "confidence": 96.08013916015625,
+        "confidence_scale": "0-100",
+        "raw_text": "INR"
+      },
+      {
+        "bbox": {
+          "x0": 278.0,
+          "x1": 310.0,
+          "y0": 81.0,
+          "y1": 99.0
+        },
+        "confidence": 96.17515563964844,
+        "confidence_scale": "0-100",
+        "raw_text": "per"
+      },
+      {
+        "bbox": {
+          "x0": 318.0,
+          "x1": 415.0,
+          "y0": 77.0,
+          "y1": 94.0
+        },
+        "confidence": 96.33999633789062,
+        "confidence_scale": "0-100",
+        "raw_text": "semester"
+      },
+      {
+        "bbox": {
+          "x0": 52.0,
+          "x1": 159.0,
+          "y0": 137.0,
+          "y1": 154.0
+        },
+        "confidence": 96.24513244628906,
+        "confidence_scale": "0-100",
+        "raw_text": "Evaluation"
+      },
+      {
+        "bbox": {
+          "x0": 167.0,
+          "x1": 199.0,
+          "y0": 137.0,
+          "y1": 154.0
+        },
+        "confidence": 96.82410430908203,
+        "confidence_scale": "0-100",
+        "raw_text": "fee"
+      },
+      {
+        "bbox": {
+          "x0": 207.0,
+          "x1": 257.0,
+          "y0": 137.0,
+          "y1": 154.0
+        },
+        "confidence": 96.7872085571289,
+        "confidence_scale": "0-100",
+        "raw_text": "table"
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 170.0,
+          "y1": 172.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 213.0,
+          "y1": 215.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 256.0,
+          "y1": 258.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 299.0,
+          "y1": 301.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 342.0,
+          "y1": 344.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 385.0,
+          "y1": 387.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 428.0,
+          "y1": 430.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 471.0,
+          "y1": 473.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 96.41607666015625,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 192.0,
+          "y0": 179.0,
+          "y1": 198.0
+        },
+        "confidence": 96.8709945678711,
+        "confidence_scale": "0-100",
+        "raw_text": "description"
+      },
+      {
+        "bbox": {
+          "x0": 359.0,
+          "x1": 395.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 95.9466552734375,
+        "confidence_scale": "0-100",
+        "raw_text": "Plan"
+      },
+      {
+        "bbox": {
+          "x0": 402.0,
+          "x1": 415.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 95.9466552734375,
+        "confidence_scale": "0-100",
+        "raw_text": "A"
+      },
+      {
+        "bbox": {
+          "x0": 519.0,
+          "x1": 555.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 92.7285385131836,
+        "confidence_scale": "0-100",
+        "raw_text": "Plan"
+      },
+      {
+        "bbox": {
+          "x0": 563.0,
+          "x1": 574.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 92.7285385131836,
+        "confidence_scale": "0-100",
+        "raw_text": "B"
+      },
+      {
+        "bbox": {
+          "x0": 679.0,
+          "x1": 715.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 93.30021667480469,
+        "confidence_scale": "0-100",
+        "raw_text": "Plan"
+      },
+      {
+        "bbox": {
+          "x0": 723.0,
+          "x1": 735.0,
+          "y0": 179.0,
+          "y1": 194.0
+        },
+        "confidence": 91.17851257324219,
+        "confidence_scale": "0-100",
+        "raw_text": "C"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 222.0,
+          "y1": 237.0
+        },
+        "confidence": 96.59847259521484,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 174.0,
+          "y0": 223.0,
+          "y1": 241.0
+        },
+        "confidence": 96.9097671508789,
+        "confidence_scale": "0-100",
+        "raw_text": "category"
+      },
+      {
+        "bbox": {
+          "x0": 182.0,
+          "x1": 187.0,
+          "y0": 222.0,
+          "y1": 237.0
+        },
+        "confidence": 96.9097671508789,
+        "confidence_scale": "0-100",
+        "raw_text": "1"
+      },
+      {
+        "bbox": {
+          "x0": 358.0,
+          "x1": 417.0,
+          "y0": 222.0,
+          "y1": 240.0
+        },
+        "confidence": 89.92610168457031,
+        "confidence_scale": "0-100",
+        "raw_text": "25,173"
+      },
+      {
+        "bbox": {
+          "x0": 518.0,
+          "x1": 577.0,
+          "y0": 222.0,
+          "y1": 240.0
+        },
+        "confidence": 96.4434585571289,
+        "confidence_scale": "0-100",
+        "raw_text": "53,766"
+      },
+      {
+        "bbox": {
+          "x0": 678.0,
+          "x1": 737.0,
+          "y0": 222.0,
+          "y1": 240.0
+        },
+        "confidence": 95.67967987060547,
+        "confidence_scale": "0-100",
+        "raw_text": "94,622"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 265.0,
+          "y1": 280.0
+        },
+        "confidence": 96.85480499267578,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 174.0,
+          "y0": 266.0,
+          "y1": 284.0
+        },
+        "confidence": 96.37937927246094,
+        "confidence_scale": "0-100",
+        "raw_text": "category"
+      },
+      {
+        "bbox": {
+          "x0": 181.0,
+          "x1": 190.0,
+          "y0": 265.0,
+          "y1": 280.0
+        },
+        "confidence": 96.9303970336914,
+        "confidence_scale": "0-100",
+        "raw_text": "2"
+      },
+      {
+        "bbox": {
+          "x0": 359.0,
+          "x1": 417.0,
+          "y0": 265.0,
+          "y1": 283.0
+        },
+        "confidence": 96.62843322753906,
+        "confidence_scale": "0-100",
+        "raw_text": "16,798"
+      },
+      {
+        "bbox": {
+          "x0": 517.0,
+          "x1": 577.0,
+          "y0": 265.0,
+          "y1": 283.0
+        },
+        "confidence": 96.67220306396484,
+        "confidence_scale": "0-100",
+        "raw_text": "40,142"
+      },
+      {
+        "bbox": {
+          "x0": 677.0,
+          "x1": 737.0,
+          "y0": 265.0,
+          "y1": 283.0
+        },
+        "confidence": 95.31400299072266,
+        "confidence_scale": "0-100",
+        "raw_text": "47,468"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 308.0,
+          "y1": 323.0
+        },
+        "confidence": 96.86409759521484,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 174.0,
+          "y0": 309.0,
+          "y1": 327.0
+        },
+        "confidence": 96.62063598632812,
+        "confidence_scale": "0-100",
+        "raw_text": "category"
+      },
+      {
+        "bbox": {
+          "x0": 181.0,
+          "x1": 190.0,
+          "y0": 308.0,
+          "y1": 323.0
+        },
+        "confidence": 96.55459594726562,
+        "confidence_scale": "0-100",
+        "raw_text": "3"
+      },
+      {
+        "bbox": {
+          "x0": 359.0,
+          "x1": 417.0,
+          "y0": 308.0,
+          "y1": 326.0
+        },
+        "confidence": 96.67200469970703,
+        "confidence_scale": "0-100",
+        "raw_text": "17,483"
+      },
+      {
+        "bbox": {
+          "x0": 518.0,
+          "x1": 577.0,
+          "y0": 308.0,
+          "y1": 326.0
+        },
+        "confidence": 96.32156372070312,
+        "confidence_scale": "0-100",
+        "raw_text": "37,988"
+      },
+      {
+        "bbox": {
+          "x0": 679.0,
+          "x1": 737.0,
+          "y0": 308.0,
+          "y1": 326.0
+        },
+        "confidence": 96.65009307861328,
+        "confidence_scale": "0-100",
+        "raw_text": "17,808"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 149.0,
+          "y0": 351.0,
+          "y1": 366.0
+        },
+        "confidence": 96.60810852050781,
+        "confidence_scale": "0-100",
+        "raw_text": "Residence"
+      },
+      {
+        "bbox": {
+          "x0": 157.0,
+          "x1": 216.0,
+          "y0": 351.0,
+          "y1": 370.0
+        },
+        "confidence": 96.61511993408203,
+        "confidence_scale": "0-100",
+        "raw_text": "charge"
+      },
+      {
+        "bbox": {
+          "x0": 358.0,
+          "x1": 417.0,
+          "y0": 351.0,
+          "y1": 369.0
+        },
+        "confidence": 96.72736358642578,
+        "confidence_scale": "0-100",
+        "raw_text": "26,700"
+      },
+      {
+        "bbox": {
+          "x0": 518.0,
+          "x1": 577.0,
+          "y0": 351.0,
+          "y1": 369.0
+        },
+        "confidence": 96.56864166259766,
+        "confidence_scale": "0-100",
+        "raw_text": "93,786"
+      },
+      {
+        "bbox": {
+          "x0": 678.0,
+          "x1": 737.0,
+          "y0": 351.0,
+          "y1": 369.0
+        },
+        "confidence": 96.4866943359375,
+        "confidence_scale": "0-100",
+        "raw_text": "57,916"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 394.0,
+          "y1": 409.0
+        },
+        "confidence": 96.84073638916016,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 174.0,
+          "y0": 395.0,
+          "y1": 413.0
+        },
+        "confidence": 95.91374969482422,
+        "confidence_scale": "0-100",
+        "raw_text": "category"
+      },
+      {
+        "bbox": {
+          "x0": 181.0,
+          "x1": 190.0,
+          "y0": 394.0,
+          "y1": 409.0
+        },
+        "confidence": 96.9293212890625,
+        "confidence_scale": "0-100",
+        "raw_text": "5"
+      },
+      {
+        "bbox": {
+          "x0": 358.0,
+          "x1": 417.0,
+          "y0": 394.0,
+          "y1": 412.0
+        },
+        "confidence": 96.5394515991211,
+        "confidence_scale": "0-100",
+        "raw_text": "57,843"
+      },
+      {
+        "bbox": {
+          "x0": 518.0,
+          "x1": 574.0,
+          "y0": 394.0,
+          "y1": 412.0
+        },
+        "confidence": 96.83834075927734,
+        "confidence_scale": "0-100",
+        "raw_text": "56,001"
+      },
+      {
+        "bbox": {
+          "x0": 679.0,
+          "x1": 737.0,
+          "y0": 394.0,
+          "y1": 412.0
+        },
+        "confidence": 94.9574203491211,
+        "confidence_scale": "0-100",
+        "raw_text": "17,117"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 437.0,
+          "y1": 452.0
+        },
+        "confidence": 96.84674072265625,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 174.0,
+          "y0": 438.0,
+          "y1": 456.0
+        },
+        "confidence": 96.5210952758789,
+        "confidence_scale": "0-100",
+        "raw_text": "category"
+      },
+      {
+        "bbox": {
+          "x0": 181.0,
+          "x1": 190.0,
+          "y0": 437.0,
+          "y1": 452.0
+        },
+        "confidence": 96.89566040039062,
+        "confidence_scale": "0-100",
+        "raw_text": "6"
+      },
+      {
+        "bbox": {
+          "x0": 358.0,
+          "x1": 417.0,
+          "y0": 437.0,
+          "y1": 455.0
+        },
+        "confidence": 96.69852447509766,
+        "confidence_scale": "0-100",
+        "raw_text": "37,458"
+      },
+      {
+        "bbox": {
+          "x0": 518.0,
+          "x1": 577.0,
+          "y0": 437.0,
+          "y1": 455.0
+        },
+        "confidence": 96.39541625976562,
+        "confidence_scale": "0-100",
+        "raw_text": "50,207"
+      },
+      {
+        "bbox": {
+          "x0": 678.0,
+          "x1": 737.0,
+          "y0": 437.0,
+          "y1": 455.0
+        },
+        "confidence": 96.28642272949219,
+        "confidence_scale": "0-100",
+        "raw_text": "89,995"
+      },
+      {
+        "bbox": {
+          "x0": 59.0,
+          "x1": 90.0,
+          "y0": 480.0,
+          "y1": 495.0
+        },
+        "confidence": 96.8990249633789,
+        "confidence_scale": "0-100",
+        "raw_text": "Fee"
+      },
+      {
+        "bbox": {
+          "x0": 98.0,
+          "x1": 174.0,
+          "y0": 481.0,
+          "y1": 499.0
+        },
+        "confidence": 96.31890869140625,
+        "confidence_scale": "0-100",
+        "raw_text": "category"
+      },
+      {
+        "bbox": {
+          "x0": 181.0,
+          "x1": 190.0,
+          "y0": 480.0,
+          "y1": 495.0
+        },
+        "confidence": 96.90010070800781,
+        "confidence_scale": "0-100",
+        "raw_text": "7"
+      },
+      {
+        "bbox": {
+          "x0": 358.0,
+          "x1": 417.0,
+          "y0": 480.0,
+          "y1": 498.0
+        },
+        "confidence": 96.6489486694336,
+        "confidence_scale": "0-100",
+        "raw_text": "72,592"
+      },
+      {
+        "bbox": {
+          "x0": 518.0,
+          "x1": 577.0,
+          "y0": 480.0,
+          "y1": 498.0
+        },
+        "confidence": 96.33605194091797,
+        "confidence_scale": "0-100",
+        "raw_text": "72,130"
+      },
+      {
+        "bbox": {
+          "x0": 678.0,
+          "x1": 737.0,
+          "y0": 480.0,
+          "y1": 498.0
+        },
+        "confidence": 96.72684478759766,
+        "confidence_scale": "0-100",
+        "raw_text": "80,510"
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 52.0,
+          "y0": 170.0,
+          "y1": 516.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 350.0,
+          "x1": 352.0,
+          "y0": 170.0,
+          "y1": 516.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 510.0,
+          "x1": 512.0,
+          "y0": 170.0,
+          "y1": 516.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 670.0,
+          "x1": 672.0,
+          "y0": 170.0,
+          "y1": 516.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 50.0,
+          "x1": 832.0,
+          "y0": 514.0,
+          "y1": 516.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      },
+      {
+        "bbox": {
+          "x0": 52.0,
+          "x1": 122.0,
+          "y0": 548.0,
+          "y1": 563.0
+        },
+        "confidence": 95.21443176269531,
+        "confidence_scale": "0-100",
+        "raw_text": "Fictional"
+      },
+      {
+        "bbox": {
+          "x0": 130.0,
+          "x1": 218.0,
+          "y0": 548.0,
+          "y1": 563.0
+        },
+        "confidence": 96.8641586303711,
+        "confidence_scale": "0-100",
+        "raw_text": "evaluation"
+      },
+      {
+        "bbox": {
+          "x0": 226.0,
+          "x1": 273.0,
+          "y0": 552.0,
+          "y1": 567.0
+        },
+        "confidence": 96.76177978515625,
+        "confidence_scale": "0-100",
+        "raw_text": "page."
+      },
+      {
+        "bbox": {
+          "x0": 283.0,
+          "x1": 343.0,
+          "y0": 548.0,
+          "y1": 563.0
+        },
+        "confidence": 96.9749755859375,
+        "confidence_scale": "0-100",
+        "raw_text": "Printed"
+      },
+      {
+        "bbox": {
+          "x0": 351.0,
+          "x1": 426.0,
+          "y0": 549.0,
+          "y1": 563.0
+        },
+        "confidence": 96.01386260986328,
+        "confidence_scale": "0-100",
+        "raw_text": "amounts"
+      },
+      {
+        "bbox": {
+          "x0": 434.0,
+          "x1": 473.0,
+          "y0": 548.0,
+          "y1": 567.0
+        },
+        "confidence": 96.01386260986328,
+        "confidence_scale": "0-100",
+        "raw_text": "only."
+      },
+      {
+        "bbox": {
+          "x0": 830.0,
+          "x1": 832.0,
+          "y0": 170.0,
+          "y1": 516.0
+        },
+        "confidence": 95.0,
+        "confidence_scale": "0-100",
+        "raw_text": " "
+      }
+    ]
+  },
+  "policy": {
+    "allow_common": false,
+    "contract_status": "frozen",
+    "common_arms": [
+      "S",
+      "F",
+      "G"
+    ],
+    "generic_borderless": {
+      "S": "aligned_row_and_heading",
+      "U": "aligned_row_and_heading",
+      "I": "gaps_and_reader_agree",
+      "F": "gaps_and_reader_agree"
+    }
+  }
+}
