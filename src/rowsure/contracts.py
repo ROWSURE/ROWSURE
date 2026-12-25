@@ -160,6 +160,7 @@ class WitnessCell(Strict):
     raw: str | None = None
     header_path: list[str] = Field(default_factory=list)
     section: str | None = None
+    flags: list[Flag] = Field(default_factory=list)
 
 
 class Witness(Record):
@@ -254,7 +255,7 @@ class Resolution(Record):
 
 class Gold(Record):
     request_id: Text
-    truth_source: Literal['double', 'generator_plus_key', 'published']
+    truth_source: Literal['double', 'generator_plus_key', 'published', 'single_verified']
     readable: bool
     family_id: Text
     parent_id: Text

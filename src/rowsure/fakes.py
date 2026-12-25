@@ -38,3 +38,28 @@ class FakeReconciler:
 
     def build(self, request, page, reads, witness, adapter):
         return Evidence.model_validate(self.case['evidence'])
+
+
+def _align_provenance(record, request, page):
+    return record.model_copy(
+        update=dict(
+            run_id=request.run_id,
+            page_hash=page.page_hash,
+            arm=request.arm,
+            request_id=request.request_id,
+        )
+    )
+
+
+class AlignedFakeReader(FakeReader):
+    """FakeReader that binds fixture read records to an ingested page's provenance."""
+
+    def read(self, page, request, arm):
+        return _align_provenance(super().read(page, request, arm), request, page)
+
+
+class AlignedFakeReconciler(FakeReconciler):
+    """FakeReconciler that binds fixture evidence records to an ingested page's provenance."""
+
+    def build(self, request, page, reads, witness, adapter):
+        return _align_provenance(super().build(request, page, reads, witness, adapter), request, page)

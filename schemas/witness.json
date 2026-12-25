@@ -114,6 +114,24 @@
           ],
           "default": null,
           "title": "Section"
+        },
+        "flags": {
+          "items": {
+            "enum": [
+              "EDGE",
+              "OPEN_SIDE",
+              "RULE_MISSING_IN_ROW",
+              "TWO_TOKENS",
+              "INK_OUTSIDE",
+              "NO_GRID",
+              "COUNT_MISMATCH",
+              "PATH_NOT_UNIQUE",
+              "LABEL_REPEATED"
+            ],
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
         }
       },
       "required": [

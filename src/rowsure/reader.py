@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from rowsure.contracts import Fault, Read, ReadCell, TokenScore
+from rowsure.adapters import amount, column_key, label_key
 from rowsure.patram import ask
 
 
@@ -55,8 +56,41 @@ def parse_structured(raw, *, hit_cap=False):
     return parsed, fenced
 
 
+def recover_primary(request, read):
+    """Recover a missing value in memory from one unambiguous structured candidate."""
+    if read.status != "ok" or read.fault or read.hit_cap or amount(request.adapter, read.primary) is not None:
+        return read
+    if request.row and label_key(read.row) != label_key(request.row):
+        return read
+    numeric = [cell for cell in read.cells if amount(request.adapter, cell.raw) is not None]
+    if request.mode == "common":
+        if (len(numeric) != len(read.cells)
+                or len({column_key(c.column) for c in numeric if c.column}) < 2
+                or len({amount(request.adapter, c.raw) for c in numeric}) != 1):
+            return read
+        candidates = numeric
+    else:
+        column = column_key(request.column or read.column)
+        if request.column and read.column and column != column_key(read.column):
+            return read
+        matching = [c for c in read.cells if column and column == column_key(c.column)]
+        if len(matching) > 1:
+            return read
+        candidates = [c for c in matching if c in numeric]
+        if not matching and len(numeric) == 1 and (not column or not numeric[0].column):
+            candidates = numeric
+        if len(candidates) != 1:
+            return read
+        candidate_amount = amount(request.adapter, candidates[0].raw)
+        if any(not label_key(c.column) and amount(request.adapter, c.raw) != candidate_amount for c in numeric):
+            return read
+    if any(c.note or c.scale_text or c.sign for c in candidates):
+        return read
+    return read.model_copy(update={"primary": candidates[0].raw})
+
+
 class PatramReader:
-    def __init__(self, processor, model, *, prompt_dir="prompts", cap=512, block="block_json"):
+    def __init__(self, processor, model, *, prompt_dir="prompts", cap=512, block="block_json", ask_fn=None):
         self.processor = processor
         self.model = model
         self.prompt_dir = Path(prompt_dir)
@@ -64,6 +98,7 @@ class PatramReader:
             raise ValueError("unknown prompt")
         self.block = block
         self.cap = cap
+        self.ask_fn = ask_fn or ask
 
     def read(self, page, request, arm):
         from PIL import Image
@@ -109,7 +144,7 @@ class PatramReader:
         captured = {}
         try:
             with Image.open(page.image_path) as image:
-                result = ask(self.processor, self.model, image, prompt, self.cap)
+                result = self.ask_fn(self.processor, self.model, image, prompt, self.cap)
             captured = {
                 k: result[k]
                 for k in ("raw_text", "hit_cap", "n_in_tokens", "n_out_tokens", "elapsed_seconds")
@@ -132,13 +167,14 @@ class PatramReader:
                     return Read(**meta, **captured, status="absent", native_abstain=True)
                 return Read(**meta, **captured, status="ok", primary=raw)
             parsed, fenced = parse_structured(result["raw_text"])
-            return Read(
+            read = Read(
                 **meta,
                 **captured,
                 **parsed,
                 fence_stripped=fenced,
                 native_abstain=parsed["status"] == "absent",
             )
+            return recover_primary(request, read)
         except Exception as exc:
             return Read(
                 **meta,
