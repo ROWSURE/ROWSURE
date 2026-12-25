@@ -115,7 +115,6 @@ def main():
     args = parser.parse_args()
     if args.benchmark:
         return benchmark()
-    args = parser.parse_args()
     freeze = read(ROOT / "freeze.json")
     items = bundle(args.split, freeze)
     policy = (ROOT / "configs/policy.yaml").read_bytes()
