@@ -2,6 +2,10 @@
 
 RowSure is a document table lookup prototype for BharatGen Track 3. Given a page and a request, the intended system uses frozen Patram and independent OCR to release a supported printed amount (ACCEPT), request human review (REVIEW), or identify confirmed absence (ABSTAIN). Every non-accept decision has a null value.
 
+## Evaluation
+
+The [Phase 4 synthetic report](release/phase4/README.md) covers 120 requests, eight arms and an audit of five disputed crop labels. The [Phase 3 report](REPORT.md) records verifier selection and calibration limits.
+
 ## Phase 2 pilot
 
 The [live development pilot](docx/Phase-2-results.md) is complete. Patram returned 96 records across 48 fictional pages. The full verifier held every request, so automatic release stays off pending a revised prompt and fresh evaluation. The evaluation used generator-checked references without third-person adjudication. Read the [one-page decision](docx/RowSure-Phase-2.docx) or [technical runbook](docx/README.md). The local API still uses fixtures.
