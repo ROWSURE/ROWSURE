@@ -160,6 +160,7 @@ class WitnessCell(Strict):
     raw: str | None = None
     header_path: list[str] = Field(default_factory=list)
     section: str | None = None
+    flags: list[Flag] = Field(default_factory=list)
 
 
 class Witness(Record):

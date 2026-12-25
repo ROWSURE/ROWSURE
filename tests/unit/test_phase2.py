@@ -132,7 +132,7 @@ def test_hold(scenario):
     if scenario == "header_order":
         b.cells.reverse()
     if scenario == "blank":
-        b.cells.pop(0)
+        b.cells.pop()
     if scenario == "overlap":
         w.cells[1].bbox = w.cells[0].bbox
     if scenario == "duplicate_heading":
@@ -238,7 +238,12 @@ def test_geometry(trap):
         a[85:93, 145:150] = 0
     tables, cells = detect(a, words)
     assert len(tables) == 1 and len(cells) == 4
-    assert bool(tables[0].flags) == (trap != "plain")
+    if trap in ("overlap", "extra", "blank"):
+        expected = "PATH_NOT_UNIQUE" if trap == "overlap" else "INK_OUTSIDE"
+        assert expected in cells[0].flags
+        assert not cells[-1].flags
+    else:
+        assert bool(tables[0].flags) == (trap not in ("plain", "footnote"))
     if trap == "blank":
         assert cells[0].raw is None
 
