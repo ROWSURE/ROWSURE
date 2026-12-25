@@ -1,0 +1,281 @@
+claim,value,file,row,dataset,label
+requests,48,release/post_freeze/trust_signals/summary.json,counts.pilot.S sum outcomes,pilot,development
+S coverage,35/48,release/post_freeze/trust_signals/summary.json,counts.pilot.S (right+wrong)/sum outcomes,pilot,development
+ask_twice right,28,release/post_freeze/trust_signals/summary.json,counts.pilot.ask_twice.right (missing=0),pilot,post-freeze
+ask_twice wrong,2,release/post_freeze/trust_signals/summary.json,counts.pilot.ask_twice.wrong (missing=0),pilot,post-freeze
+ask_twice review,18,release/post_freeze/trust_signals/summary.json,counts.pilot.ask_twice.review (missing=0),pilot,post-freeze
+ask_twice abstain,0,release/post_freeze/trust_signals/summary.json,counts.pilot.ask_twice.abstain (missing=0),pilot,post-freeze
+B0 right,29,release/post_freeze/trust_signals/summary.json,counts.pilot.B0.right (missing=0),pilot,development
+B0 wrong,4,release/post_freeze/trust_signals/summary.json,counts.pilot.B0.wrong (missing=0),pilot,development
+B0 review,15,release/post_freeze/trust_signals/summary.json,counts.pilot.B0.review (missing=0),pilot,development
+B0 abstain,0,release/post_freeze/trust_signals/summary.json,counts.pilot.B0.abstain (missing=0),pilot,development
+B1 right,38,release/post_freeze/trust_signals/summary.json,counts.pilot.B1.right (missing=0),pilot,development
+B1 wrong,5,release/post_freeze/trust_signals/summary.json,counts.pilot.B1.wrong (missing=0),pilot,development
+B1 review,5,release/post_freeze/trust_signals/summary.json,counts.pilot.B1.review (missing=0),pilot,development
+B1 abstain,0,release/post_freeze/trust_signals/summary.json,counts.pilot.B1.abstain (missing=0),pilot,development
+O right,20,release/post_freeze/trust_signals/summary.json,counts.pilot.O.right (missing=0),pilot,development
+O wrong,0,release/post_freeze/trust_signals/summary.json,counts.pilot.O.wrong (missing=0),pilot,development
+O review,28,release/post_freeze/trust_signals/summary.json,counts.pilot.O.review (missing=0),pilot,development
+O abstain,0,release/post_freeze/trust_signals/summary.json,counts.pilot.O.abstain (missing=0),pilot,development
+S right,35,release/post_freeze/trust_signals/summary.json,counts.pilot.S.right (missing=0),pilot,development
+S wrong,0,release/post_freeze/trust_signals/summary.json,counts.pilot.S.wrong (missing=0),pilot,development
+S review,13,release/post_freeze/trust_signals/summary.json,counts.pilot.S.review (missing=0),pilot,development
+S abstain,0,release/post_freeze/trust_signals/summary.json,counts.pilot.S.abstain (missing=0),pilot,development
+requests,87,release/post_freeze/trust_signals/summary.json,counts.calibration.S sum outcomes,calibration,real
+S coverage,8/87,release/post_freeze/trust_signals/summary.json,counts.calibration.S (right+wrong)/sum outcomes,calibration,real
+ask_twice right,46,release/post_freeze/trust_signals/summary.json,counts.calibration.ask_twice.right (missing=0),calibration,post-freeze
+ask_twice wrong,0,release/post_freeze/trust_signals/summary.json,counts.calibration.ask_twice.wrong (missing=0),calibration,post-freeze
+ask_twice review,41,release/post_freeze/trust_signals/summary.json,counts.calibration.ask_twice.review (missing=0),calibration,post-freeze
+ask_twice abstain,0,release/post_freeze/trust_signals/summary.json,counts.calibration.ask_twice.abstain (missing=0),calibration,post-freeze
+B0 right,66,release/post_freeze/trust_signals/summary.json,counts.calibration.B0.right (missing=0),calibration,real
+B0 wrong,2,release/post_freeze/trust_signals/summary.json,counts.calibration.B0.wrong (missing=0),calibration,real
+B0 review,19,release/post_freeze/trust_signals/summary.json,counts.calibration.B0.review (missing=0),calibration,real
+B0 abstain,0,release/post_freeze/trust_signals/summary.json,counts.calibration.B0.abstain (missing=0),calibration,real
+B1 right,48,release/post_freeze/trust_signals/summary.json,counts.calibration.B1.right (missing=0),calibration,real
+B1 wrong,0,release/post_freeze/trust_signals/summary.json,counts.calibration.B1.wrong (missing=0),calibration,real
+B1 review,34,release/post_freeze/trust_signals/summary.json,counts.calibration.B1.review (missing=0),calibration,real
+B1 abstain,5,release/post_freeze/trust_signals/summary.json,counts.calibration.B1.abstain (missing=0),calibration,real
+O right,4,release/post_freeze/trust_signals/summary.json,counts.calibration.O.right (missing=0),calibration,real
+O wrong,0,release/post_freeze/trust_signals/summary.json,counts.calibration.O.wrong (missing=0),calibration,real
+O review,83,release/post_freeze/trust_signals/summary.json,counts.calibration.O.review (missing=0),calibration,real
+O abstain,0,release/post_freeze/trust_signals/summary.json,counts.calibration.O.abstain (missing=0),calibration,real
+S right,8,release/post_freeze/trust_signals/summary.json,counts.calibration.S.right (missing=0),calibration,real
+S wrong,0,release/post_freeze/trust_signals/summary.json,counts.calibration.S.wrong (missing=0),calibration,real
+S review,79,release/post_freeze/trust_signals/summary.json,counts.calibration.S.review (missing=0),calibration,real
+S abstain,0,release/post_freeze/trust_signals/summary.json,counts.calibration.S.abstain (missing=0),calibration,real
+requests,120,release/post_freeze/trust_signals/summary.json,counts.phase4.S sum outcomes,phase4,synthetic
+S coverage,95/120,release/post_freeze/trust_signals/summary.json,counts.phase4.S (right+wrong)/sum outcomes,phase4,synthetic
+ask_twice right,95,release/post_freeze/trust_signals/summary.json,counts.phase4.ask_twice.right (missing=0),phase4,post-freeze
+ask_twice wrong,5,release/post_freeze/trust_signals/summary.json,counts.phase4.ask_twice.wrong (missing=0),phase4,post-freeze
+ask_twice review,20,release/post_freeze/trust_signals/summary.json,counts.phase4.ask_twice.review (missing=0),phase4,post-freeze
+ask_twice abstain,0,release/post_freeze/trust_signals/summary.json,counts.phase4.ask_twice.abstain (missing=0),phase4,post-freeze
+B0 right,95,release/post_freeze/trust_signals/summary.json,counts.phase4.B0.right (missing=0),phase4,synthetic
+B0 wrong,5,release/post_freeze/trust_signals/summary.json,counts.phase4.B0.wrong (missing=0),phase4,synthetic
+B0 review,20,release/post_freeze/trust_signals/summary.json,counts.phase4.B0.review (missing=0),phase4,synthetic
+B0 abstain,0,release/post_freeze/trust_signals/summary.json,counts.phase4.B0.abstain (missing=0),phase4,synthetic
+B1 right,100,release/post_freeze/trust_signals/summary.json,counts.phase4.B1.right (missing=0),phase4,synthetic
+B1 wrong,5,release/post_freeze/trust_signals/summary.json,counts.phase4.B1.wrong (missing=0),phase4,synthetic
+B1 review,10,release/post_freeze/trust_signals/summary.json,counts.phase4.B1.review (missing=0),phase4,synthetic
+B1 abstain,5,release/post_freeze/trust_signals/summary.json,counts.phase4.B1.abstain (missing=0),phase4,synthetic
+O right,95,release/post_freeze/trust_signals/summary.json,counts.phase4.O.right (missing=0),phase4,synthetic
+O wrong,0,release/post_freeze/trust_signals/summary.json,counts.phase4.O.wrong (missing=0),phase4,synthetic
+O review,25,release/post_freeze/trust_signals/summary.json,counts.phase4.O.review (missing=0),phase4,synthetic
+O abstain,0,release/post_freeze/trust_signals/summary.json,counts.phase4.O.abstain (missing=0),phase4,synthetic
+S right,95,release/post_freeze/trust_signals/summary.json,counts.phase4.S.right (missing=0),phase4,synthetic
+S wrong,0,release/post_freeze/trust_signals/summary.json,counts.phase4.S.wrong (missing=0),phase4,synthetic
+S review,20,release/post_freeze/trust_signals/summary.json,counts.phase4.S.review (missing=0),phase4,synthetic
+S abstain,5,release/post_freeze/trust_signals/summary.json,counts.phase4.S.abstain (missing=0),phase4,synthetic
+requests,40,release/post_freeze/fintabnetqa/metrics.csv,S sum outcomes,FinTabNetQA,post-freeze
+S coverage,3/40,release/post_freeze/fintabnetqa/metrics.csv,S (right+wrong)/sum outcomes,FinTabNetQA,post-freeze
+B0 right,4,release/post_freeze/fintabnetqa/metrics.csv,B0.right,FinTabNetQA,post-freeze
+B0 wrong,0,release/post_freeze/fintabnetqa/metrics.csv,B0.wrong,FinTabNetQA,post-freeze
+B0 review,36,release/post_freeze/fintabnetqa/metrics.csv,B0.review,FinTabNetQA,post-freeze
+B0 abstain,0,release/post_freeze/fintabnetqa/metrics.csv,B0.abstain,FinTabNetQA,post-freeze
+B1 right,27,release/post_freeze/fintabnetqa/metrics.csv,B1.right,FinTabNetQA,post-freeze
+B1 wrong,7,release/post_freeze/fintabnetqa/metrics.csv,B1.wrong,FinTabNetQA,post-freeze
+B1 review,6,release/post_freeze/fintabnetqa/metrics.csv,B1.review,FinTabNetQA,post-freeze
+B1 abstain,0,release/post_freeze/fintabnetqa/metrics.csv,B1.abstain,FinTabNetQA,post-freeze
+S right,2,release/post_freeze/fintabnetqa/metrics.csv,S.right,FinTabNetQA,post-freeze
+S wrong,1,release/post_freeze/fintabnetqa/metrics.csv,S.wrong,FinTabNetQA,post-freeze
+S review,37,release/post_freeze/fintabnetqa/metrics.csv,S.review,FinTabNetQA,post-freeze
+S abstain,0,release/post_freeze/fintabnetqa/metrics.csv,S.abstain,FinTabNetQA,post-freeze
+ask_twice right,3,release/post_freeze/fintabnetqa/metrics.csv,ask_twice.right,FinTabNetQA,post-freeze
+ask_twice wrong,0,release/post_freeze/fintabnetqa/metrics.csv,ask_twice.wrong,FinTabNetQA,post-freeze
+ask_twice review,37,release/post_freeze/fintabnetqa/metrics.csv,ask_twice.review,FinTabNetQA,post-freeze
+ask_twice abstain,0,release/post_freeze/fintabnetqa/metrics.csv,ask_twice.abstain,FinTabNetQA,post-freeze
+B0 accepted,33,artifacts/phase3/arm-metrics.csv,B0/False/pilot_accepted,pilot,development
+B0 silent_errors,4,artifacts/phase3/arm-metrics.csv,B0/False/pilot_silent_errors,pilot,development
+B0 reviewed,15,artifacts/phase3/arm-metrics.csv,B0/False/pilot_reviewed,pilot,development
+B0 accepted,68,artifacts/phase3/arm-metrics.csv,B0/False/calibration_accepted,calibration,real
+B0 silent_errors,2,artifacts/phase3/arm-metrics.csv,B0/False/calibration_silent_errors,calibration,real
+B0 reviewed,19,artifacts/phase3/arm-metrics.csv,B0/False/calibration_reviewed,calibration,real
+B1 accepted,43,artifacts/phase3/arm-metrics.csv,B1/False/pilot_accepted,pilot,development
+B1 silent_errors,5,artifacts/phase3/arm-metrics.csv,B1/False/pilot_silent_errors,pilot,development
+B1 reviewed,5,artifacts/phase3/arm-metrics.csv,B1/False/pilot_reviewed,pilot,development
+B1 accepted,48,artifacts/phase3/arm-metrics.csv,B1/False/calibration_accepted,calibration,real
+B1 silent_errors,0,artifacts/phase3/arm-metrics.csv,B1/False/calibration_silent_errors,calibration,real
+B1 reviewed,34,artifacts/phase3/arm-metrics.csv,B1/False/calibration_reviewed,calibration,real
+O accepted,20,artifacts/phase3/arm-metrics.csv,O/False/pilot_accepted,pilot,development
+O silent_errors,0,artifacts/phase3/arm-metrics.csv,O/False/pilot_silent_errors,pilot,development
+O reviewed,28,artifacts/phase3/arm-metrics.csv,O/False/pilot_reviewed,pilot,development
+O accepted,4,artifacts/phase3/arm-metrics.csv,O/False/calibration_accepted,calibration,real
+O silent_errors,0,artifacts/phase3/arm-metrics.csv,O/False/calibration_silent_errors,calibration,real
+O reviewed,83,artifacts/phase3/arm-metrics.csv,O/False/calibration_reviewed,calibration,real
+S accepted,35,artifacts/phase3/arm-metrics.csv,S/False/pilot_accepted,pilot,development
+S silent_errors,0,artifacts/phase3/arm-metrics.csv,S/False/pilot_silent_errors,pilot,development
+S reviewed,13,artifacts/phase3/arm-metrics.csv,S/False/pilot_reviewed,pilot,development
+S accepted,8,artifacts/phase3/arm-metrics.csv,S/False/calibration_accepted,calibration,real
+S silent_errors,0,artifacts/phase3/arm-metrics.csv,S/False/calibration_silent_errors,calibration,real
+S reviewed,79,artifacts/phase3/arm-metrics.csv,S/False/calibration_reviewed,calibration,real
+U accepted,35,artifacts/phase3/arm-metrics.csv,U/False/pilot_accepted,pilot,development
+U silent_errors,0,artifacts/phase3/arm-metrics.csv,U/False/pilot_silent_errors,pilot,development
+U reviewed,13,artifacts/phase3/arm-metrics.csv,U/False/pilot_reviewed,pilot,development
+U accepted,7,artifacts/phase3/arm-metrics.csv,U/False/calibration_accepted,calibration,real
+U silent_errors,0,artifacts/phase3/arm-metrics.csv,U/False/calibration_silent_errors,calibration,real
+U reviewed,80,artifacts/phase3/arm-metrics.csv,U/False/calibration_reviewed,calibration,real
+I accepted,35,artifacts/phase3/arm-metrics.csv,I/False/pilot_accepted,pilot,development
+I silent_errors,0,artifacts/phase3/arm-metrics.csv,I/False/pilot_silent_errors,pilot,development
+I reviewed,13,artifacts/phase3/arm-metrics.csv,I/False/pilot_reviewed,pilot,development
+I accepted,7,artifacts/phase3/arm-metrics.csv,I/False/calibration_accepted,calibration,real
+I silent_errors,0,artifacts/phase3/arm-metrics.csv,I/False/calibration_silent_errors,calibration,real
+I reviewed,80,artifacts/phase3/arm-metrics.csv,I/False/calibration_reviewed,calibration,real
+F accepted,35,artifacts/phase3/arm-metrics.csv,F/False/pilot_accepted,pilot,development
+F silent_errors,0,artifacts/phase3/arm-metrics.csv,F/False/pilot_silent_errors,pilot,development
+F reviewed,13,artifacts/phase3/arm-metrics.csv,F/False/pilot_reviewed,pilot,development
+F accepted,7,artifacts/phase3/arm-metrics.csv,F/False/calibration_accepted,calibration,real
+F silent_errors,0,artifacts/phase3/arm-metrics.csv,F/False/calibration_silent_errors,calibration,real
+F reviewed,80,artifacts/phase3/arm-metrics.csv,F/False/calibration_reviewed,calibration,real
+F n,135,freeze.json,calibration.F.n,combined,development
+F correct,42,freeze.json,calibration.F.correct,combined,development
+F accepted,42,freeze.json,calibration.F.accepted,combined,development
+I n,135,freeze.json,calibration.I.n,combined,development
+I correct,42,freeze.json,calibration.I.correct,combined,development
+I accepted,42,freeze.json,calibration.I.accepted,combined,development
+S n,135,freeze.json,calibration.S.n,combined,development
+S correct,43,freeze.json,calibration.S.correct,combined,development
+S accepted,43,freeze.json,calibration.S.accepted,combined,development
+U n,135,freeze.json,calibration.U.n,combined,development
+U correct,42,freeze.json,calibration.U.correct,combined,development
+U accepted,42,freeze.json,calibration.U.accepted,combined,development
+B0 accepted,100,release/phase4/metrics.csv,B0/accepted,phase4,synthetic
+B0 wrong,5,release/phase4/metrics.csv,B0/wrong,phase4,synthetic
+B0 reviewed,20,release/phase4/metrics.csv,B0/reviewed,phase4,synthetic
+B0 abstained,0,release/phase4/metrics.csv,B0/abstained,phase4,synthetic
+B0 coverage,0.8333333333333334,release/phase4/metrics.csv,B0/coverage,phase4,synthetic
+B0 joint_correct,0,release/phase4/metrics.csv,B0/joint_correct,phase4,synthetic
+B1 accepted,105,release/phase4/metrics.csv,B1/accepted,phase4,synthetic
+B1 wrong,5,release/phase4/metrics.csv,B1/wrong,phase4,synthetic
+B1 reviewed,10,release/phase4/metrics.csv,B1/reviewed,phase4,synthetic
+B1 abstained,5,release/phase4/metrics.csv,B1/abstained,phase4,synthetic
+B1 coverage,0.875,release/phase4/metrics.csv,B1/coverage,phase4,synthetic
+B1 joint_correct,0,release/phase4/metrics.csv,B1/joint_correct,phase4,synthetic
+O accepted,95,release/phase4/metrics.csv,O/accepted,phase4,synthetic
+O wrong,0,release/phase4/metrics.csv,O/wrong,phase4,synthetic
+O reviewed,25,release/phase4/metrics.csv,O/reviewed,phase4,synthetic
+O abstained,0,release/phase4/metrics.csv,O/abstained,phase4,synthetic
+O coverage,0.7916666666666666,release/phase4/metrics.csv,O/coverage,phase4,synthetic
+O joint_correct,95,release/phase4/metrics.csv,O/joint_correct,phase4,synthetic
+S accepted,95,release/phase4/metrics.csv,S/accepted,phase4,synthetic
+S wrong,0,release/phase4/metrics.csv,S/wrong,phase4,synthetic
+S reviewed,20,release/phase4/metrics.csv,S/reviewed,phase4,synthetic
+S abstained,5,release/phase4/metrics.csv,S/abstained,phase4,synthetic
+S coverage,0.7916666666666666,release/phase4/metrics.csv,S/coverage,phase4,synthetic
+S joint_correct,95,release/phase4/metrics.csv,S/joint_correct,phase4,synthetic
+U accepted,0,release/phase4/metrics.csv,U/accepted,phase4,synthetic
+U wrong,0,release/phase4/metrics.csv,U/wrong,phase4,synthetic
+U reviewed,120,release/phase4/metrics.csv,U/reviewed,phase4,synthetic
+U abstained,0,release/phase4/metrics.csv,U/abstained,phase4,synthetic
+U coverage,0.0,release/phase4/metrics.csv,U/coverage,phase4,synthetic
+U joint_correct,0,release/phase4/metrics.csv,U/joint_correct,phase4,synthetic
+I accepted,0,release/phase4/metrics.csv,I/accepted,phase4,synthetic
+I wrong,0,release/phase4/metrics.csv,I/wrong,phase4,synthetic
+I reviewed,120,release/phase4/metrics.csv,I/reviewed,phase4,synthetic
+I abstained,0,release/phase4/metrics.csv,I/abstained,phase4,synthetic
+I coverage,0.0,release/phase4/metrics.csv,I/coverage,phase4,synthetic
+I joint_correct,0,release/phase4/metrics.csv,I/joint_correct,phase4,synthetic
+F accepted,0,release/phase4/metrics.csv,F/accepted,phase4,synthetic
+F wrong,0,release/phase4/metrics.csv,F/wrong,phase4,synthetic
+F reviewed,120,release/phase4/metrics.csv,F/reviewed,phase4,synthetic
+F abstained,0,release/phase4/metrics.csv,F/abstained,phase4,synthetic
+F coverage,0.0,release/phase4/metrics.csv,F/coverage,phase4,synthetic
+F joint_correct,0,release/phase4/metrics.csv,F/joint_correct,phase4,synthetic
+G accepted,0,release/phase4/metrics.csv,G/accepted,phase4,synthetic
+G wrong,0,release/phase4/metrics.csv,G/wrong,phase4,synthetic
+G reviewed,120,release/phase4/metrics.csv,G/reviewed,phase4,synthetic
+G abstained,0,release/phase4/metrics.csv,G/abstained,phase4,synthetic
+G coverage,0.0,release/phase4/metrics.csv,G/coverage,phase4,synthetic
+G joint_correct,0,release/phase4/metrics.csv,G/joint_correct,phase4,synthetic
+seconds,1149.6544905449969,release/phase4/statistics.json,seconds,phase4,synthetic
+seconds_p50,5.817777925500025,release/phase4/statistics.json,seconds_p50,phase4,synthetic
+seconds_p95,8.802456236999927,release/phase4/statistics.json,seconds_p95,phase4,synthetic
+parent pages,40,release/phase4/traces.csv,distinct id without variant,phase4,synthetic
+families,8,release/phase4/statistics.json,b1_vs_s.counts.families,phase4,synthetic
+pages,29,artifacts/phase3/calibration/calibration_verified_labels.csv,distinct page_hash,calibration,real
+institutions,13,artifacts/phase3/calibration/calibration_verified_labels.csv,distinct family_id,calibration,real
+calls,40,release/post_freeze/phase4-rerun/differences.json,20.calls,fresh 20,post-freeze
+decision_changes,0,release/post_freeze/phase4-rerun/differences.json,20.decision_changes,fresh 20,post-freeze
+decisions,160,release/post_freeze/phase4-rerun/differences.json,20.decisions,fresh 20,post-freeze
+raw_text_changes,0,release/post_freeze/phase4-rerun/differences.json,20.raw_text_changes,fresh 20,post-freeze
+calls match ratio,40/40,release/post_freeze/phase4-rerun/differences.json,20.(calls - length(raw_text_changes))/calls,fresh 20,post-freeze
+matched calls,40,release/post_freeze/phase4-rerun/differences.json,20.calls minus length(20.raw_text_changes),fresh 20,post-freeze
+decisions match ratio,160/160,release/post_freeze/phase4-rerun/differences.json,20.(decisions - length(decision_changes))/decisions,fresh 20,post-freeze
+matched decisions,160,release/post_freeze/phase4-rerun/differences.json,20.decisions minus length(20.decision_changes),fresh 20,post-freeze
+calls,240,release/post_freeze/phase4-rerun/differences.json,120.calls,fresh 120,post-freeze
+decision_changes,0,release/post_freeze/phase4-rerun/differences.json,120.decision_changes,fresh 120,post-freeze
+decisions,960,release/post_freeze/phase4-rerun/differences.json,120.decisions,fresh 120,post-freeze
+raw_text_changes,0,release/post_freeze/phase4-rerun/differences.json,120.raw_text_changes,fresh 120,post-freeze
+calls match ratio,240/240,release/post_freeze/phase4-rerun/differences.json,120.(calls - length(raw_text_changes))/calls,fresh 120,post-freeze
+matched calls,240,release/post_freeze/phase4-rerun/differences.json,120.calls minus length(120.raw_text_changes),fresh 120,post-freeze
+decisions match ratio,960/960,release/post_freeze/phase4-rerun/differences.json,120.(decisions - length(decision_changes))/decisions,fresh 120,post-freeze
+matched decisions,960,release/post_freeze/phase4-rerun/differences.json,120.decisions minus length(120.decision_changes),fresh 120,post-freeze
+wrong releases,11,release/post_freeze/trust_signals/errors.csv,row count,E1,post-freeze
+correct releases,181,release/post_freeze/trust_signals/summary.json,"counts.{pilot,calibration}.{B0,B1}.right sum",E1,post-freeze
+native_abstain withheld,0,release/post_freeze/trust_signals/summary.json,correct_withheld.native_abstain,E1,post-freeze
+native_abstain flagged,0,release/post_freeze/trust_signals/errors.csv,native_abstain=True,E1,post-freeze
+prompt_disagreement withheld,0,release/post_freeze/trust_signals/summary.json,correct_withheld.prompt_disagreement,E1,post-freeze
+prompt_disagreement flagged,4,release/post_freeze/trust_signals/errors.csv,prompt_disagreement=True,E1,post-freeze
+no_prompt_agreement withheld,33,release/post_freeze/trust_signals/summary.json,correct_withheld.no_prompt_agreement,E1,post-freeze
+no_prompt_agreement flagged,7,release/post_freeze/trust_signals/errors.csv,no_prompt_agreement=True,E1,post-freeze
+low_token withheld,20,release/post_freeze/trust_signals/summary.json,correct_withheld.low_token,E1,post-freeze
+low_token flagged,6,release/post_freeze/trust_signals/errors.csv,low_token=True,E1,post-freeze
+missing_probability withheld,0,release/post_freeze/trust_signals/summary.json,correct_withheld.missing_probability,E1,post-freeze
+missing_probability flagged,0,release/post_freeze/trust_signals/errors.csv,missing_probability=True,E1,post-freeze
+ocr_disagreement withheld,0,release/post_freeze/trust_signals/summary.json,correct_withheld.ocr_disagreement,E1,post-freeze
+ocr_disagreement flagged,0,release/post_freeze/trust_signals/errors.csv,ocr_disagreement=True,E1,post-freeze
+ocr_no_confirmation withheld,143,release/post_freeze/trust_signals/summary.json,correct_withheld.ocr_no_confirmation,E1,post-freeze
+ocr_no_confirmation flagged,11,release/post_freeze/trust_signals/errors.csv,ocr_no_confirmation=True,E1,post-freeze
+rowsure_hold withheld,106,release/post_freeze/trust_signals/summary.json,correct_withheld.rowsure_hold,E1,post-freeze
+rowsure_hold flagged,11,release/post_freeze/trust_signals/errors.csv,rowsure_hold=True,E1,post-freeze
+B0 seconds mean,2.47468825382498,release/post_freeze/trust_signals/summary.json,seconds.B0.mean,phase4,post-freeze
+B0 seconds median,1.8296357615000716,release/post_freeze/trust_signals/summary.json,seconds.B0.median,phase4,post-freeze
+B0 seconds p95,4.850567399700049,release/post_freeze/trust_signals/summary.json,seconds.B0.p95,phase4,post-freeze
+B1 seconds mean,7.105765834049994,release/post_freeze/trust_signals/summary.json,seconds.B1.mean,phase4,post-freeze
+B1 seconds median,6.797199074999924,release/post_freeze/trust_signals/summary.json,seconds.B1.median,phase4,post-freeze
+B1 seconds p95,8.84458486044998,release/post_freeze/trust_signals/summary.json,seconds.B1.p95,phase4,post-freeze
+saved accepts,35,release/post_freeze/notice_check/results.json,saved.pilot,E3 pilot,post-freeze
+saved accepts,8,release/post_freeze/notice_check/results.json,saved.calibration,E3 calibration,post-freeze
+saved accepts,95,release/post_freeze/notice_check/results.json,saved.phase4,E3 phase4,post-freeze
+lost,0,release/post_freeze/notice_check/results.json,length(lost),E3,post-freeze
+S accepts,2,release/post_freeze/notice_check/results.json,cases[*].S.status=ACCEPT,E3,post-freeze
+S reviews,0,release/post_freeze/notice_check/results.json,cases[*].S.status=REVIEW,E3,post-freeze
+candidate accepts,0,release/post_freeze/notice_check/results.json,cases[*].candidate.status=ACCEPT,E3,post-freeze
+candidate reviews,2,release/post_freeze/notice_check/results.json,cases[*].candidate.status=REVIEW,E3,post-freeze
+frozen value,12000,release/post_freeze/notice_check/results.json,cases[0].S.value,E3,post-freeze
+frozen value,12000,release/post_freeze/notice_check/results.json,cases[1].S.value,E3,post-freeze
+digit_flip ABSTAIN,0,release/phase4/injected-faults.json,digit_flip.S.ABSTAIN,faults,software-test
+digit_flip ACCEPT,0,release/phase4/injected-faults.json,digit_flip.S.ACCEPT,faults,software-test
+digit_flip REVIEW,40,release/phase4/injected-faults.json,digit_flip.S.REVIEW,faults,software-test
+drop_col_both ABSTAIN,0,release/phase4/injected-faults.json,drop_col_both.S.ABSTAIN,faults,software-test
+drop_col_both ACCEPT,0,release/phase4/injected-faults.json,drop_col_both.S.ACCEPT,faults,software-test
+drop_col_both REVIEW,40,release/phase4/injected-faults.json,drop_col_both.S.REVIEW,faults,software-test
+drop_col_ocr ABSTAIN,0,release/phase4/injected-faults.json,drop_col_ocr.S.ABSTAIN,faults,software-test
+drop_col_ocr ACCEPT,0,release/phase4/injected-faults.json,drop_col_ocr.S.ACCEPT,faults,software-test
+drop_col_ocr REVIEW,40,release/phase4/injected-faults.json,drop_col_ocr.S.REVIEW,faults,software-test
+drop_col_patram ABSTAIN,0,release/phase4/injected-faults.json,drop_col_patram.S.ABSTAIN,faults,software-test
+drop_col_patram ACCEPT,40,release/phase4/injected-faults.json,drop_col_patram.S.ACCEPT,faults,software-test
+drop_col_patram REVIEW,0,release/phase4/injected-faults.json,drop_col_patram.S.REVIEW,faults,software-test
+neighbour_column ABSTAIN,0,release/phase4/injected-faults.json,neighbour_column.S.ABSTAIN,faults,software-test
+neighbour_column ACCEPT,0,release/phase4/injected-faults.json,neighbour_column.S.ACCEPT,faults,software-test
+neighbour_column REVIEW,40,release/phase4/injected-faults.json,neighbour_column.S.REVIEW,faults,software-test
+neighbour_row ABSTAIN,0,release/phase4/injected-faults.json,neighbour_row.S.ABSTAIN,faults,software-test
+neighbour_row ACCEPT,0,release/phase4/injected-faults.json,neighbour_row.S.ACCEPT,faults,software-test
+neighbour_row REVIEW,40,release/phase4/injected-faults.json,neighbour_row.S.REVIEW,faults,software-test
+wrong_unit_or_period ABSTAIN,0,release/phase4/injected-faults.json,wrong_unit_or_period.S.ABSTAIN,faults,software-test
+wrong_unit_or_period ACCEPT,0,release/phase4/injected-faults.json,wrong_unit_or_period.S.ACCEPT,faults,software-test
+wrong_unit_or_period REVIEW,40,release/phase4/injected-faults.json,wrong_unit_or_period.S.REVIEW,faults,software-test
+REVIEW,160/160,release/phase4/injected-faults.json,digit_flip+neighbour_column+neighbour_row+wrong_unit_or_period.S.REVIEW/all,faults,software-test
+ACCEPT,40/40,release/phase4/injected-faults.json,drop_col_patram.S.ACCEPT/all,faults,software-test
+clipped_column held,5,release/phase4/traces.csv,holdout-clipped_column/hard/S/REVIEW,phase4,synthetic
+small_print held,5,release/phase4/traces.csv,holdout-small_print/hard/S/REVIEW,phase4,synthetic
+hero,"42,508",release/replay/pilot/blind-replay-input.json,614bbe1ac3cc8fcc7a91.reads.B1.primary,pilot,development
+B1 value,"57,916",release/phase4/traces.csv,eval-1-1-clean/B1/value,phase4,synthetic
+B1 value,"53,954",release/phase4/traces.csv,eval-3-1-hard/B1/value,phase4,synthetic
+B1 value,"64,623",release/phase4/traces.csv,eval-7-1-hard/B1/value,phase4,synthetic
+currency omission,"720,894",release/post_freeze/fintabnetqa/README.md,DGX_2012_page_117.pdf1355_2,FinTabNetQA,post-freeze
+expected currency,"$720,894",release/post_freeze/fintabnetqa/README.md,DGX_2012_page_117.pdf1355_2,FinTabNetQA,post-freeze
+tests collected,221,pyproject.toml,pytest --collect-only -q / testpaths,suite,software-test
+numeric text SHA256,557b9e5aac9621ec177e35f289e5cb4ec37250551697539a007e7264df86e7e7,README.md,ordered lines containing digits,publication,software-test
+numeric text SHA256,6a3dbd8cfdf6848a7c67ea5edf7ca02ddc4d6adf8eb53a506d6eac635ce94e94,REPORT.md,ordered lines containing digits,publication,software-test
+numeric text SHA256,b8736911b5138ec9e8f4bfcab69588f3f6323349a818071e6fa065a66bc1087d,scripts/demo.html,ordered lines containing digits,publication,software-test
+numeric text SHA256,86321e8b3510aa9443bf2bc4a0a31750f3d8dcb4fb306e6937b772e1497e7475,site/app.js,ordered lines containing digits,publication,software-test
+numeric text SHA256,abecc55a100f259a3b5d7311939b207384e8b03b42d25d45ad841b514b2e966b,site/index.html,ordered lines containing digits,publication,software-test

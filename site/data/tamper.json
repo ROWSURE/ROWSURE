@@ -1,0 +1,239 @@
+{
+  "Original": {
+    "read": {
+      "arm": "B1",
+      "basis": "semester",
+      "cells": [
+        {
+          "column": "Plan C",
+          "header_path": [],
+          "note": null,
+          "raw": "57,916",
+          "scale_text": null,
+          "sign": null
+        }
+      ],
+      "column": "Plan C",
+      "currency": "INR",
+      "elapsed_seconds": 6.6513086950000115,
+      "fault": null,
+      "fence_stripped": false,
+      "hit_cap": false,
+      "marks": null,
+      "n_in_tokens": 1528,
+      "n_out_tokens": 74,
+      "native_abstain": false,
+      "origin": "model",
+      "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+      "primary": "57,916",
+      "prompt_id": "block_json",
+      "raw_text": "",
+      "request_id": "eval-1-1-clean",
+      "row": "Residence charge",
+      "run_id": "phase4-synthetic-v1",
+      "schema_version": "1",
+      "status": "ok",
+      "table_html": null,
+      "title": "Evaluation fee table",
+      "token_scores": null
+    },
+    "status": "ACCEPT",
+    "reason": "BOUND"
+  },
+  "Change one digit": {
+    "read": {
+      "arm": "B1",
+      "basis": "semester",
+      "cells": [
+        {
+          "column": "Plan C",
+          "header_path": [],
+          "note": null,
+          "raw": "57,917",
+          "scale_text": null,
+          "sign": null
+        }
+      ],
+      "column": "Plan C",
+      "currency": "INR",
+      "elapsed_seconds": 6.6513086950000115,
+      "fault": null,
+      "fence_stripped": false,
+      "hit_cap": false,
+      "marks": null,
+      "n_in_tokens": 1528,
+      "n_out_tokens": 74,
+      "native_abstain": false,
+      "origin": "model",
+      "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+      "primary": "57,917",
+      "prompt_id": "block_json",
+      "raw_text": "",
+      "request_id": "eval-1-1-clean",
+      "row": "Residence charge",
+      "run_id": "phase4-synthetic-v1",
+      "schema_version": "1",
+      "status": "ok",
+      "table_html": null,
+      "title": "Evaluation fee table",
+      "token_scores": null
+    },
+    "status": "REVIEW",
+    "reason": "VALUE_CONFLICT"
+  },
+  "Take next column": {
+    "read": {
+      "arm": "B1",
+      "basis": "semester",
+      "cells": [
+        {
+          "column": "Plan C",
+          "header_path": [],
+          "note": null,
+          "raw": "93,786",
+          "scale_text": null,
+          "sign": null
+        }
+      ],
+      "column": "Plan C",
+      "currency": "INR",
+      "elapsed_seconds": 6.6513086950000115,
+      "fault": null,
+      "fence_stripped": false,
+      "hit_cap": false,
+      "marks": null,
+      "n_in_tokens": 1528,
+      "n_out_tokens": 74,
+      "native_abstain": false,
+      "origin": "model",
+      "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+      "primary": "93,786",
+      "prompt_id": "block_json",
+      "raw_text": "",
+      "request_id": "eval-1-1-clean",
+      "row": "Residence charge",
+      "run_id": "phase4-synthetic-v1",
+      "schema_version": "1",
+      "status": "ok",
+      "table_html": null,
+      "title": "Evaluation fee table",
+      "token_scores": null
+    },
+    "status": "REVIEW",
+    "reason": "VALUE_CONFLICT"
+  },
+  "Take next row": {
+    "read": {
+      "arm": "B1",
+      "basis": "semester",
+      "cells": [
+        {
+          "column": "Plan C",
+          "header_path": [],
+          "note": null,
+          "raw": "17,117",
+          "scale_text": null,
+          "sign": null
+        }
+      ],
+      "column": "Plan C",
+      "currency": "INR",
+      "elapsed_seconds": 6.6513086950000115,
+      "fault": null,
+      "fence_stripped": false,
+      "hit_cap": false,
+      "marks": null,
+      "n_in_tokens": 1528,
+      "n_out_tokens": 74,
+      "native_abstain": false,
+      "origin": "model",
+      "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+      "primary": "17,117",
+      "prompt_id": "block_json",
+      "raw_text": "",
+      "request_id": "eval-1-1-clean",
+      "row": "Residence charge",
+      "run_id": "phase4-synthetic-v1",
+      "schema_version": "1",
+      "status": "ok",
+      "table_html": null,
+      "title": "Evaluation fee table",
+      "token_scores": null
+    },
+    "status": "REVIEW",
+    "reason": "VALUE_CONFLICT"
+  },
+  "Change period": {
+    "read": {
+      "arm": "B1",
+      "basis": "annual",
+      "cells": [
+        {
+          "column": "Plan C",
+          "header_path": [],
+          "note": null,
+          "raw": "57,916",
+          "scale_text": null,
+          "sign": null
+        }
+      ],
+      "column": "Plan C",
+      "currency": "INR",
+      "elapsed_seconds": 6.6513086950000115,
+      "fault": null,
+      "fence_stripped": false,
+      "hit_cap": false,
+      "marks": null,
+      "n_in_tokens": 1528,
+      "n_out_tokens": 74,
+      "native_abstain": false,
+      "origin": "model",
+      "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+      "primary": "57,916",
+      "prompt_id": "block_json",
+      "raw_text": "",
+      "request_id": "eval-1-1-clean",
+      "row": "Residence charge",
+      "run_id": "phase4-synthetic-v1",
+      "schema_version": "1",
+      "status": "ok",
+      "table_html": null,
+      "title": "Evaluation fee table",
+      "token_scores": null
+    },
+    "status": "REVIEW",
+    "reason": "UNIT_OR_SCOPE"
+  },
+  "Claim row missing": {
+    "read": {
+      "arm": "B1",
+      "basis": "semester",
+      "cells": [],
+      "column": "Plan C",
+      "currency": "INR",
+      "elapsed_seconds": 6.6513086950000115,
+      "fault": null,
+      "fence_stripped": false,
+      "hit_cap": false,
+      "marks": null,
+      "n_in_tokens": 1528,
+      "n_out_tokens": 74,
+      "native_abstain": true,
+      "origin": "model",
+      "page_hash": "690bc0e0f6dfaeb7b5cf6dd34e41d8574290c1319bbb21eca35a232f313b5d17",
+      "primary": null,
+      "prompt_id": "block_json",
+      "raw_text": "",
+      "request_id": "eval-1-1-clean",
+      "row": "Residence charge",
+      "run_id": "phase4-synthetic-v1",
+      "schema_version": "1",
+      "status": "absent",
+      "table_html": null,
+      "title": "Evaluation fee table",
+      "token_scores": null
+    },
+    "status": "REVIEW",
+    "reason": "ABSENCE_NOT_ESTABLISHED"
+  }
+}

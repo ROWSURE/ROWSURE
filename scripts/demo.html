@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RowSure · Fee table verifier</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script id="evidence" type="application/json">@DATA@</script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap bar">
+<strong class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#126558" rx="10"/><path d="M9 12h22M9 19h11M9 26h8M22 24l4 4 7-10" stroke="white" stroke-width="3" fill="none"/></svg>RowSure</strong>
+<span class="tagline">Fee table verifier</span><span class="state">Pre-computed</span>
+<a href="https://github.com/ROWSURE/ROWSURE">GitHub ↗</a></div>
+<nav class="wrap" aria-label="Demo screens"><a href="#story" aria-current="page">The story</a><a href="#try">Try to fool it</a><a href="#limit">Known limit</a><a href="#audit">Withdrawn wins</a><a href="#results">Results explorer</a><a href="#own">Your own page</a></nav></header>
+<main class="wrap">
+<section id="story">
+<p class="eyebrow">Evidence walkthrough</p>
+<h1 id="headline">This row is not on the page. <em>Patram answered anyway.</em></h1>
+<div class="controls" id="switch"><button aria-pressed="true">Missing row</button><button>Accepted</button><button>Held back</button><button>Confirmed absent</button></div>
+<noscript>Pre-computed example. Enable JavaScript to explore other cases.</noscript>
+<div class="grid">
+<article class="paper">
+<div class="bar"><b id="kind">Fictional development page</b><a id="full" href="pages/614bbe1ac3cc8fcc7a91.png" target="_blank" rel="noopener">Full page ↗</a></div>
+<div class="sheet hero" id="sheet"><img id="page" src="pages/614bbe1ac3cc8fcc7a91.png" alt="Seat rental shows 42,508 under Category B. There is no Seat rent row."></div>
+<p id="note">The printed row says “Seat rental”. The request says “Seat rent”.</p>
+</article>
+<article class="receipt" aria-live="polite">
+<span class="label">Requested cell</span><h2 id="request">Seat rent · Category B</h2>
+<div class="line"><span>Patram <small>B1</small></span><strong id="answer">42,508</strong></div>
+<div class="line"><span>RowSure <small>S</small></span><b id="verdict" class="REVIEW badge">REVIEW</b></div>
+<code id="code">WRONG_ROLE</code><p id="why">The answer could not be tied to the requested row and column.</p>
+<a class="primary" href="#try">Try to fool the verifier →</a>
+</article></div></section>
+<section id="try" hidden><p class="eyebrow">Controlled experiment</p><h1>Try to fool it</h1>
+<p>Simulated reader answer, not a Patram output. The saved OCR stays fixed.</p>
+<div class="grid"><article><h2>Residence charge · Plan C</h2><img id="target" alt="Fictional fee table with Residence charge under Plan C"><p>Plan C is last, so the column swap takes the next cell to the left, Plan B.</p></article>
+<article><div class="controls" id="presets"></div>
+<form id="custom"><label for="amount">Custom amount in INR</label><div class="bar"><input id="amount" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="Whole rupees" required><button class="primary">Check</button></div></form>
+<div aria-live="polite"><p id="proposal"></p><b id="response"></b><p id="explanation"></p><small id="runtime"></small></div></article></div></section>
+<section id="limit" hidden><p class="eyebrow">L1 · Known limit</p><h1>One way to fool this version</h1><p>The row and value match, but the notice is for a different group or year. Code test, no Patram output.</p><div id="limits" class="pair"></div><p>RowSure+N adds a notice check after the freeze. It can still miss a mismatch if both titles appear together.</p></section>
+<section id="audit" hidden><p class="eyebrow">Withdrawn wins</p><h1>The border is gone. <em>The amount is still there.</em></h1>
+<div class="grid"><article><div class="sheet crop"><img id="disputed" alt="Cropped Plan C border with 64,623 still visible"></div></article>
+<article><h2>Why we withdrew the claim</h2><p>The sealed labels treated five clipped columns as unreadable. B1 gave an amount on each. S held all five for review.</p><p>On inspection, the numbers were still visible. Here you can read <strong>64,623</strong> even though the right border is clipped.</p><p>We preserved the sealed scores for reproducibility and withdrew the claim that S prevented five B1 errors.</p><a href="https://github.com/ROWSURE/ROWSURE/tree/main/release/phase4">Read the audit ↗</a></article></div></section>
+<section id="results" hidden><p class="eyebrow">Results explorer</p><h1>Every synthetic decision</h1>
+<p id="legend"></p><div class="grid"><article><div id="tiles"></div><p>Each tile opens one Phase 4 page. The five disputed crop labels remain in these sealed counts.</p></article><article><b id="detail"></b><a id="original" target="_blank" rel="noopener"><img id="example" alt="Selected fictional page"></a><div id="reason"></div></article></div>
+<h2>Across datasets</h2><p>Right / wrong / review / abstain. Ask twice requires both Patram prompts to agree.</p>
+<div class="scroll"><table><thead><tr><th>Dataset</th><th>Requests</th><th>B0</th><th>B1</th><th>Ask twice</th><th>RowSure S</th></tr></thead><tbody></tbody></table></div>
+<p id="rates"></p><p>FinTabNetQA · 2 right / 1 wrong / 37 review. The verifier released 720,894 instead of $720,894. The scorer requires the currency symbol.</p>
+<p id="fresh"></p><details><summary>Decision guide</summary><dl id="guide"></dl></details></section>
+<section id="own" hidden><p class="eyebrow">Local preview</p><h1>Your own page</h1>
+<p>Use public or made-up pages only. Your file stays in this browser tab.</p>
+<div class="grid"><article><label for="file">PNG or JPG · up to 10 MB and 12 megapixels</label><input type="file" id="file" accept="image/png,image/jpeg"><p id="message" role="status"></p><img id="preview" hidden alt="Local preview"></article>
+<article><b class="badge REVIEW">REVIEW</b><p>Patram does not run in this browser. A preview cannot verify a fee.</p><label for="ocr">OCR text · paste if automatic text detection is unavailable</label><textarea id="ocr" rows="4"></textarea><pre id="plain"></pre><a class="primary" href="https://github.com/ROWSURE/ROWSURE/blob/main/kaggle/judge_demo.ipynb">Open live Patram notebook ↗</a><p>Running the notebook on Kaggle is separate from this local preview.</p></article></div></section>
+</main><footer class="wrap bar"><b>RowSure</b><span>Frozen verifier · <a href="https://github.com/ROWSURE/ROWSURE/tree/718f17fd810229644d90fcd6902eec8453e6788c">718f17fd</a> · freeze-v1-r2</span></footer>
+</body></html>

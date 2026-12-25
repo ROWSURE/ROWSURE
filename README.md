@@ -17,9 +17,9 @@ Each cell shows **right / wrong / review / abstain**. B0 asks Patram directly. B
 
 **REVIEW is normal on real notices.** RowSure answered 8/87. On FinTabNetQA it released three answers and missed the currency symbol on one. The OCR-only arm releases zero on question-only inputs without a row label. [Benchmark protocol and results](release/post_freeze/fintabnetqa/README.md)
 
-Demo · `<DEMO_LINK>`
+[Interactive demo](https://rowsure.github.io/ROWSURE/)
 
-Write-up · `<WRITEUP_LINK>`
+[Write-up](WRITEUP.pdf) (forthcoming)
 
 ## Reproduce on CPU
 

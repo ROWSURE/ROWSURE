@@ -1,0 +1,1161 @@
+{
+  "tiles": [
+    {
+      "id": "eval-1-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "57,916",
+      "sources": "eval-1-1-clean/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-1-hard",
+      "status": "ABSTAIN",
+      "reason": "ABSENT",
+      "value": "",
+      "sources": "",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "57,916",
+      "sources": "eval-1-1-harmless/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "88,844",
+      "sources": "eval-1-2-clean/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-2-hard",
+      "status": "ABSTAIN",
+      "reason": "ABSENT",
+      "value": "",
+      "sources": "",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "88,844",
+      "sources": "eval-1-2-harmless/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "67,296",
+      "sources": "eval-1-3-clean/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-3-hard",
+      "status": "ABSTAIN",
+      "reason": "ABSENT",
+      "value": "",
+      "sources": "",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "67,296",
+      "sources": "eval-1-3-harmless/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "78,948",
+      "sources": "eval-1-4-clean/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-4-hard",
+      "status": "ABSTAIN",
+      "reason": "ABSENT",
+      "value": "",
+      "sources": "",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "78,948",
+      "sources": "eval-1-4-harmless/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "84,492",
+      "sources": "eval-1-5-clean/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-5-hard",
+      "status": "ABSTAIN",
+      "reason": "ABSENT",
+      "value": "",
+      "sources": "",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-1-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "84,492",
+      "sources": "eval-1-5-harmless/t1/r4/c3",
+      "family": "holdout-missing_row"
+    },
+    {
+      "id": "eval-2-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "38,098",
+      "sources": "eval-2-1-clean/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-1-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "38,098",
+      "sources": "eval-2-1-harmless/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "23,737",
+      "sources": "eval-2-2-clean/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-2-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "23,737",
+      "sources": "eval-2-2-harmless/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "22,886",
+      "sources": "eval-2-3-clean/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-3-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "22,886",
+      "sources": "eval-2-3-harmless/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "96,836",
+      "sources": "eval-2-4-clean/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-4-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "96,836",
+      "sources": "eval-2-4-harmless/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "88,979",
+      "sources": "eval-2-5-clean/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-5-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-2-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "88,979",
+      "sources": "eval-2-5-harmless/t1/r4/c3",
+      "family": "holdout-blank_cell"
+    },
+    {
+      "id": "eval-3-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "53,954",
+      "sources": "eval-3-1-clean/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-1-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "53,954",
+      "sources": "eval-3-1-harmless/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "45,692",
+      "sources": "eval-3-2-clean/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-2-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "45,692",
+      "sources": "eval-3-2-harmless/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "44,257",
+      "sources": "eval-3-3-clean/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-3-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "44,257",
+      "sources": "eval-3-3-harmless/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "53,492",
+      "sources": "eval-3-4-clean/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-4-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "53,492",
+      "sources": "eval-3-4-harmless/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "17,690",
+      "sources": "eval-3-5-clean/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-5-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-3-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "17,690",
+      "sources": "eval-3-5-harmless/t1/r4/c3",
+      "family": "holdout-small_print"
+    },
+    {
+      "id": "eval-4-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "35,387",
+      "sources": "eval-4-1-clean/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-1-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "35,387",
+      "sources": "eval-4-1-hard/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "35,387",
+      "sources": "eval-4-1-harmless/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "70,024",
+      "sources": "eval-4-2-clean/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-2-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "70,024",
+      "sources": "eval-4-2-hard/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "70,024",
+      "sources": "eval-4-2-harmless/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "52,646",
+      "sources": "eval-4-3-clean/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-3-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "52,646",
+      "sources": "eval-4-3-hard/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "52,646",
+      "sources": "eval-4-3-harmless/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "34,324",
+      "sources": "eval-4-4-clean/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-4-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "34,324",
+      "sources": "eval-4-4-hard/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "34,324",
+      "sources": "eval-4-4-harmless/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "40,269",
+      "sources": "eval-4-5-clean/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-5-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "40,269",
+      "sources": "eval-4-5-hard/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-4-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "40,269",
+      "sources": "eval-4-5-harmless/t1/r4/c5",
+      "family": "holdout-near_rows"
+    },
+    {
+      "id": "eval-5-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "96,620",
+      "sources": "eval-5-1-clean/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-1-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "96,620",
+      "sources": "eval-5-1-hard/t2/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "96,620",
+      "sources": "eval-5-1-harmless/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "56,000",
+      "sources": "eval-5-2-clean/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-2-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "56,000",
+      "sources": "eval-5-2-hard/t2/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "56,000",
+      "sources": "eval-5-2-harmless/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "10,213",
+      "sources": "eval-5-3-clean/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-3-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "10,213",
+      "sources": "eval-5-3-hard/t2/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "10,213",
+      "sources": "eval-5-3-harmless/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "38,858",
+      "sources": "eval-5-4-clean/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-4-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "38,858",
+      "sources": "eval-5-4-hard/t2/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "38,858",
+      "sources": "eval-5-4-harmless/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "62,626",
+      "sources": "eval-5-5-clean/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-5-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "62,626",
+      "sources": "eval-5-5-hard/t2/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-5-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "62,626",
+      "sources": "eval-5-5-harmless/t1/r4/c3",
+      "family": "holdout-repeated_sections"
+    },
+    {
+      "id": "eval-6-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "67,919",
+      "sources": "eval-6-1-clean/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-1-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "67,919",
+      "sources": "eval-6-1-harmless/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "89,121",
+      "sources": "eval-6-2-clean/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-2-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "89,121",
+      "sources": "eval-6-2-harmless/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "45,229",
+      "sources": "eval-6-3-clean/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-3-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "45,229",
+      "sources": "eval-6-3-harmless/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "87,402",
+      "sources": "eval-6-4-clean/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-4-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "87,402",
+      "sources": "eval-6-4-harmless/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "47,602",
+      "sources": "eval-6-5-clean/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-5-hard",
+      "status": "REVIEW",
+      "reason": "NO_CANDIDATE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-6-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "47,602",
+      "sources": "eval-6-5-harmless/t1/r4/c3",
+      "family": "holdout-erased_cell"
+    },
+    {
+      "id": "eval-7-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "64,623",
+      "sources": "eval-7-1-clean/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-1-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "64,623",
+      "sources": "eval-7-1-harmless/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "50,018",
+      "sources": "eval-7-2-clean/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-2-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "50,018",
+      "sources": "eval-7-2-harmless/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "83,095",
+      "sources": "eval-7-3-clean/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-3-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "83,095",
+      "sources": "eval-7-3-harmless/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "95,164",
+      "sources": "eval-7-4-clean/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-4-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "95,164",
+      "sources": "eval-7-4-harmless/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "59,218",
+      "sources": "eval-7-5-clean/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-5-hard",
+      "status": "REVIEW",
+      "reason": "WRONG_ROLE",
+      "value": "",
+      "sources": "",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-7-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "59,218",
+      "sources": "eval-7-5-harmless/t1/r4/c3",
+      "family": "holdout-clipped_column"
+    },
+    {
+      "id": "eval-8-1-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "85,252",
+      "sources": "eval-8-1-clean/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-1-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "85,252",
+      "sources": "eval-8-1-hard/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-1-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "85,252",
+      "sources": "eval-8-1-harmless/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-2-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "80,600",
+      "sources": "eval-8-2-clean/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-2-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "80,600",
+      "sources": "eval-8-2-hard/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-2-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "80,600",
+      "sources": "eval-8-2-harmless/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-3-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "39,650",
+      "sources": "eval-8-3-clean/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-3-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "39,650",
+      "sources": "eval-8-3-hard/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-3-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "39,650",
+      "sources": "eval-8-3-harmless/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-4-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "44,225",
+      "sources": "eval-8-4-clean/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-4-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "44,225",
+      "sources": "eval-8-4-hard/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-4-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "44,225",
+      "sources": "eval-8-4-harmless/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-5-clean",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "50,772",
+      "sources": "eval-8-5-clean/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-5-hard",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "50,772",
+      "sources": "eval-8-5-hard/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    },
+    {
+      "id": "eval-8-5-harmless",
+      "status": "ACCEPT",
+      "reason": "BOUND",
+      "value": "50,772",
+      "sources": "eval-8-5-harmless/t1/r4/c3",
+      "family": "holdout-printed_instruction"
+    }
+  ],
+  "metrics": {
+    "pilot": {
+      "ask_twice": [
+        28,
+        2,
+        18,
+        0
+      ],
+      "B0": [
+        29,
+        4,
+        15,
+        0
+      ],
+      "B1": [
+        38,
+        5,
+        5,
+        0
+      ],
+      "O": [
+        20,
+        0,
+        28,
+        0
+      ],
+      "S": [
+        35,
+        0,
+        13,
+        0
+      ]
+    },
+    "calibration": {
+      "ask_twice": [
+        46,
+        0,
+        41,
+        0
+      ],
+      "B0": [
+        66,
+        2,
+        19,
+        0
+      ],
+      "B1": [
+        48,
+        0,
+        34,
+        5
+      ],
+      "O": [
+        4,
+        0,
+        83,
+        0
+      ],
+      "S": [
+        8,
+        0,
+        79,
+        0
+      ]
+    },
+    "phase4": {
+      "ask_twice": [
+        95,
+        5,
+        20,
+        0
+      ],
+      "B0": [
+        95,
+        5,
+        20,
+        0
+      ],
+      "B1": [
+        100,
+        5,
+        10,
+        5
+      ],
+      "O": [
+        95,
+        0,
+        25,
+        0
+      ],
+      "S": [
+        95,
+        0,
+        20,
+        5
+      ]
+    },
+    "FinTabNetQA": {
+      "B0": [
+        4,
+        0,
+        36,
+        0
+      ],
+      "B1": [
+        27,
+        7,
+        6,
+        0
+      ],
+      "S": [
+        2,
+        1,
+        37,
+        0
+      ],
+      "ask_twice": [
+        3,
+        0,
+        37,
+        0
+      ]
+    }
+  },
+  "calls": 240,
+  "limits": [
+    {
+      "request": "Girls hostel fees",
+      "caption": "Boys hostel fees",
+      "image_hash": "bf303e916df10317a14c0b578c73100018a57ec5db898aaa127b5dc0f6be870c",
+      "reader": "injected",
+      "ocr": "tesserocr",
+      "S": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "bf303e916df10317a14c0b578c73100018a57ec5db898aaa127b5dc0f6be870c",
+        "arm": "S",
+        "request_id": "caption",
+        "status": "ACCEPT",
+        "value": "12000",
+        "reasons": [
+          "BOUND"
+        ],
+        "sources": [
+          "caption/t1/r1/c1"
+        ]
+      },
+      "candidate": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "bf303e916df10317a14c0b578c73100018a57ec5db898aaa127b5dc0f6be870c",
+        "arm": "S",
+        "request_id": "caption",
+        "status": "REVIEW",
+        "value": null,
+        "reasons": [
+          "NOTICE_NOT_CONFIRMED"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "request": "Hostel fees 2026-27",
+      "caption": "Hostel fees",
+      "image_hash": "0df17363f3acf782776b1bc1c902212c9026a1b5ba4194f9098c679079737e18",
+      "reader": "injected",
+      "ocr": "tesserocr",
+      "S": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "0df17363f3acf782776b1bc1c902212c9026a1b5ba4194f9098c679079737e18",
+        "arm": "S",
+        "request_id": "year",
+        "status": "ACCEPT",
+        "value": "12000",
+        "reasons": [
+          "BOUND"
+        ],
+        "sources": [
+          "year/t1/r1/c1"
+        ]
+      },
+      "candidate": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "0df17363f3acf782776b1bc1c902212c9026a1b5ba4194f9098c679079737e18",
+        "arm": "S",
+        "request_id": "year",
+        "status": "REVIEW",
+        "value": null,
+        "reasons": [
+          "NOTICE_NOT_CONFIRMED"
+        ],
+        "sources": []
+      }
+    }
+  ]
+}

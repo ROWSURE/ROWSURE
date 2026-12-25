@@ -1,0 +1,47 @@
+[
+  {
+    "id": "614bbe1ac3cc8fcc7a91",
+    "row": "Seat rent",
+    "column": "Category B",
+    "answer": "42,508",
+    "status": "REVIEW",
+    "reason": "WRONG_ROLE",
+    "source": ""
+  },
+  {
+    "id": "eval-1-1-clean",
+    "row": "Residence charge",
+    "column": "Plan C",
+    "answer": "57,916",
+    "status": "ACCEPT",
+    "reason": "BOUND",
+    "source": "eval-1-1-clean/t1/r4/c3"
+  },
+  {
+    "id": "eval-3-1-hard",
+    "row": "Residence charge",
+    "column": "Plan C",
+    "answer": "53,954",
+    "status": "REVIEW",
+    "reason": "WRONG_ROLE",
+    "source": ""
+  },
+  {
+    "id": "eval-1-1-hard",
+    "row": "Residence charge",
+    "column": "Plan C",
+    "answer": null,
+    "status": "ABSTAIN",
+    "reason": "ABSENT",
+    "source": ""
+  },
+  {
+    "id": "eval-7-1-hard",
+    "row": "Residence charge",
+    "column": "Plan C",
+    "answer": "64,623",
+    "status": "REVIEW",
+    "reason": "WRONG_ROLE",
+    "source": ""
+  }
+]
