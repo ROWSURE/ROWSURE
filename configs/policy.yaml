@@ -1,6 +1,9 @@
-allow_common: true
+allow_common: false
 contract_status: frozen
-common_arms: [S, F, G]
+common_arms:
+- S
+- F
+- G
 generic_borderless:
   S: aligned_row_and_heading
   U: aligned_row_and_heading

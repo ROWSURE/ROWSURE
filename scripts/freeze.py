@@ -16,6 +16,9 @@ def main():
     p.add_argument("--gold", type=Path, default=None)
     p.add_argument("--calibration", type=Path, default=None)
     p.add_argument("--out", type=Path, default=Path("freeze.json"))
+    p.add_argument("--reported-runtime", type=Path)
+    p.add_argument("--protocol", type=Path)
+    p.add_argument("--manifests", type=Path)
     args = p.parse_args()
 
     if args.gold is not None:
@@ -34,6 +37,9 @@ def main():
         shipped_arm=args.shipped_arm,
         gold_sha256=digest,
         calibration_scores=cal,
+        reported_runtime=json.loads(args.reported_runtime.read_bytes()) if args.reported_runtime else None,
+        protocol=json.loads(args.protocol.read_bytes()) if args.protocol else None,
+        manifests=json.loads(args.manifests.read_bytes()) if args.manifests else None,
     )
     atomic(args.out, encode(record))
     print(f"Wrote {args.out}")

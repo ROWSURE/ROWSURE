@@ -100,6 +100,8 @@ def build_freeze_record(
     gold_sha256: str,
     calibration_scores=None,
     manifests=None,
+    reported_runtime=None,
+    protocol=None,
     root: Path | None = None,
 ):
     """Build and validate the freeze-v1 manifest record."""
@@ -117,6 +119,8 @@ def build_freeze_record(
         "requirements_gpu_sha256": _sha256_file(repo / "requirements-gpu.lock"),
     }
     manifest_hashes = dict(manifests or {"experiments_yaml": _sha256_file(repo / "configs" / "experiments.yaml")})
+    if reported_runtime is not None:
+        env['reported_gpu_runtime'] = reported_runtime
     record = {
         "tag": "freeze-v1",
         "git_commit": commit,
@@ -131,5 +135,7 @@ def build_freeze_record(
         "manifests": manifest_hashes,
         "gold_sha256": gold_sha256,
         "calibration": calibration_scores or {},
+        "policy_sha256": _sha256_file(repo / "configs/policy.yaml"),
+        "protocol": protocol or {},
     }
     return validate_freeze(record)

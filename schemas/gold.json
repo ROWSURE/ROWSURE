@@ -40,7 +40,8 @@
       "enum": [
         "double",
         "generator_plus_key",
-        "published"
+        "published",
+        "single_verified"
       ],
       "title": "Truth Source",
       "type": "string"

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from evaluate import run_evaluation
 from rowsure.contracts import Gold
@@ -85,9 +86,15 @@ def _item(index=0, *, mode="specific", value=None, prefix=None, answerable=True,
 
 
 def _calibrate(tmp_path, items):
+    cfg=tmp_path / 'configs'
+    cfg.mkdir(parents=True,exist_ok=True)
+    (cfg/'experiments.yaml').write_bytes(CONFIG.read_bytes())
+    policy=yaml.safe_load((CONFIG.parent/'policy.yaml').read_bytes())
+    policy['allow_common']=True
+    (cfg/'policy.yaml').write_text(yaml.safe_dump(policy),encoding='utf8')
     scores = tmp_path / "scores.json"
     summary = run_evaluation(
-        mode="replay", config_path=CONFIG, split="calibration", seed=7301,
+        mode="replay", config_path=cfg/'experiments.yaml', split="calibration", seed=7301,
         out_dir=tmp_path / "report", items=items, calibration_scores_path=scores,
     )
     return summary, json.loads(scores.read_bytes())

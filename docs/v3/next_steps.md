@@ -1,5 +1,7 @@
 # Step-by-Step Guide: What to Do After Phase 3
 
+> Superseded for this submission by the project owner's single-researcher workflow. Follow [the Phase 3 closeout](phase3_closeout.md) and freeze.json. BF16 parity and independent reader/custodian requirements below are dropped for this version. The retained calibration split has 87 requests; S/common-off is the tie-rule fallback with zero demonstrated answer coverage. The prepared Phase 4 worker covers the 120-image self-sealed synthetic holdout. Natural, photo, handwriting and benchmark strata remain unavailable.
+
 Use the `phase3` checkout to run Patram on Kaggle, select the shipped arm from calibration, and freeze the configuration before blind inference and scoring.
 
 ---
