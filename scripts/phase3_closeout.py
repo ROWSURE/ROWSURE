@@ -220,7 +220,7 @@ def replay(items,out):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace',type=Path,required=True)
-    parser.add_argument('--downloads',type=Path,default=Path(r'C:\Users\Prabhav\Downloads'))
+    parser.add_argument('--downloads',type=Path,default=Path.home() / 'Downloads')
     args=parser.parse_args()
     ws=args.workspace.resolve()
     out=ROOT/'private/phase3-final'

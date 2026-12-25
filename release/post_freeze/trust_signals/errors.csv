@@ -1,0 +1,12 @@
+split,id,arm,min_probability,s_status,s_reason,native_abstain,prompt_disagreement,no_prompt_agreement,low_token,missing_probability,ocr_disagreement,ocr_no_confirmation,rowsure_hold
+pilot,614bbe1ac3cc8fcc7a91,B1,0.43376997113227844,REVIEW,WRONG_ROLE,False,False,True,True,False,False,True,True
+pilot,8d79f07ddf92d8675a36,B0,0.9823493361473083,REVIEW,WRONG_ROLE,False,True,True,False,False,False,True,True
+pilot,8d79f07ddf92d8675a36,B1,0.48809945583343506,REVIEW,WRONG_ROLE,False,True,True,True,False,False,True,True
+pilot,8d8365d553ca0d69ded3,B0,0.954655110836029,REVIEW,WRONG_ROLE,False,True,True,False,False,False,True,True
+pilot,8d8365d553ca0d69ded3,B1,0.8562889099121094,REVIEW,WRONG_ROLE,False,True,True,True,False,False,True,True
+pilot,d9b76e7674d73db4f45a,B0,0.9568480253219604,REVIEW,WRONG_ROLE,False,False,False,False,False,False,True,True
+pilot,d9b76e7674d73db4f45a,B1,0.9871482253074646,REVIEW,WRONG_ROLE,False,False,False,False,False,False,True,True
+pilot,faec93bf78e34bdaa417,B0,0.66302490234375,REVIEW,WRONG_ROLE,False,False,False,True,False,False,True,True
+pilot,faec93bf78e34bdaa417,B1,0.9963642954826355,REVIEW,WRONG_ROLE,False,False,False,False,False,False,True,True
+calibration,cal-07-3,B0,0.38293808698654175,REVIEW,NO_CANDIDATE,False,False,True,True,False,False,True,True
+calibration,cal-08-3,B0,0.5036633014678955,REVIEW,READER_FAULT,False,False,True,True,False,False,True,True

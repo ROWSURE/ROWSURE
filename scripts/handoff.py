@@ -35,7 +35,7 @@ def make_pack(destination):
     from scripts.build_phase2_notebook import access_notebook, build
 
     books = {"access_check.ipynb": access_notebook(), "phase2.ipynb": build()}
-    files = {"START-HERE.md": Path("docx/Prabhav.md").read_bytes()}
+    files = {"START-HERE.md": Path("docx/Operator.md").read_bytes()}
     for name, expected in books.items():
         raw = (Path("kaggle") / name).read_bytes()
         if json.loads(raw) != expected or any(cell.get("outputs") for cell in expected["cells"]):
@@ -213,7 +213,7 @@ def main():
     p.add_argument("--ocr", type=Path, default=Path("private/main-linux-fast/witnesses.json"))
     p.add_argument("--result", type=Path, default=Path("private/RowSure-Results.zip"))
     p.add_argument("--out", type=Path, default=Path("private/phase2-live"))
-    p.add_argument("--pack", type=Path, default=Path("private/RowSure-Prabhav.zip"))
+    p.add_argument("--pack", type=Path, default=Path("private/RowSure-Operator.zip"))
     a = p.parse_args()
     if a.step == "pack":
         make_pack(a.pack)

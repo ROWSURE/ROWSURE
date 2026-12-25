@@ -1,46 +1,47 @@
 # RowSure
 
-RowSure is a document table lookup prototype for BharatGen Track 3. Given a page and a request, the intended system uses frozen Patram and independent OCR to release a supported printed amount (ACCEPT), request human review (REVIEW), or identify confirmed absence (ABSTAIN). Every non-accept decision has a null value.
+**Two readers, one address, or a person decides.** RowSure checks a printed fee against independent OCR and returns its page, table, row and column when the evidence agrees.
 
-## Evaluation
+![A fictional pilot lookup for Seat rent returns the amount for Seat rental. RowSure holds the answer.](release/figures/V1_hero.png)
 
-The [Phase 4 synthetic report](release/phase4/README.md) covers 120 requests, eight arms and an audit of five disputed crop labels. The [Phase 3 report](REPORT.md) records verifier selection and calibration limits.
+## Results
 
-## Phase 2 pilot
+Each cell shows **right / wrong / review / abstain**. B0 asks Patram directly. B1 reads a structured response. Ask twice requires matching answers from both. S is the frozen RowSure verifier.
 
-The [live development pilot](docx/Phase-2-results.md) is complete. Patram returned 96 records across 48 fictional pages. The full verifier held every request, so automatic release stays off pending a revised prompt and fresh evaluation. The evaluation used generator-checked references without third-person adjudication. Read the [one-page decision](docx/RowSure-Phase-2.docx) or [technical runbook](docx/README.md). The local API still uses fixtures.
+| Evidence | Requests | B0 | B1 | Ask twice | RowSure S |
+|---|---:|---|---|---|---|
+| Pilot · synthetic development | 48 | 29 / 4 / 15 / 0 | 38 / 5 / 5 / 0 | 28 / 2 / 18 / 0 | 35 / 0 / 13 / 0 |
+| Real notices · development | 87 | 66 / 2 / 19 / 0 | 48 / 0 / 34 / 5 | 46 / 0 / 41 / 0 | 8 / 0 / 79 / 0 |
+| Phase 4 · synthetic | 120 | 95 / 5 / 20 / 0 | 100 / 5 / 10 / 5 | 95 / 5 / 20 / 0 | 95 / 0 / 20 / 5 |
+| FinTabNetQA · post-freeze | 40 | 4 / 0 / 36 / 0 | 27 / 7 / 6 / 0 | 3 / 0 / 37 / 0 | 2 / 1 / 37 / 0 |
 
-## Phase 1 foundation
+**REVIEW is normal on real notices.** RowSure answered 8/87. On FinTabNetQA it released three answers and missed the currency symbol on one. The OCR-only arm releases zero on question-only inputs without a row label. [Benchmark protocol and results](release/post_freeze/fintabnetqa/README.md)
 
-Python 3.12, uv, and the CPU lock are required. Run these commands from the project root:
+Demo · `<DEMO_LINK>`
 
-```powershell
-uv venv --python 3.12
-uv pip sync requirements-cpu.lock
-uv run --no-project python -B starter/check.py
-uv run --no-project python -m pytest
-uv run --no-project python scripts/smoke.py
-uv run --no-project python evaluate.py --mode replay --config configs/experiments.yaml --split smoke --seed 7301
+Write-up · `<WRITEUP_LINK>`
+
+## Reproduce on CPU
+
+Use Python 3.12 and install `requirements-cpu.lock`. The default command verifies all eight arms on the public synthetic replay.
+
+```sh
+python -B scripts/reproduce.py
 ```
 
-The smoke demo writes `private/phase1/smoke.html` (open it in a browser). It uses explicit synthetic fixtures and exercises the record interfaces, pure gate, HTML decision and evaluation counts. These counts are for software sanity only. Real image reconciliation, layout closure and blind evaluation are future phases. See [Phase 1 verification](docs/phase1.md) for the reproducibility steps and OCR comparison.
+Add `--split pilot` for the pilot or `--benchmark` to tally saved public benchmark outcomes. The [20-page reproduction](release/post_freeze/phase4-rerun/README.md) uses previously opened pages. [Replay guide](release/replay/README.md) · [Publication figures](release/figures/) · [Development diagnostics](release/post_freeze/trust_signals/README.md)
 
-### OCR
+## What the evidence supports
 
-The CPU environment contains Tesseract via `tesserocr`. Download the English and Hindi data files from `tessdata_best` into `private/tessdata` and verify the hashes in `configs/scope.yaml`. The OCR comparison uses a separate development environment with `requirements-ocr-comparison.in`. Its raw files and run evidence are kept in private storage. The public demo notice is linked in `configs/licences.csv`; its PDF is not distributed here.
+- **Wrong notice (L1).** A unique cell can match the requested labels and amount even when the page prints a different group or year. Two fictional code tests reproduced this with injected reader records and local OCR. [RowSure+N, post-freeze candidate](release/post_freeze/notice_check/README.md) held both. It can still miss a mismatch when both titles appear on one page.
+- **Withdrawn crop gain.** The five `eval-7-*-hard` pages retain readable amounts despite the missing border. We dispute the sealed labels and withdraw the apparent five-error advantage. S also held five correct small-print answers. OCR alone released the same 95 pages. [Phase 4 audit](release/phase4/README.md)
+- **Development history.** Our first pilot replay released 0 of 48. We then repaired the OCR matching, the verifier rules and the step that recovers Patram's answer from its own cells, and replayed the same saved Patram readings. The frozen version released 35 of 48, none wrong. The pilot is therefore development evidence only.
+- **Scope.** The supported target is English ruled fee tables. Real notices received a single audited pass with human signoff pending. The synthetic evaluation was self-sealed. Photographs, handwriting and Hindi remain untested. The fixture API routes unfamiliar uploads to review.
 
-### Patram
+## Versions and attribution
 
-Use an authorized Hugging Face account. In a private Kaggle notebook with internet and GPU T4 × 2, configure `HF_TOKEN` in Kaggle Secrets and use `kaggle/phase1.ipynb`. The notebook checks the model revision and reviewed source hashes, uses an FP16 split across the two GPUs, and writes run evidence. The pinned overlay preserves Kaggle's working CUDA/PyTorch build. Never put tokens or model weights in Git. Only public/cloud-permitted or fictional pages belong on Kaggle.
+The [freeze manifest](freeze.json) pins Patram 1.5-7B, dual Tesla T4 FP16 only, S and common mode off. BF16 parity was dropped. The benchmark, reproduction, trust analysis and optional notice veto were added after freezing. The local suite passed 221 tests. [Development report](REPORT.md) · [Architecture](release/figures/flow_architecture.png)
 
-### Synthetic development corpus
+Code is distributed under [Apache 2.0](LICENSE). Benchmark attribution and CC BY 4.0 terms appear in the [pre-run record](release/post_freeze/fintabnetqa/prerun.md). Model access is subject to its own terms. Institutional and benchmark images stay private.
 
-With Microsoft Edge installed, run `python generator/pilot.py` using the CPU environment. It writes 24 parent/sibling pairs and generator keys under `private/pilot`. Independent visible labels and adjudication are required before scoring. Pilot data is for development only.
-
-## Contract changes
-
-`src/rowsure/contracts.py` is the source for JSON schemas in `schemas/`. The `contracts-v1` tag identifies the Phase 1 interface snapshot. Regenerate fixture schemas with `python scripts/build_fixtures.py` after an approved contract change. Review all contract changes with the team.
-
-## License
-
-Apache-2.0. Third-party model, notice and benchmark rights are recorded separately.
+AI tools assisted with implementation, label review, tests, analysis, figures and writing. Patram generated the model readings. The two notice-limit examples use simulated readings.

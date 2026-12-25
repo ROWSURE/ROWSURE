@@ -2,6 +2,7 @@
 import ast
 import base64
 import json
+import os
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -57,7 +58,7 @@ del encoded
     directory=ROOT/'private/kaggle-ocr-linux'
     directory.mkdir(exist_ok=True)
     (directory/'ocr-linux.ipynb').write_text(json.dumps(nb,ensure_ascii=False),encoding='utf-8')
-    metadata={'id':'prabhavtiwari2/rowsure-phase1-ocr-linux','title':'RowSure Phase1 OCR Linux',
+    metadata={'id':os.environ['KAGGLE_USERNAME'] + '/rowsure-phase1-ocr-linux','title':'RowSure Phase1 OCR Linux',
               'code_file':'ocr-linux.ipynb','language':'python','kernel_type':'notebook',
               'is_private':True,'enable_gpu':False,'enable_tpu':False,'enable_internet':True,
               'dataset_sources':[],'kernel_sources':[],'competition_sources':[],'model_sources':[]}

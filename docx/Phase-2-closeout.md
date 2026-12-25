@@ -6,7 +6,7 @@
 
 | Recipient | Send now | Return | Keep separate |
 |---|---|---|---|
-| Prabhav or another approved Patram operator | `RowSure-Prabhav.zip` containing only [instructions](Prabhav.md) and two notebooks | CPU access status and dual T4 availability | No tokens, labels or private source directory |
+| Approved Patram operator | `RowSure-Operator.zip` containing only [instructions](Operator.md) and two notebooks | CPU access status and dual T4 availability | No tokens, labels or private source directory |
 | Reader A | Only `Reader-A.html` from the original pilot | `A.json` | No B submission, OCR, results or generator files |
 | Reader B | Only `Reader-B.html` from the original pilot | `B.json` | No A submission, OCR, results or generator files |
 | Adjudicator, if required | Disputed rows and their original pages, after both submit | `resolved.json` | No predictions |
@@ -23,7 +23,7 @@ python scripts/handoff.py check
 python scripts/handoff.py pack
 ~~~
 
-The pack command creates `private/RowSure-Prabhav.zip` once. It checks the notebooks against their generator and rejects saved outputs. The check command verifies IDs, page hashes and the matching OCR records. The initial state should say pending for A, B, lock and worker.
+The pack command creates `private/RowSure-Operator.zip` once. It checks the notebooks against their generator and rejects saved outputs. The check command verifies IDs, page hashes and the matching OCR records. The initial state should say pending for A, B, lock and worker.
 
 Save the two original exports in `private/pilot/review`. After independent completion is confirmed, run the following command.
 

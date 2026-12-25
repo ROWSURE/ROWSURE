@@ -1,0 +1,80 @@
+{
+  "saved": {
+    "pilot": 35,
+    "calibration": 8,
+    "phase4": 95
+  },
+  "lost": [],
+  "cases": [
+    {
+      "request": "Girls hostel fees",
+      "caption": "Boys hostel fees",
+      "image_hash": "bf303e916df10317a14c0b578c73100018a57ec5db898aaa127b5dc0f6be870c",
+      "reader": "injected",
+      "ocr": "tesserocr",
+      "S": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "bf303e916df10317a14c0b578c73100018a57ec5db898aaa127b5dc0f6be870c",
+        "arm": "S",
+        "request_id": "caption",
+        "status": "ACCEPT",
+        "value": "12000",
+        "reasons": [
+          "BOUND"
+        ],
+        "sources": [
+          "caption/t1/r1/c1"
+        ]
+      },
+      "candidate": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "bf303e916df10317a14c0b578c73100018a57ec5db898aaa127b5dc0f6be870c",
+        "arm": "S",
+        "request_id": "caption",
+        "status": "REVIEW",
+        "value": null,
+        "reasons": [
+          "NOTICE_NOT_CONFIRMED"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "request": "Hostel fees 2026-27",
+      "caption": "Hostel fees",
+      "image_hash": "0df17363f3acf782776b1bc1c902212c9026a1b5ba4194f9098c679079737e18",
+      "reader": "injected",
+      "ocr": "tesserocr",
+      "S": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "0df17363f3acf782776b1bc1c902212c9026a1b5ba4194f9098c679079737e18",
+        "arm": "S",
+        "request_id": "year",
+        "status": "ACCEPT",
+        "value": "12000",
+        "reasons": [
+          "BOUND"
+        ],
+        "sources": [
+          "year/t1/r1/c1"
+        ]
+      },
+      "candidate": {
+        "schema_version": "1",
+        "run_id": "fi-0",
+        "page_hash": "0df17363f3acf782776b1bc1c902212c9026a1b5ba4194f9098c679079737e18",
+        "arm": "S",
+        "request_id": "year",
+        "status": "REVIEW",
+        "value": null,
+        "reasons": [
+          "NOTICE_NOT_CONFIRMED"
+        ],
+        "sources": []
+      }
+    }
+  ]
+}

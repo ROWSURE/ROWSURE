@@ -1,4 +1,4 @@
-# RowSure Phase 2 | Prabhav’s Kaggle run
+# RowSure Phase 2 | Operator’s Kaggle run
 
 I have prepared the 48 pages, offline OCR, validation and scoring. Please use your own approved Patram account for the two steps below. We need no passwords, tokens or model files from you.
 
