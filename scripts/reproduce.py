@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -82,12 +83,38 @@ def replace_reads(items, path):
     return subset
 
 
+def benchmark():
+    folder = RELEASE / "post_freeze/fintabnetqa"
+    ids = read(folder / "prerun.json")["item_ids"]
+    arms = ("B0", "B1", "S", "ask_twice")
+    with (folder / "predictions.csv").open(encoding="utf8") as stream:
+        records = list(csv.DictReader(stream))
+    expected = {(uid, arm) for uid in ids for arm in arms}
+    require(len(records) == len(expected) == 160 and
+            {(r["id"], r["arm"]) for r in records} == expected, "Benchmark inventory mismatch")
+    with (folder / "metrics.csv").open(encoding="utf8") as stream:
+        totals = {r["arm"]: r for r in csv.DictReader(stream)}
+    print("FinTabNetQA | 40 questions | saved outcomes")
+    print("System      Right  Wrong  Review  Abstain")
+    for arm in arms:
+        counts = Counter(r["score"] for r in records if r["arm"] == arm)
+        values = [counts[k] for k in ("RIGHT", "WRONG", "REVIEW", "ABSTAIN")]
+        require(sum(values) == 40 and values == [int(totals[arm][k]) for k in
+                ("right", "wrong", "review", "abstain")], "Benchmark totals differ")
+        print(f"{arm:<10} {values[0]:>6} {values[1]:>6} {values[2]:>7} {values[3]:>8}")
+    print("O releases 0 because question-only requests lack the row label for OCR selection.")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=["phase4", "pilot"], default="phase4")
     parser.add_argument("--all", action="store_true", help="Display all eight arms")
     parser.add_argument("--reads", type=Path, help="Fresh Phase 4 reads with optional sibling run.json")
+    parser.add_argument("--benchmark", action="store_true", help="Check saved FinTabNetQA outcomes")
     args = parser.parse_args()
+    if args.benchmark:
+        return benchmark()
     freeze = read(ROOT / "freeze.json")
     items = bundle(args.split, freeze)
     policy = (ROOT / "configs/policy.yaml").read_bytes()

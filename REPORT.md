@@ -36,4 +36,4 @@ Inference used bharatgenai/Patram1.5-7B revision 02bef1fe7f87ee19288aacca852a731
 - synthetic_set  `98e9cf6c1970faf01168d2bbeb3ce34390021e778b9921a67c44aedf07621e63`
 - Synthetic gold seal  `9c00bb2a5cfcc23075250177a8ce232c8ea82822ccc9be9acaf79a89975f981c`
 
-[Full replay metrics](artifacts/phase3/arm-metrics.csv) ? [Review reasons](artifacts/phase3/calibration-review-reasons.csv) ? [Selection scores](artifacts/phase3/selection.json) ? [Freeze manifest](freeze.json)
+[Full replay metrics](artifacts/phase3/arm-metrics.csv) | [Review reasons](artifacts/phase3/calibration-review-reasons.csv) | [Selection scores](artifacts/phase3/selection.json) | [Freeze manifest](freeze.json)

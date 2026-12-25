@@ -222,7 +222,7 @@ def test_worker_notebook():
 
 
 def test_pack_contents(tmp_path):
-    pack = tmp_path / "Prabhav.zip"
+    pack = tmp_path / "Operator.zip"
     handoff.make_pack(pack)
     with ZipFile(pack) as z:
         assert sorted(z.namelist()) == ["START-HERE.md", "access_check.ipynb", "phase2.ipynb"]

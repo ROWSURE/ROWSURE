@@ -52,6 +52,8 @@ E1 is recorded in the [development report](../../REPORT.md). Natural notices, ph
 
 ## Reproduction
 
+[Public CPU replay](../replay/README.md) uses the saved inputs. The commands below cover the original private workflow.
+
 Use the private project archive for the original Kaggle files and sealed private/phase4-synthetic directory. The frozen source is d2b5f0b7a1f919dd0162f95ae61249fad80206cc. Install the CPU lock and use the matching English traineddata. Run from the checkout root with the two evaluation scripts present. The source images, sealed labels and raw model outputs stay in private storage.
 
 ```sh

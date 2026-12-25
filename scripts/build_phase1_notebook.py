@@ -1,6 +1,7 @@
 """Assemble a credential-free private Kaggle notebook from checked-in source."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +46,7 @@ os.environ['HF_HUB_OFFLINE'] = '1'
     upload = ROOT / 'private/kaggle-phase1'
     upload.mkdir(exist_ok=True)
     (upload / name).write_text(json.dumps(notebook, indent=1)+'\n', encoding='utf-8')
-    metadata = {'id': 'prabhavtiwari2/rowsure-phase1-foundation', 'title': 'RowSure Phase1 Foundation',
+    metadata = {'id': os.environ['KAGGLE_USERNAME'] + '/rowsure-phase1-foundation', 'title': 'RowSure Phase1 Foundation',
                 'code_file': name, 'language': 'python', 'kernel_type': 'notebook',
                 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
                 'enable_internet': True, 'dataset_sources': [], 'kernel_sources': [],
