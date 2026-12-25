@@ -86,6 +86,10 @@ save_result(Path("/kaggle/working/worker"), Path("/kaggle/working/RowSure-Result
 
 def build():
     nb = json.loads((ROOT / "kaggle/phase1.ipynb").read_bytes())
+    # Reuse the qualified two-T4 loader for the embedded worker only.
+    adapter = next("".join(c["source"]) for c in nb["cells"]
+                   if "def load(snapshot):" in "".join(c["source"]))
+    loader = adapter[adapter.index("def load(snapshot):"):adapter.index("def prepare(")]
     nb["cells"] = nb["cells"][:1]
     download = """from huggingface_hub import snapshot_download
 from kaggle_secrets import UserSecretsClient
@@ -124,6 +128,11 @@ os.environ["HF_HUB_OFFLINE"] = "1"
     files += ["prompts/" + name + ".txt" for name in ("direct", "block_json", "block_table")]
     files += ["kaggle/reviewed_code_hashes.json"]
     inputs = {name: (ROOT / name).read_text(encoding="utf8") for name in files}
+    module = inputs["src/rowsure/patram.py"]
+    inputs["src/rowsure/patram.py"] = (
+        module[:module.index("def load(")] + loader + module[module.index("def prepare("):]
+    )
+    compile(inputs["src/rowsure/patram.py"], "patram.py", "exec")
     bootstrap = """from pathlib import Path
 import os
 import zipfile
