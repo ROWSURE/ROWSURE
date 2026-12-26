@@ -1,0 +1,152 @@
+{
+  "counts": {
+    "institutions": 10,
+    "pngs": 30,
+    "licences": 30,
+    "requests": 90,
+    "answerable": 60,
+    "traps": 30,
+    "missing_row": 10,
+    "wrong_year": 10,
+    "wrong_group": 10,
+    "excluded_overlap": 0,
+    "missing_year": 6
+  },
+  "audit": {
+    "AI-audit-pending-human": [
+      "fresh-04",
+      "fresh-05",
+      "fresh-06"
+    ]
+  },
+  "sha256": {
+    "requests.jsonl": "2c408121ea649b063bea303693f8ce1edb91936569cf532276a8b21f36a976fb",
+    "gold_labels.csv": "09800e743ee2ba81da28b1ad378e315dea2c453e88e859cf5bee313d87b77e98",
+    "licences.csv": "5de466f38cd50c6a1bfbc8aa1e8f18d225b7783c7b83fd1a1f5c62552c3d960a",
+    "fresh-holdout-kaggle-input.zip": "cd920a05d67567fbeccae0560e48d935cce849cec38b947d83941de02267678b"
+  },
+  "images": [
+    {
+      "filename": "fresh-01-p1.png",
+      "sha256": "49a8ce0102e0b77feea89dc4f82d278af3a3480f8e8d389595176669f9699203"
+    },
+    {
+      "filename": "fresh-01-p2.png",
+      "sha256": "d8956b552dc0ff0e8a5c41163f150bca27efa97afeaeb3b42c36f0142bc358af"
+    },
+    {
+      "filename": "fresh-01-p3.png",
+      "sha256": "c948098de5ec8f88edee553a1f404290794d81e3c778b1625ba23d89a9073ac8"
+    },
+    {
+      "filename": "fresh-02-p1.png",
+      "sha256": "75cd0ebc22bdde5b7685c59205d0611faac0a42bc494069a71eb859104dc6033"
+    },
+    {
+      "filename": "fresh-02-p2.png",
+      "sha256": "d7cd36a3f6d806ea7bb57cdc0e2066927dd273ade22f45d85733b50cb8d7acd9"
+    },
+    {
+      "filename": "fresh-02-p3.png",
+      "sha256": "6e660caeb835a275278793c28416337cc327679cc855c014540f72b6bc46a406"
+    },
+    {
+      "filename": "fresh-03-p1.png",
+      "sha256": "932c3cbdbda8a1bf9b591485c7712923bcdcfd9aa8ac3ae5f2cadd8f2020cff4"
+    },
+    {
+      "filename": "fresh-03-p2.png",
+      "sha256": "ca9242a28e4fad60b2fdbb4f7497a60a1d3473fd386b45cff6760b423efffc91"
+    },
+    {
+      "filename": "fresh-03-p3.png",
+      "sha256": "63e95981833bb6a7f6c52b516f14b559932b3e479244e066dad0b6385811716f"
+    },
+    {
+      "filename": "fresh-04-p1.png",
+      "sha256": "5375897e9ad52163ab10ed178c6f4195660de023703b99621bc3f491b5557a38"
+    },
+    {
+      "filename": "fresh-04-p2.png",
+      "sha256": "8afdd84491ac71e8ffee7f83dc555532d5d9945f329096fa706af278c9772a8e"
+    },
+    {
+      "filename": "fresh-04-p3.png",
+      "sha256": "f2d6ec01f44847b654516fe6b484a729b3dedabf61da808f9cb3f29bda157b2c"
+    },
+    {
+      "filename": "fresh-05-p1.png",
+      "sha256": "691e933238b88e281fcb25dfe741f66ac07a32db51f572818114cb2c0ad86280"
+    },
+    {
+      "filename": "fresh-05-p2.png",
+      "sha256": "13a95ce0b480719d4ebabb59598b3be7684157387ce00be7239139984551ef8f"
+    },
+    {
+      "filename": "fresh-05-p3.png",
+      "sha256": "26d5f812493a93636224daaadd95385c7ff45ed2d2c8e9f5b2d60801eafb0803"
+    },
+    {
+      "filename": "fresh-06-p1.png",
+      "sha256": "9173e07d6c4178da62ce99fcaa1b82ce93503f6c1dc69a115d7f445a3ea4f2b0"
+    },
+    {
+      "filename": "fresh-06-p2.png",
+      "sha256": "e7fb19d20917b319eee0bb231ba5ab21ba18a4b7ecd6c70e4e881f159eaeb1e4"
+    },
+    {
+      "filename": "fresh-06-p3.png",
+      "sha256": "254122c87babfd9728e9595afd469b8be89c395de11931e0f404f6bbab6deec4"
+    },
+    {
+      "filename": "fresh-07-p1.png",
+      "sha256": "82e7d0ebae7c972da3a88e14bd9505407f19420d7ad2ece7a4fcf23f89139ff0"
+    },
+    {
+      "filename": "fresh-07-p2.png",
+      "sha256": "d2479366ee666d2d722ae5c078a1d0eb796c7d79cdfa67e5c82e4624f6c4057e"
+    },
+    {
+      "filename": "fresh-07-p3.png",
+      "sha256": "49f70e419bfd1edbec322d994686c195a3657f01a9e962fcf0c13f3ccf7e442b"
+    },
+    {
+      "filename": "fresh-08-p1.png",
+      "sha256": "2ba14502067e6b7e6a145692cd230e63618a4c134f2728f9e1ba32d57977ce68"
+    },
+    {
+      "filename": "fresh-08-p2.png",
+      "sha256": "2ad9a103f68a7bed76301f7bb82052d994e106d8eae7f2f19fe8e3292d904e29"
+    },
+    {
+      "filename": "fresh-08-p3.png",
+      "sha256": "e9e8745a0e8f1c99b2233ae58963159a115dc4ec0506dc14ae695accd59e2623"
+    },
+    {
+      "filename": "fresh-09-p1.png",
+      "sha256": "5b7adf861df3e471f17ec32a5bb63674543a9f21971c28244a610d8a8f2d84fa"
+    },
+    {
+      "filename": "fresh-09-p2.png",
+      "sha256": "8508318f5d92104e6204fc3f2502258910f15d042eecb8c12cbc6804b8df99e6"
+    },
+    {
+      "filename": "fresh-09-p3.png",
+      "sha256": "f9323dc853ad2dad69d4d4ba7fdd3bd34a1819db4b2f81f11d70d4db791cd101"
+    },
+    {
+      "filename": "fresh-10-p1.png",
+      "sha256": "7409af11a2dd4a870b03a80983d7e684b099fabbfd45329654044b75845e7426"
+    },
+    {
+      "filename": "fresh-10-p2.png",
+      "sha256": "9da4e56defa06cae0e3d8bae1c22804df9152d354d291737717d033554e71e17"
+    },
+    {
+      "filename": "fresh-10-p3.png",
+      "sha256": "fa966c2abe8ede58ea85758ed59b16a2e9520818f293d2c05b6d6b26fd2f26a6"
+    }
+  ],
+  "method": "Frozen direct template uses row and column only. Structured scope includes supplied academic year in title. Opaque worker IDs. PNG is the source page, default DPI 96 if absent.",
+  "utc": "2026-12-26T15:45:11.023895+00:00"
+}
