@@ -9,9 +9,19 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from live_api.app import MAX_UPLOAD_BYTES, create_app
+from rowsure.contracts import Witness
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE_PNG = ROOT / "release/replay/phase4/pages/eval-1-1-clean.png"
+BLIND_INPUT = ROOT / "release/replay/phase4/blind-replay-input.json"
+
+
+def _saved_witness() -> Witness:
+    items = json.loads(BLIND_INPUT.read_text(encoding="utf-8"))
+    item = next(x for x in items if x["request"]["page_id"] == "eval-1-1-clean")
+    return Witness.model_validate(item["witness"]).model_copy(
+        update={"run_id": "live-api", "arm": "S"}
+    )
 
 MOCK_READ_JSON = json.dumps(
     {
@@ -54,7 +64,10 @@ def test_verify_hinglish_and_dedup_cache(tmp_path, monkeypatch):
     client = _client(tmp_path, max_calls=10)
     img_bytes = SAMPLE_PNG.read_bytes()
 
-    with patch("live_api.app._call_bharatgen") as mock_call:
+    with (
+        patch("live_api.app._call_bharatgen") as mock_call,
+        patch("live_api.app.RealWitness.extract", return_value=_saved_witness()),
+    ):
         mock_call.return_value = (MOCK_READ_JSON, {"prompt_tokens": 1200, "completion_tokens": 60})
         resp1 = client.post(
             "/verify",
@@ -99,7 +112,10 @@ def test_spend_cap_and_kill_switch_return_503(tmp_path, monkeypatch):
     client = _client(tmp_path, max_calls=1)
     img_bytes = SAMPLE_PNG.read_bytes()
 
-    with patch("live_api.app._call_bharatgen") as mock_call:
+    with (
+        patch("live_api.app._call_bharatgen") as mock_call,
+        patch("live_api.app.RealWitness.extract", return_value=_saved_witness()),
+    ):
         mock_call.return_value = (MOCK_READ_JSON, {"prompt_tokens": 100, "completion_tokens": 20})
         first = client.post(
             "/verify",
