@@ -292,6 +292,7 @@ def create_app(
         return {
             "status": "ok",
             "enabled": _env_bool("LIVE_API_ENABLED", True),
+            "configured": bool(os.environ.get("BHARATGEN_API_KEY", "").strip()),
             "model": MODEL_NAME,
             "remaining_calls": spend.remaining(),
             "used_calls": spend.used(),

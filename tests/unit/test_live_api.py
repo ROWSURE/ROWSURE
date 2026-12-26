@@ -48,12 +48,14 @@ def _client(tmp_path: Path, max_calls: int = 200) -> TestClient:
 
 def test_health_endpoint(tmp_path, monkeypatch):
     monkeypatch.setenv("LIVE_API_ENABLED", "true")
+    monkeypatch.delenv("BHARATGEN_API_KEY", raising=False)
     client = _client(tmp_path, max_calls=50)
     resp = client.get("/health")
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
     assert data["enabled"] is True
+    assert data["configured"] is False
     assert data["max_calls"] == 50
     assert data["remaining_calls"] == 50
 

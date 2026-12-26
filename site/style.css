@@ -70,6 +70,8 @@ footer{border-top:1px solid var(--line);padding:22px 0}
 #tiles button.ABSTAIN{background:#a3ceff;color:#113969}
 #results h2{margin-top:32px}
 .scroll{overflow:auto}
+.shipped{background:#e7f5ef;color:#104f44;font-weight:700}
+#holdout-reasons{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 table{width:100%;text-align:left;border-spacing:0;padding:8px;white-space:nowrap}
 td,th{padding:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 td:last-child{font-weight:bold;color:var(--green)}

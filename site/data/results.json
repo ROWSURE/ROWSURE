@@ -1,4 +1,111 @@
 {
+  "sprint_b": {
+    "overall": {
+      "B0": {
+        "n": 90,
+        "right": 51,
+        "wrong": 16,
+        "review": 23,
+        "abstain": 0,
+        "accepted_accuracy": 0.7611940298507462,
+        "coverage": 0.7444444444444445,
+        "traps": 30,
+        "trap_wrong_accepts": 16,
+        "trap_catch_rate": 0.4666666666666667
+      },
+      "B1": {
+        "n": 90,
+        "right": 53,
+        "wrong": 16,
+        "review": 12,
+        "abstain": 9,
+        "accepted_accuracy": 0.7681159420289855,
+        "coverage": 0.7666666666666667,
+        "traps": 30,
+        "trap_wrong_accepts": 14,
+        "trap_catch_rate": 0.5333333333333333
+      },
+      "Ask twice": {
+        "n": 90,
+        "right": 50,
+        "wrong": 13,
+        "review": 27,
+        "abstain": 0,
+        "accepted_accuracy": 0.7936507936507936,
+        "coverage": 0.7,
+        "traps": 30,
+        "trap_wrong_accepts": 13,
+        "trap_catch_rate": 0.5666666666666667
+      },
+      "Frozen O": {
+        "n": 90,
+        "right": 1,
+        "wrong": 0,
+        "review": 89,
+        "abstain": 0,
+        "accepted_accuracy": 1.0,
+        "coverage": 0.011111111111111112,
+        "traps": 30,
+        "trap_wrong_accepts": 0,
+        "trap_catch_rate": 1.0
+      },
+      "Improved OCR": {
+        "n": 90,
+        "right": 0,
+        "wrong": 0,
+        "review": 90,
+        "abstain": 0,
+        "accepted_accuracy": null,
+        "coverage": 0.0,
+        "traps": 30,
+        "trap_wrong_accepts": 0,
+        "trap_catch_rate": 1.0
+      },
+      "Frozen S": {
+        "n": 90,
+        "right": 3,
+        "wrong": 0,
+        "review": 87,
+        "abstain": 0,
+        "accepted_accuracy": 1.0,
+        "coverage": 0.03333333333333333,
+        "traps": 30,
+        "trap_wrong_accepts": 0,
+        "trap_catch_rate": 1.0
+      },
+      "Candidate B": {
+        "n": 90,
+        "right": 0,
+        "wrong": 0,
+        "review": 90,
+        "abstain": 0,
+        "accepted_accuracy": null,
+        "coverage": 0.0,
+        "traps": 30,
+        "trap_wrong_accepts": 0,
+        "trap_catch_rate": 1.0
+      }
+    },
+    "reasons": {
+      "Frozen S": {
+        "NO_CANDIDATE": 7,
+        "READER_FAULT": 5,
+        "TABLE_NOT_UNIQUE": 57,
+        "UNIT_OR_SCOPE": 16,
+        "VALUE_CONFLICT": 1,
+        "WRONG_ROLE": 1
+      },
+      "Candidate B": {
+        "NOTICE_NOT_CONFIRMED": 90
+      },
+      "Improved OCR": {
+        "NOTICE_NOT_CONFIRMED": 90
+      }
+    },
+    "input_sha256": "cd920a05d67567fbeccae0560e48d935cce849cec38b947d83941de02267678b",
+    "output_sha256": "0d795aac2f754f3c5ea3ae366fe189bd24a5e07069c4e4a3e8817273f3c620d1",
+    "runtime": "26m 43s"
+  },
   "tiles": [
     {
       "id": "eval-1-1-clean",
