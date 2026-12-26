@@ -1,0 +1,4138 @@
+[
+  {
+    "group": 1,
+    "case": "sample",
+    "language": "English",
+    "question": "What is the UG residence charge per semester for Plan C?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 12,
+          "end": 14,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 15,
+          "end": 31,
+          "text": "residence charge"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 36,
+          "end": 44,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 49,
+          "end": 55,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 1,
+    "case": "sample",
+    "language": "Hindi",
+    "question": "प्लान C में स्नातक छात्रों के लिए प्रति सेमेस्टर आवास शुल्क कितना है?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 12,
+          "end": 18,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 49,
+          "end": 59,
+          "text": "आवास शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 40,
+          "end": 48,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 0,
+          "end": 7,
+          "text": "प्लान C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 1,
+    "case": "sample",
+    "language": "Hinglish",
+    "question": "Plan C mein UG ka residence charge har semester kitna hai?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 12,
+          "end": 14,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 18,
+          "end": 34,
+          "text": "residence charge"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 39,
+          "end": 47,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 0,
+          "end": 6,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 2,
+    "case": "missing row",
+    "language": "English",
+    "question": "Plan A, undergraduate library fee each semester?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Library fee",
+      "column": "Plan A",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Library fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 8,
+          "end": 21,
+          "text": "undergraduate"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Library fee",
+          "start": 22,
+          "end": 33,
+          "text": "library fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 39,
+          "end": 47,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 0,
+          "end": 6,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 2,
+    "case": "missing row",
+    "language": "Hindi",
+    "question": "योजना ए में स्नातक का प्रति सेमेस्टर पुस्तकालय शुल्क?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Library fee",
+      "column": "Plan A",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Library fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 12,
+          "end": 18,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Library fee",
+          "start": 37,
+          "end": 52,
+          "text": "पुस्तकालय शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 28,
+          "end": 36,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 0,
+          "end": 7,
+          "text": "योजना ए"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 2,
+    "case": "missing row",
+    "language": "Hinglish",
+    "question": "UG ki library shulk har sem Plan A mein kitni hai?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Library fee",
+      "column": "Plan A",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Library fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Library fee",
+          "start": 6,
+          "end": 19,
+          "text": "library shulk"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 24,
+          "end": 27,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 28,
+          "end": 34,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 3,
+    "case": "similar rent",
+    "language": "English",
+    "question": "Seat rent for UG students on Plan B per semester?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 14,
+          "end": 16,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rent",
+          "start": 0,
+          "end": 9,
+          "text": "Seat rent"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 40,
+          "end": 48,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 29,
+          "end": 35,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 3,
+    "case": "similar rent",
+    "language": "Hindi",
+    "question": "स्नातक का सीट किराया प्लान बी में प्रति सत्र बताइए।",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 6,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rent",
+          "start": 10,
+          "end": 20,
+          "text": "सीट किराया"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 40,
+          "end": 44,
+          "text": "सत्र"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 21,
+          "end": 29,
+          "text": "प्लान बी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 3,
+    "case": "similar rent",
+    "language": "Hinglish",
+    "question": "Plan B pe UG ka seat ka kiraya har semester batao",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 10,
+          "end": 12,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rent",
+          "start": 16,
+          "end": 30,
+          "text": "seat ka kiraya"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 35,
+          "end": 43,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 0,
+          "end": 6,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 4,
+    "case": "similar rental",
+    "language": "English",
+    "question": "Per semester, what is seat rental for UG Plan B?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rental",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rental",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 38,
+          "end": 40,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rental",
+          "start": 22,
+          "end": 33,
+          "text": "seat rental"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 4,
+          "end": 12,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 41,
+          "end": 47,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 4,
+    "case": "similar rental",
+    "language": "Hindi",
+    "question": "प्लान बी स्नातक सीट रेंटल प्रति सेमेस्टर?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rental",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rental",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 9,
+          "end": 15,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rental",
+          "start": 16,
+          "end": 25,
+          "text": "सीट रेंटल"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 32,
+          "end": 40,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 0,
+          "end": 8,
+          "text": "प्लान बी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 4,
+    "case": "similar rental",
+    "language": "Hinglish",
+    "question": "UG Plan B ka seat rental per sem kya hai?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rental",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rental",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rental",
+          "start": 13,
+          "end": 24,
+          "text": "seat rental"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 29,
+          "end": 32,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 3,
+          "end": 9,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 5,
+    "case": "similar rental fee",
+    "language": "English",
+    "question": "PG annual seat rental fee on Plan B?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Seat rental fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Seat rental fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 2,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rental fee",
+          "start": 10,
+          "end": 25,
+          "text": "seat rental fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 3,
+          "end": 9,
+          "text": "annual"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 29,
+          "end": 35,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 5,
+    "case": "similar rental fee",
+    "language": "Hindi",
+    "question": "स्नातकोत्तर योजना बी का वार्षिक सीट रेंटल शुल्क?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Seat rental fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Seat rental fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 11,
+          "text": "स्नातकोत्तर"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rental fee",
+          "start": 32,
+          "end": 47,
+          "text": "सीट रेंटल शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 24,
+          "end": 31,
+          "text": "वार्षिक"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 12,
+          "end": 20,
+          "text": "योजना बी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 5,
+    "case": "similar rental fee",
+    "language": "Hinglish",
+    "question": "PG ka seat rental fee Plan B pe har saal?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Seat rental fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Seat rental fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 2,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rental fee",
+          "start": 6,
+          "end": 21,
+          "text": "seat rental fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 32,
+          "end": 40,
+          "text": "har saal"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 22,
+          "end": 28,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 6,
+    "case": "fee",
+    "language": "English",
+    "question": "Hostel fees per year for postgraduate Plan A?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Hostel fee",
+      "column": "Plan A",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Hostel fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 25,
+          "end": 37,
+          "text": "postgraduate"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 0,
+          "end": 11,
+          "text": "Hostel fees"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 12,
+          "end": 20,
+          "text": "per year"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 38,
+          "end": 44,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 6,
+    "case": "fee",
+    "language": "Hindi",
+    "question": "हर साल पीजी के लिए प्लान ए में छात्रावास शुल्क?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Hostel fee",
+      "column": "Plan A",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Hostel fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 7,
+          "end": 11,
+          "text": "पीजी"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 31,
+          "end": 46,
+          "text": "छात्रावास शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 0,
+          "end": 6,
+          "text": "हर साल"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 19,
+          "end": 26,
+          "text": "प्लान ए"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 6,
+    "case": "fee",
+    "language": "Hinglish",
+    "question": "PG ka hostel ki fees Plan A pe saalana?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Hostel fee",
+      "column": "Plan A",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Hostel fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 2,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 6,
+          "end": 20,
+          "text": "hostel ki fees"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 31,
+          "end": 38,
+          "text": "saalana"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 21,
+          "end": 27,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 7,
+    "case": "deposit",
+    "language": "English",
+    "question": "Plan A PG hostel deposit per year?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Hostel deposit",
+      "column": "Plan A",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Hostel deposit",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 7,
+          "end": 9,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel deposit",
+          "start": 10,
+          "end": 24,
+          "text": "hostel deposit"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 25,
+          "end": 33,
+          "text": "per year"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 0,
+          "end": 6,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 7,
+    "case": "deposit",
+    "language": "Hindi",
+    "question": "पीजी प्लान ए की वार्षिक छात्रावास जमा राशि?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Hostel deposit",
+      "column": "Plan A",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Hostel deposit",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 4,
+          "text": "पीजी"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel deposit",
+          "start": 24,
+          "end": 42,
+          "text": "छात्रावास जमा राशि"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 16,
+          "end": 23,
+          "text": "वार्षिक"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 5,
+          "end": 12,
+          "text": "प्लान ए"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 7,
+    "case": "deposit",
+    "language": "Hinglish",
+    "question": "Plan A PG ka hostel jama rashi har saal?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Hostel deposit",
+      "column": "Plan A",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Hostel deposit",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 7,
+          "end": 9,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel deposit",
+          "start": 13,
+          "end": 30,
+          "text": "hostel jama rashi"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 31,
+          "end": 39,
+          "text": "har saal"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 0,
+          "end": 6,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 8,
+    "case": "missing plan",
+    "language": "English",
+    "question": "What is the UG tuition fee per semester?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Tuition fee",
+      "column": null,
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Tuition fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": null,
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_column"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 12,
+          "end": 14,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Tuition fee",
+          "start": 15,
+          "end": 26,
+          "text": "tuition fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 31,
+          "end": 39,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 8,
+    "case": "missing plan",
+    "language": "Hindi",
+    "question": "स्नातक का शिक्षण शुल्क प्रति सेमेस्टर क्या है?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Tuition fee",
+      "column": null,
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Tuition fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": null,
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_column"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 6,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Tuition fee",
+          "start": 10,
+          "end": 22,
+          "text": "शिक्षण शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 29,
+          "end": 37,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 8,
+    "case": "missing plan",
+    "language": "Hinglish",
+    "question": "UG ki tuition ki fees per sem kitni?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Tuition fee",
+      "column": null,
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Tuition fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": null,
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_column"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Tuition fee",
+          "start": 6,
+          "end": 21,
+          "text": "tuition ki fees"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 26,
+          "end": 29,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 9,
+    "case": "missing programme",
+    "language": "English",
+    "question": "Plan C mess advance per semester?",
+    "expected": {
+      "programme": null,
+      "fee_row": "Mess advance",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": null,
+      "fee_row": "Mess advance",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_programme"
+    ],
+    "spans": {
+      "programme": [],
+      "fee_row": [
+        {
+          "value": "Mess advance",
+          "start": 7,
+          "end": 19,
+          "text": "mess advance"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 24,
+          "end": 32,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 0,
+          "end": 6,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 9,
+    "case": "missing programme",
+    "language": "Hindi",
+    "question": "योजना सी का मेस अग्रिम हर सत्र?",
+    "expected": {
+      "programme": null,
+      "fee_row": "Mess advance",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": null,
+      "fee_row": "Mess advance",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_programme"
+    ],
+    "spans": {
+      "programme": [],
+      "fee_row": [
+        {
+          "value": "Mess advance",
+          "start": 12,
+          "end": 22,
+          "text": "मेस अग्रिम"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 26,
+          "end": 30,
+          "text": "सत्र"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 0,
+          "end": 8,
+          "text": "योजना सी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 9,
+    "case": "missing programme",
+    "language": "Hinglish",
+    "question": "Mess advance har semester Plan C ka batao",
+    "expected": {
+      "programme": null,
+      "fee_row": "Mess advance",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": null,
+      "fee_row": "Mess advance",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_programme"
+    ],
+    "spans": {
+      "programme": [],
+      "fee_row": [
+        {
+          "value": "Mess advance",
+          "start": 0,
+          "end": 12,
+          "text": "Mess advance"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 17,
+          "end": 25,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 26,
+          "end": 32,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 10,
+    "case": "missing period",
+    "language": "English",
+    "question": "UG Plan A hostel fee?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "column": "Plan A",
+      "period": null,
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "period": null,
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_period"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 10,
+          "end": 20,
+          "text": "hostel fee"
+        }
+      ],
+      "period": [],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 3,
+          "end": 9,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 10,
+    "case": "missing period",
+    "language": "Hindi",
+    "question": "यूजी प्लान ए हॉस्टल फीस?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "column": "Plan A",
+      "period": null,
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "period": null,
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_period"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 4,
+          "text": "यूजी"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 13,
+          "end": 23,
+          "text": "हॉस्टल फीस"
+        }
+      ],
+      "period": [],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 5,
+          "end": 12,
+          "text": "प्लान ए"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 10,
+    "case": "missing period",
+    "language": "Hinglish",
+    "question": "UG Plan A ka hostel shulk?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "column": "Plan A",
+      "period": null,
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "period": null,
+      "currency": "INR",
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_period"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 13,
+          "end": 25,
+          "text": "hostel shulk"
+        }
+      ],
+      "period": [],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 3,
+          "end": 9,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 11,
+    "case": "unknown row",
+    "language": "English",
+    "question": "UG Plan C garden levy per semester?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": null,
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": null,
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_fee_row"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [],
+      "period": [
+        {
+          "value": "semester",
+          "start": 26,
+          "end": 34,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 3,
+          "end": 9,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 11,
+    "case": "unknown row",
+    "language": "Hindi",
+    "question": "स्नातक प्लान सी उद्यान उपकर प्रति सेमेस्टर?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": null,
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": null,
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_fee_row"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 6,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [],
+      "period": [
+        {
+          "value": "semester",
+          "start": 34,
+          "end": 42,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 7,
+          "end": 15,
+          "text": "प्लान सी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 11,
+    "case": "unknown row",
+    "language": "Hinglish",
+    "question": "UG Plan C mein garden levy har sem?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": null,
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": null,
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "missing_fee_row"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [],
+      "period": [
+        {
+          "value": "semester",
+          "start": 31,
+          "end": 34,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 3,
+          "end": 9,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 12,
+    "case": "period conflict",
+    "language": "English",
+    "question": "UG Plan C residence charge per year or semester?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": null,
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "period": null,
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_period",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 10,
+          "end": 26,
+          "text": "residence charge"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 27,
+          "end": 35,
+          "text": "per year"
+        },
+        {
+          "value": "semester",
+          "start": 39,
+          "end": 47,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 3,
+          "end": 9,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 12,
+    "case": "period conflict",
+    "language": "Hindi",
+    "question": "यूजी प्लान सी आवास शुल्क वार्षिक या प्रति सेमेस्टर?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": null,
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "period": null,
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_period",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 4,
+          "text": "यूजी"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 14,
+          "end": 24,
+          "text": "आवास शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 25,
+          "end": 32,
+          "text": "वार्षिक"
+        },
+        {
+          "value": "semester",
+          "start": 42,
+          "end": 50,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 5,
+          "end": 13,
+          "text": "प्लान सी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 12,
+    "case": "period conflict",
+    "language": "Hinglish",
+    "question": "UG Plan C ka awas shulk har saal ya har sem?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": null,
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Residence charge",
+      "period": null,
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_period",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 13,
+          "end": 23,
+          "text": "awas shulk"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 24,
+          "end": 32,
+          "text": "har saal"
+        },
+        {
+          "value": "semester",
+          "start": 40,
+          "end": 43,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 3,
+          "end": 9,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 13,
+    "case": "year conflict",
+    "language": "English",
+    "question": "PG Plan B mess advance per semester for 2025-26 or 2026-27?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Mess advance",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Mess advance",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_year",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 2,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Mess advance",
+          "start": 10,
+          "end": 22,
+          "text": "mess advance"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 27,
+          "end": 35,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 3,
+          "end": 9,
+          "text": "Plan B"
+        }
+      ],
+      "year": [
+        {
+          "value": "2025-26",
+          "start": 40,
+          "end": 47,
+          "text": "2025-26"
+        },
+        {
+          "value": "2026-27",
+          "start": 51,
+          "end": 58,
+          "text": "2026-27"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 13,
+    "case": "year conflict",
+    "language": "Hindi",
+    "question": "पीजी प्लान बी भोजन अग्रिम प्रति सत्र २०२५-२६ या २०२६-२७?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Mess advance",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Mess advance",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_year",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 4,
+          "text": "पीजी"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Mess advance",
+          "start": 14,
+          "end": 25,
+          "text": "भोजन अग्रिम"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 32,
+          "end": 36,
+          "text": "सत्र"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 5,
+          "end": 13,
+          "text": "प्लान बी"
+        }
+      ],
+      "year": [
+        {
+          "value": "2025-26",
+          "start": 37,
+          "end": 44,
+          "text": "२०२५-२६"
+        },
+        {
+          "value": "2026-27",
+          "start": 48,
+          "end": 55,
+          "text": "२०२६-२७"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 13,
+    "case": "year conflict",
+    "language": "Hinglish",
+    "question": "PG Plan B ka mess agrim har sem 2025-26 ya 2026-27?",
+    "expected": {
+      "programme": "PG",
+      "fee_row": "Mess advance",
+      "column": "Plan B",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "PG",
+      "fee_row": "Mess advance",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_year",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "PG",
+          "start": 0,
+          "end": 2,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Mess advance",
+          "start": 13,
+          "end": 23,
+          "text": "mess agrim"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 28,
+          "end": 31,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 3,
+          "end": 9,
+          "text": "Plan B"
+        }
+      ],
+      "year": [
+        {
+          "value": "2025-26",
+          "start": 32,
+          "end": 39,
+          "text": "2025-26"
+        },
+        {
+          "value": "2026-27",
+          "start": 43,
+          "end": 50,
+          "text": "2026-27"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 14,
+    "case": "year",
+    "language": "English",
+    "question": "B.Tech Plan B annual tuition fee in 2026–27 (INR)?",
+    "expected": {
+      "programme": "B.Tech",
+      "fee_row": "Tuition fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": "2026-27"
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "B.Tech",
+      "fee_row": "Tuition fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": "2026-27"
+    },
+    "clarification_needed": false,
+    "context": {},
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "B.Tech",
+          "start": 0,
+          "end": 6,
+          "text": "B.Tech"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Tuition fee",
+          "start": 21,
+          "end": 32,
+          "text": "tuition fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 14,
+          "end": 20,
+          "text": "annual"
+        }
+      ],
+      "currency": [
+        {
+          "value": "INR",
+          "start": 45,
+          "end": 48,
+          "text": "INR"
+        }
+      ],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 7,
+          "end": 13,
+          "text": "Plan B"
+        }
+      ],
+      "year": [
+        {
+          "value": "2026-27",
+          "start": 36,
+          "end": 43,
+          "text": "2026–27"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 14,
+    "case": "year",
+    "language": "Hindi",
+    "question": "बीटेक योजना बी शिक्षण शुल्क प्रति वर्ष २०२६–२७ रुपये में?",
+    "expected": {
+      "programme": "B.Tech",
+      "fee_row": "Tuition fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": "2026-27"
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "B.Tech",
+      "fee_row": "Tuition fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": "2026-27"
+    },
+    "clarification_needed": false,
+    "context": {},
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "B.Tech",
+          "start": 0,
+          "end": 5,
+          "text": "बीटेक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Tuition fee",
+          "start": 15,
+          "end": 27,
+          "text": "शिक्षण शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 28,
+          "end": 38,
+          "text": "प्रति वर्ष"
+        }
+      ],
+      "currency": [
+        {
+          "value": "INR",
+          "start": 47,
+          "end": 52,
+          "text": "रुपये"
+        }
+      ],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 6,
+          "end": 14,
+          "text": "योजना बी"
+        }
+      ],
+      "year": [
+        {
+          "value": "2026-27",
+          "start": 39,
+          "end": 46,
+          "text": "२०२६–२७"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 14,
+    "case": "year",
+    "language": "Hinglish",
+    "question": "BTech Plan B 2026-27 tuition fees har saal rupaye mein?",
+    "expected": {
+      "programme": "B.Tech",
+      "fee_row": "Tuition fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": "2026-27"
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "B.Tech",
+      "fee_row": "Tuition fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": "2026-27"
+    },
+    "clarification_needed": false,
+    "context": {},
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "B.Tech",
+          "start": 0,
+          "end": 5,
+          "text": "BTech"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Tuition fee",
+          "start": 21,
+          "end": 33,
+          "text": "tuition fees"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 34,
+          "end": 42,
+          "text": "har saal"
+        }
+      ],
+      "currency": [
+        {
+          "value": "INR",
+          "start": 43,
+          "end": 49,
+          "text": "rupaye"
+        }
+      ],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 6,
+          "end": 12,
+          "text": "Plan B"
+        }
+      ],
+      "year": [
+        {
+          "value": "2026-27",
+          "start": 13,
+          "end": 20,
+          "text": "2026-27"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 15,
+    "case": "negation",
+    "language": "English",
+    "question": "Not seat rent for UG Plan C per semester.",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "negation"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 18,
+          "end": 20,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rent",
+          "start": 4,
+          "end": 13,
+          "text": "seat rent"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 32,
+          "end": 40,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 21,
+          "end": 27,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 15,
+    "case": "negation",
+    "language": "Hindi",
+    "question": "स्नातक प्लान सी प्रति सत्र सीट किराया नहीं।",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "negation"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 6,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rent",
+          "start": 27,
+          "end": 37,
+          "text": "सीट किराया"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 22,
+          "end": 26,
+          "text": "सत्र"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 7,
+          "end": 15,
+          "text": "प्लान सी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 15,
+    "case": "negation",
+    "language": "Hinglish",
+    "question": "UG ka seat rent nahi Plan C per sem",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Seat rent",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "negation"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Seat rent",
+          "start": 6,
+          "end": 15,
+          "text": "seat rent"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 32,
+          "end": 35,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 21,
+          "end": 27,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 16,
+    "case": "plans conflict",
+    "language": "English",
+    "question": "UG hostel fee each semester Plan A or Plan C?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "column": null,
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": null,
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_column",
+      "multiple_targets",
+      "multiple_plans"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 3,
+          "end": 13,
+          "text": "hostel fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 19,
+          "end": 27,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 28,
+          "end": 34,
+          "text": "Plan A"
+        },
+        {
+          "value": "Plan C",
+          "start": 38,
+          "end": 44,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 16,
+    "case": "plans conflict",
+    "language": "Hindi",
+    "question": "स्नातक छात्रावास शुल्क प्रति सत्र योजना ए या योजना सी?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "column": null,
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": null,
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_column",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 6,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 7,
+          "end": 22,
+          "text": "छात्रावास शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 29,
+          "end": 33,
+          "text": "सत्र"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 34,
+          "end": 41,
+          "text": "योजना ए"
+        },
+        {
+          "value": "Plan C",
+          "start": 45,
+          "end": 53,
+          "text": "योजना सी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 16,
+    "case": "plans conflict",
+    "language": "Hinglish",
+    "question": "UG hostel fees har sem Plan A ya Plan C?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "column": null,
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Hostel fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": null,
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_column",
+      "multiple_targets",
+      "multiple_plans"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 3,
+          "end": 14,
+          "text": "hostel fees"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 19,
+          "end": 22,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 23,
+          "end": 29,
+          "text": "Plan A"
+        },
+        {
+          "value": "Plan C",
+          "start": 33,
+          "end": 39,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 17,
+    "case": "programme conflict",
+    "language": "English",
+    "question": "UG or PG Plan B annual hostel fee?",
+    "expected": {
+      "programme": null,
+      "fee_row": "Hostel fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": null,
+      "fee_row": "Hostel fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_programme",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        },
+        {
+          "value": "PG",
+          "start": 6,
+          "end": 8,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 23,
+          "end": 33,
+          "text": "hostel fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 16,
+          "end": 22,
+          "text": "annual"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 9,
+          "end": 15,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 17,
+    "case": "programme conflict",
+    "language": "Hindi",
+    "question": "यूजी या पीजी योजना बी वार्षिक छात्रावास शुल्क?",
+    "expected": {
+      "programme": null,
+      "fee_row": "Hostel fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": null,
+      "fee_row": "Hostel fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_programme",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 4,
+          "text": "यूजी"
+        },
+        {
+          "value": "PG",
+          "start": 8,
+          "end": 12,
+          "text": "पीजी"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 30,
+          "end": 45,
+          "text": "छात्रावास शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 22,
+          "end": 29,
+          "text": "वार्षिक"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 13,
+          "end": 21,
+          "text": "योजना बी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 17,
+    "case": "programme conflict",
+    "language": "Hinglish",
+    "question": "UG ya PG Plan B hostel fees salana?",
+    "expected": {
+      "programme": null,
+      "fee_row": "Hostel fee",
+      "column": "Plan B",
+      "period": "year",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": null,
+      "fee_row": "Hostel fee",
+      "period": "year",
+      "currency": "INR",
+      "column": "Plan B",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [
+      "conflicting_programme",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        },
+        {
+          "value": "PG",
+          "start": 6,
+          "end": 8,
+          "text": "PG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Hostel fee",
+          "start": 16,
+          "end": 27,
+          "text": "hostel fees"
+        }
+      ],
+      "period": [
+        {
+          "value": "year",
+          "start": 28,
+          "end": 34,
+          "text": "salana"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan B",
+          "start": 9,
+          "end": 15,
+          "text": "Plan B"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 18,
+    "case": "currency conflict",
+    "language": "English",
+    "question": "UG Plan A security deposit per semester in ₹ or $?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Security deposit",
+      "column": "Plan A",
+      "period": "semester",
+      "currency": null,
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Security deposit",
+      "period": "semester",
+      "currency": null,
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {},
+    "issues": [
+      "conflicting_currency",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Security deposit",
+          "start": 10,
+          "end": 26,
+          "text": "security deposit"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 31,
+          "end": 39,
+          "text": "semester"
+        }
+      ],
+      "currency": [
+        {
+          "value": "INR",
+          "start": 43,
+          "end": 44,
+          "text": "₹"
+        },
+        {
+          "value": "USD",
+          "start": 48,
+          "end": 49,
+          "text": "$"
+        }
+      ],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 3,
+          "end": 9,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 18,
+    "case": "currency conflict",
+    "language": "Hindi",
+    "question": "स्नातक योजना ए सुरक्षा जमा प्रति सत्र ₹ या $?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Security deposit",
+      "column": "Plan A",
+      "period": "semester",
+      "currency": null,
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Security deposit",
+      "period": "semester",
+      "currency": null,
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {},
+    "issues": [
+      "conflicting_currency",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 6,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Security deposit",
+          "start": 15,
+          "end": 26,
+          "text": "सुरक्षा जमा"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 33,
+          "end": 37,
+          "text": "सत्र"
+        }
+      ],
+      "currency": [
+        {
+          "value": "INR",
+          "start": 38,
+          "end": 39,
+          "text": "₹"
+        },
+        {
+          "value": "USD",
+          "start": 43,
+          "end": 44,
+          "text": "$"
+        }
+      ],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 7,
+          "end": 14,
+          "text": "योजना ए"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 18,
+    "case": "currency conflict",
+    "language": "Hinglish",
+    "question": "UG Plan A ki suraksha jama har semester ₹ ya $?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Security deposit",
+      "column": "Plan A",
+      "period": "semester",
+      "currency": null,
+      "year": null
+    },
+    "expected_clarification": true,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Security deposit",
+      "period": "semester",
+      "currency": null,
+      "column": "Plan A",
+      "year": null
+    },
+    "clarification_needed": true,
+    "context": {},
+    "issues": [
+      "conflicting_currency",
+      "multiple_targets"
+    ],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 0,
+          "end": 2,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Security deposit",
+          "start": 13,
+          "end": 26,
+          "text": "suraksha jama"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 31,
+          "end": 39,
+          "text": "semester"
+        }
+      ],
+      "currency": [
+        {
+          "value": "INR",
+          "start": 40,
+          "end": 41,
+          "text": "₹"
+        },
+        {
+          "value": "USD",
+          "start": 45,
+          "end": 46,
+          "text": "$"
+        }
+      ],
+      "column": [
+        {
+          "value": "Plan A",
+          "start": 3,
+          "end": 9,
+          "text": "Plan A"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 19,
+    "case": "missing row on sample",
+    "language": "English",
+    "question": "How much is the internet fee per semester for UG Plan C?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Internet fee",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Internet fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 46,
+          "end": 48,
+          "text": "UG"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Internet fee",
+          "start": 16,
+          "end": 28,
+          "text": "internet fee"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 33,
+          "end": 41,
+          "text": "semester"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 49,
+          "end": 55,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 19,
+    "case": "missing row on sample",
+    "language": "Hindi",
+    "question": "योजना सी स्नातक का इंटरनेट शुल्क प्रति सेमेस्टर?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Internet fee",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Internet fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 9,
+          "end": 15,
+          "text": "स्नातक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Internet fee",
+          "start": 19,
+          "end": 32,
+          "text": "इंटरनेट शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 39,
+          "end": 47,
+          "text": "सेमेस्टर"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 0,
+          "end": 8,
+          "text": "योजना सी"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 19,
+    "case": "missing row on sample",
+    "language": "Hinglish",
+    "question": "Plan C mein snatak ka internet shulk har sem?",
+    "expected": {
+      "programme": "UG",
+      "fee_row": "Internet fee",
+      "column": "Plan C",
+      "period": "semester",
+      "currency": "INR",
+      "year": null
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "UG",
+      "fee_row": "Internet fee",
+      "period": "semester",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": null
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "UG",
+          "start": 12,
+          "end": 18,
+          "text": "snatak"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Internet fee",
+          "start": 22,
+          "end": 36,
+          "text": "internet shulk"
+        }
+      ],
+      "period": [
+        {
+          "value": "semester",
+          "start": 41,
+          "end": 44,
+          "text": "sem"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 0,
+          "end": 6,
+          "text": "Plan C"
+        }
+      ],
+      "year": []
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 20,
+    "case": "monthly",
+    "language": "English",
+    "question": "2025-26 Plan C monthly M.Tech residence charge?",
+    "expected": {
+      "programme": "M.Tech",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": "month",
+      "currency": "INR",
+      "year": "2025-26"
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "M.Tech",
+      "fee_row": "Residence charge",
+      "period": "month",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": "2025-26"
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "M.Tech",
+          "start": 23,
+          "end": 29,
+          "text": "M.Tech"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 30,
+          "end": 46,
+          "text": "residence charge"
+        }
+      ],
+      "period": [
+        {
+          "value": "month",
+          "start": 15,
+          "end": 22,
+          "text": "monthly"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 8,
+          "end": 14,
+          "text": "Plan C"
+        }
+      ],
+      "year": [
+        {
+          "value": "2025-26",
+          "start": 0,
+          "end": 7,
+          "text": "2025-26"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 20,
+    "case": "monthly",
+    "language": "Hindi",
+    "question": "२०२५-२६ में एमटेक प्लान सी का मासिक आवास शुल्क?",
+    "expected": {
+      "programme": "M.Tech",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": "month",
+      "currency": "INR",
+      "year": "2025-26"
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "M.Tech",
+      "fee_row": "Residence charge",
+      "period": "month",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": "2025-26"
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "M.Tech",
+          "start": 12,
+          "end": 17,
+          "text": "एमटेक"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 36,
+          "end": 46,
+          "text": "आवास शुल्क"
+        }
+      ],
+      "period": [
+        {
+          "value": "month",
+          "start": 30,
+          "end": 35,
+          "text": "मासिक"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 18,
+          "end": 26,
+          "text": "प्लान सी"
+        }
+      ],
+      "year": [
+        {
+          "value": "2025-26",
+          "start": 0,
+          "end": 7,
+          "text": "२०२५-२६"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  },
+  {
+    "group": 20,
+    "case": "monthly",
+    "language": "Hinglish",
+    "question": "MTech Plan C 2025-26 ka aavaas shulk har mahine?",
+    "expected": {
+      "programme": "M.Tech",
+      "fee_row": "Residence charge",
+      "column": "Plan C",
+      "period": "month",
+      "currency": "INR",
+      "year": "2025-26"
+    },
+    "expected_clarification": false,
+    "parsed": {
+      "programme": "M.Tech",
+      "fee_row": "Residence charge",
+      "period": "month",
+      "currency": "INR",
+      "column": "Plan C",
+      "year": "2025-26"
+    },
+    "clarification_needed": false,
+    "context": {
+      "currency": "INR"
+    },
+    "issues": [],
+    "spans": {
+      "programme": [
+        {
+          "value": "M.Tech",
+          "start": 0,
+          "end": 5,
+          "text": "MTech"
+        }
+      ],
+      "fee_row": [
+        {
+          "value": "Residence charge",
+          "start": 24,
+          "end": 36,
+          "text": "aavaas shulk"
+        }
+      ],
+      "period": [
+        {
+          "value": "month",
+          "start": 37,
+          "end": 47,
+          "text": "har mahine"
+        }
+      ],
+      "currency": [],
+      "column": [
+        {
+          "value": "Plan C",
+          "start": 6,
+          "end": 12,
+          "text": "Plan C"
+        }
+      ],
+      "year": [
+        {
+          "value": "2025-26",
+          "start": 13,
+          "end": 20,
+          "text": "2025-26"
+        }
+      ]
+    },
+    "mismatches": [],
+    "clarification_ok": true
+  }
+]
