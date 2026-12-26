@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from copy import deepcopy
@@ -27,6 +28,9 @@ CANDIDATE_NOTICE = POST + "candidate_dev/notice_checks.json"
 TWO_YEARS_PNG = POST + "candidate_dev/two-years.png"
 MULTI_SUMMARY = POST + "multilingual/summary.json"
 RERUN = POST + "phase4-rerun/differences.json"
+HOLDOUT = POST + "fresh_holdout_results.json"
+LOCK = POST + "fresh_holdout_prerun_lock.json"
+REPORT = POST + "fresh_holdout_report.md"
 TRACE = "release/phase4/traces.csv"
 FAULT = "release/phase4/injected-faults.json"
 ARMS = "artifacts/phase3/arm-metrics.csv"
@@ -72,6 +76,31 @@ def metrics():
         split: {arm: [int(data.get(k, 0)) for k in FIELDS] for arm, data in group.items()}
         for split, group in counts.items()
     }
+
+
+def holdout():
+    """Expose only aggregate outcomes and first failures from the locked public run."""
+    data = read(HOLDOUT)
+    lock = read(LOCK)
+    report = Path(REPORT).read_text(encoding="utf8")
+    assert data["verified_against_prerun_lock"] is True
+    assert data["input_sha256"] == lock["sha256"]["fresh-holdout-kaggle-input.zip"]
+    overall = {arm: group["overall"] for arm, group in data["arms"].items()}
+    reasons = {arm: {} for arm in ("Frozen S", "Candidate B", "Improved OCR")}
+    pattern = r"^\| `([A-Z_]+)` \| (\d+) \| (\d+) \| (\d+) \|$"
+    for code, *counts in re.findall(pattern, report, re.M):
+        for arm, count in zip(reasons, counts, strict=True):
+            if int(count):
+                reasons[arm][code] = int(count)
+    for arm, counts in reasons.items():
+        assert sum(counts.values()) == overall[arm]["review"]
+    return dict(
+        overall=overall,
+        reasons=reasons,
+        input_sha256=data["input_sha256"],
+        output_sha256=re.search(r"output ZIP SHA-256 = `([a-f0-9]{64})`", report)[1],
+        runtime=re.search(r"Total call time was (\d+m \d+s)", report)[1],
+    )
 
 
 def decide(item, policy):
@@ -180,6 +209,7 @@ def generate():
     notice_checks = read(CANDIDATE_NOTICE)
     multi = read(MULTI_SUMMARY)
     results = dict(
+        sprint_b=holdout(),
         tiles=tiles,
         metrics=metrics(),
         calls=rerun["calls"],

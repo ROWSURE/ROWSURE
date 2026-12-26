@@ -264,6 +264,21 @@ function limits() {
 
 function explore() {
   const {tiles, metrics, calls, paired_dev, multilingual} = results;
+  const run = results.sprint_b;
+  const percent = v => v == null ? "—" : (100 * v).toFixed(1) + "%";
+  for (const [arm, m] of Object.entries(run.overall)) {
+    const row = $("holdout-body").insertRow();
+    if (arm === "Frozen S") row.className = "shipped";
+    for (const value of [arm, m.right, m.wrong, m.review, m.abstain,
+                         percent(m.accepted_accuracy), percent(m.coverage)]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  $("holdout-run").textContent = "Dual Tesla T4 · FP16 · " + run.runtime +
+    " · Input lock " + run.input_sha256.slice(0, 8) + "… · Output " + run.output_sha256.slice(0, 8) + "…";
+  for (const [reason, count] of Object.entries(run.reasons["Frozen S"]).sort((a,b) => b[1] - a[1])) {
+    put($("holdout-reasons"), "li", count + " · " + reason);
+  }
   $("legend").textContent = ["ACCEPT", "REVIEW", "ABSTAIN"].map(s =>
     tiles.filter(t => t.status === s).length + " " + s).join("  ·  ");
   tiles.forEach((t, i) => {
@@ -283,7 +298,7 @@ function explore() {
   const total = group => group.S.reduce((a, b) => a + b);
   for (const [key, name] of Object.entries(names)) {
     const group = metrics[key];
-    const row = document.querySelector("#results tbody").insertRow();
+    const row = $("dataset-body").insertRow();
     for (const text of [name, total(group), ...["B0", "B1", "ask_twice", "S"].map(a => group[a].join(" / "))])
       row.insertCell().textContent = text;
   }
@@ -457,20 +472,26 @@ $("import-dec").onchange = async () => {
   }
 };
 
-function initOwn() {
+async function initOwn() {
   if (!LIVE_API_URL) return;
+  try {
+    const response = await fetch(LIVE_API_URL + "/health", {cache: "no-store"});
+    if (!response.ok) return;
+    const h = await response.json();
+    if (h.status !== "ok" || !h.enabled || !h.configured || !(h.remaining_calls > 0)) return;
+    $("live-meta").textContent = `Remaining judge calls: ${h.remaining_calls}/${h.max_calls}`;
+  } catch {
+    return;
+  }
   $("live-controls").hidden = false;
   $("own-badge").textContent = "Live Patram 1.5 API (post-freeze)";
   $("own-badge").className = "badge ACCEPT";
   $("privacy-note").textContent = "Privacy notice: Clicking Verify this page uploads only the selected PNG/JPG and question fields to the RowSure live proxy (no temp files retained).";
-  fetch(LIVE_API_URL + "/health").then(r => r.json()).then(h => {
-    $("live-meta").textContent = h.enabled ? `Remaining judge calls: ${h.remaining_calls}/${h.max_calls}` : "Live API disabled — use Kaggle notebook.";
-  }).catch(() => { $("live-meta").textContent = "Waking live service…"; });
 }
 
 let liveBusy = false;
 $("verify-live").onclick = async () => {
-  if (!LIVE_API_URL || liveBusy) return;
+  if (!LIVE_API_URL || $("live-controls").hidden || liveBusy) return;
   if (!ownState.file) {
     $("message").textContent = "Select a PNG or JPG (≤ 5 MB) first.";
     return;

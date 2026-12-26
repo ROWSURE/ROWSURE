@@ -18,6 +18,28 @@ Both common settings produced the same counts. Coverage counts all accepts, incl
 
 The repository scores correct accepts minus five times wrong accepts per 100 requests and prefers the simplest arm within two points of the best. S led with 43 correct accepts. U, I and F each had 42. Common mode was disabled on the tie.
 
+## Post-Freeze 10-Institution Fresh Holdout (Sprint B)
+
+**Frozen S (`freeze-v1-r2`, `allow_common=false`) remains the primary shipped reference.** It answered 3 of 90 requests correctly and sent 87 to review, including all 30 traps. The three accepts came from only two institutions. The 100% accuracy applies to those three answers alone.
+
+| Arm | Right / wrong / review / abstain | Accuracy among accepts | Coverage | Trap errors / 30 |
+|---|---|---:|---:|---:|
+| B0 | 51 / 16 / 23 / 0 | 76.1% | 74.4% | 16 |
+| B1 | 53 / 16 / 12 / 9 | 76.8% | 76.7% | 14 |
+| Ask twice | 50 / 13 / 27 / 0 | 79.4% | 70.0% | 13 |
+| Frozen O | 1 / 0 / 89 / 0 | 100.0% | 1.1% | 0 |
+| Improved OCR | 0 / 0 / 90 / 0 | — | 0.0% | 0 |
+| Frozen S | 3 / 0 / 87 / 0 | 100.0% | 3.3% | 0 |
+| Candidate B | 0 / 0 / 90 / 0 | — | 0.0% | 0 |
+
+Candidate B and Improved OCR each returned `NOTICE_NOT_CONFIRMED` on 90/90 requests. With no accepts, accuracy is undefined (—). Candidate B’s zero coverage is a negative generalization result. We did not promote it.
+
+Frozen S review reasons were 57 `TABLE_NOT_UNIQUE`, 16 `UNIT_OR_SCOPE`, 7 `NO_CANDIDATE`, 5 `READER_FAULT`, 1 `WRONG_ROLE` and 1 `VALUE_CONFLICT`.
+
+Sprint B graded normalized INR amounts on 60 answerable requests and counted any accepted trap as wrong. It did not grade source-cell coordinates. Labels for `fresh-04` through `fresh-06` remain provisional (`AI-audit-pending-human`). Predictions have been viewed, so later checks cannot establish pre-run human signoff.
+
+[Holdout report and replay provenance](release/post_freeze/fresh_holdout_report.md) · Dual Tesla T4 FP16 · 26m 43s · 180 calls · 5 B1 parse faults · input lock `cd920a05…` · output ZIP `0d795aac…`
+
 ## Evidence and scope
 
 The pilot uses seed 7301, generator-key recovery and the original 48 worker images. The original human lock was unavailable. Calibration covers 29 pages from 13 institutions after excluding NIT Durgapur (cal-24). Labels came from a single audited pass. The supplied records mark AI visual verification pending human signoff. Reader A and B are exports of that workflow. Use the adjudicated coordinates for scoring because the raw exports can include a serial-column offset. The licence draft records initial review status. The final ledger is configs/licences.csv.

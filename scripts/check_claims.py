@@ -14,13 +14,17 @@ from build_demo import (
     FIELDS,
     FIN,
     HERO,
+    HOLDOUT,
+    LOCK,
     NOTICE,
     POST,
+    REPORT,
     RERUN,
     TRACE,
     TRUST,
     digest,
     generate,
+    holdout,
     metrics,
     read,
     rows,
@@ -43,12 +47,77 @@ def check(ok, message):
         raise SystemExit("FAIL: " + message)
 
 
-def markdown(path):
+SPRINT = "Post-Freeze 10-Institution Fresh Holdout (Sprint B)"
+
+
+def markdown(path, sprint=False):
+    before, marker, after = Path(path).read_text(encoding="utf8").partition("## " + SPRINT)
+    check(marker, path + " missing Sprint B")
+    section = after.split("\n## ", 1)[0] if sprint else before
     return [
         [v.strip() for v in line.strip("|").split("|")]
-        for line in Path(path).read_text(encoding="utf8").splitlines()
+        for line in section.splitlines()
         if line.startswith("| ")
     ][1:]
+
+
+def sprint_claims(add):
+    run = holdout()
+    lock = read(LOCK)
+    dataset = "Sprint B"
+    table = []
+    counts = lock["counts"]
+    for field in ("institutions", "requests", "answerable", "traps"):
+        add(field, counts[field], LOCK, "counts." + field, dataset)
+    check(counts["requests"] == counts["answerable"] + counts["traps"] == 90, "Sprint B size")
+    check(len(run["overall"]) == 7, "Sprint B arms")
+    for arm, m in run["overall"].items():
+        key = f"arms.{arm}.overall."
+        n = counts["requests"]
+        accepts = m["right"] + m["wrong"]
+        check(sum(m[k] for k in FIELDS) == m["n"] == n, arm + " outcomes")
+        check(m["coverage"] == accepts / n, arm + " coverage")
+        accuracy = m["right"] / accepts if accepts else None
+        check(m["accepted_accuracy"] == accuracy, arm + " accuracy")
+        check(m["traps"] == counts["traps"] == 30, arm + " traps")
+        check(m["trap_catch_rate"] == (30 - m["trap_wrong_accepts"]) / 30, arm + " catch")
+        for k in (
+            *FIELDS,
+            "accepted_accuracy",
+            "coverage",
+            "trap_wrong_accepts",
+            "trap_catch_rate",
+        ):
+            add(arm + " " + k, "null" if m[k] is None else m[k], HOLDOUT, key + k, dataset)
+        table.append(
+            [
+                arm,
+                " / ".join(str(m[k]) for k in FIELDS),
+                f"{accuracy:.1%}" if accepts else "—",
+                f"{m['coverage']:.1%}",
+                str(m["trap_wrong_accepts"]),
+            ]
+        )
+    for arm, reasons in run["reasons"].items():
+        for code, n in reasons.items():
+            add(arm + " " + code, n, REPORT, "First reason/" + code + "/" + arm, dataset)
+    add("input SHA256", run["input_sha256"], HOLDOUT, "input_sha256", dataset)
+    add("output SHA256", run["output_sha256"], REPORT, "Kaggle output ZIP SHA-256", dataset)
+    add("runtime", run["runtime"], REPORT, "Total call time", dataset)
+    add("B1 parse faults", read(HOLDOUT)["reader_faults"], HOLDOUT, "reader_faults", dataset)
+    for path in ("README.md", "REPORT.md"):
+        check(markdown(path, sprint=True) == table, path + " Sprint B scorecard")
+        section = Path(path).read_text(encoding="utf8").split(SPRINT)[1].split("\n## ")[0]
+        for value in (
+            run["runtime"],
+            run["input_sha256"][:8],
+            run["output_sha256"][:8],
+            "AI-audit-pending-human",
+            "allow_common=false",
+        ):
+            check(value in section, path + " Sprint B " + value)
+        for code, n in run["reasons"]["Frozen S"].items():
+            check(f"{n} `{code}`" in section, path + " " + code)
 
 
 def ledger():
@@ -284,6 +353,7 @@ def ledger():
         "suite",
         "software-test",
     )
+    sprint_claims(add)
     return claims
 
 

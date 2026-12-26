@@ -7,7 +7,7 @@
 </head><body>
 <header><div class="wrap bar">
 <strong class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#126558" rx="10"/><path d="M9 12h22M9 19h11M9 26h8M22 24l4 4 7-10" stroke="white" stroke-width="3" fill="none"/></svg>RowSure</strong>
-<span class="tagline">Fee table verifier</span><span class="state">Pre-computed</span>
+<span class="tagline">Fee table verifier</span><span class="state">Frozen S · freeze-v1-r2</span>
 <a href="https://github.com/ROWSURE/ROWSURE">GitHub ↗</a></div>
 <nav class="wrap" aria-label="Demo screens"><a href="#story" aria-current="page">The story</a><a href="#try">Try to fool it</a><a href="#limit">Known limit</a><a href="#audit">Withdrawn wins</a><a href="#results">Results explorer</a><a href="#own">Your own page</a></nav></header>
 <main class="wrap">
@@ -41,14 +41,24 @@
 <article><div class="controls" id="presets"></div>
 <form id="custom"><label for="amount">Custom amount in INR</label><div class="bar"><input id="amount" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="Whole rupees" required><button class="primary">Check</button></div></form>
 <div aria-live="polite"><p id="proposal"></p><b id="response"></b><p id="explanation"></p><small id="runtime"></small></div></article></div></section>
-<section id="limit" hidden><p class="eyebrow">L1 · Known limit</p><h1>Three notice traps that fool frozen S</h1><p>The row and value match, but the notice is for a different group or year (code tests with injected reads, no Patram output).</p><div id="limits" class="pair"></div><p>Candidate B / RowSure+N (post-freeze) checks notice headings and rejects all 3 traps with REVIEW (NOTICE_NOT_CONFIRMED).</p></section>
+<section id="limit" hidden><p class="eyebrow">L1 · Known limit</p><h1>Three notice traps that fool frozen S</h1><p>The row and value match, but the notice is for a different group or year (code tests with injected reads, no Patram output).</p><div id="limits" class="pair"></div><p>Candidate B held all three examples for review. It also held every request on the fresh holdout, so Frozen S remains the shipped reference. <a href="#results">See Sprint B results</a></p></section>
 <section id="audit" hidden><p class="eyebrow">Withdrawn wins</p><h1>The border is gone. <em>The amount is still there.</em></h1>
 <div class="grid"><article><div class="sheet crop"><img id="disputed" alt="Cropped Plan C border with 64,623 still visible"></div></article>
 <article><h2>Why we withdrew the claim</h2><p>The sealed labels treated five clipped columns as unreadable. B1 gave an amount on each. S held all five for review.</p><p>On inspection, the numbers were still visible. Here you can read <strong>64,623</strong> even though the right border is clipped.</p><p>We preserved the sealed scores for reproducibility and withdrew the claim that S prevented five B1 errors.</p><a href="https://github.com/ROWSURE/ROWSURE/tree/main/release/phase4">Read the audit ↗</a></article></div></section>
-<section id="results" hidden><p class="eyebrow">Results explorer</p><h1>Every synthetic decision</h1>
+<section id="results" hidden><p class="eyebrow">Sprint B · Post-freeze fresh holdout · 10 institutions</p>
+<h1>3 correct answers. 87 requests for review.</h1>
+<p><strong>Frozen S (freeze-v1-r2)</strong> remains the shipped reference with <code>allow_common=false</code>. It caught 30/30 traps by review. Its 100% accepted accuracy covers just three answers across two institutions.</p>
+<p>90 requests · 60 answerable · 30 traps. We scored normalized INR amounts only. Source-cell coordinates were outside the score.</p>
+<div class="scroll"><table aria-label="Sprint B fresh holdout"><thead><tr><th>Arm</th><th>Right</th><th>Wrong</th><th>Review</th><th>Abstain</th><th>Accepted accuracy</th><th>Coverage</th></tr></thead><tbody id="holdout-body"></tbody></table></div>
+<p>Candidate B and Improved OCR each stopped at <code>NOTICE_NOT_CONFIRMED</code> on 90/90 requests. Accuracy is undefined without accepts (—). Candidate B’s zero coverage is a negative generalization result. We did not promote it.</p>
+<p><strong>Provisional labels</strong> · fresh-04 through fresh-06 carry <code>AI-audit-pending-human</code>. Predictions have been viewed.</p>
+<p id="holdout-run"></p>
+<details><summary>Why Frozen S sent 87 requests to review</summary><ul id="holdout-reasons"></ul>
+<a href="https://github.com/ROWSURE/ROWSURE/blob/main/release/post_freeze/fresh_holdout_report.md">Read the full holdout report ↗</a></details>
+<h2>Every synthetic decision</h2>
 <p id="legend"></p><div class="grid"><article><div id="tiles"></div><p>Each tile opens one Phase 4 page. The five disputed crop labels remain in these sealed counts.</p></article><article><b id="detail"></b><a id="original" target="_blank" rel="noopener"><img id="example" alt="Selected fictional page"></a><div id="reason"></div></article></div>
 <h2>Across datasets</h2><p>Right / wrong / review / abstain. Ask twice requires both Patram prompts to agree.</p>
-<div class="scroll"><table><thead><tr><th>Dataset</th><th>Requests</th><th>B0</th><th>B1</th><th>Ask twice</th><th>RowSure S</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Dataset</th><th>Requests</th><th>B0</th><th>B1</th><th>Ask twice</th><th>RowSure S</th></tr></thead><tbody id="dataset-body"></tbody></table></div>
 <p id="rates"></p><p>FinTabNetQA · 2 right / 1 wrong / 37 review. The verifier released 720,894 instead of $720,894. The scorer requires the currency symbol.</p>
 <h2>Post-freeze candidate &amp; multilingual parser</h2><p>Paired development comparison on 87 real notice requests and 20-group / 60-phrasing question parser check (post-freeze).</p>
 <div class="scroll"><table><thead><tr><th>Post-freeze system</th><th>Requests</th><th>Accept</th><th>Wrong</th><th>Review</th><th>Abstain</th></tr></thead><tbody id="postfreeze-body"></tbody></table></div>
@@ -74,11 +84,11 @@
 </article>
 <article>
 <div id="live-status" class="line"><span>Verification mode</span><b id="own-badge" class="badge REVIEW">Offline preview</b></div>
-<p id="privacy-note" class="question-box">Offline preview: Patram does not run inside this browser tab. Export a Request JSON for Kaggle or connect a live API URL.</p>
+<p id="privacy-note" class="question-box">Offline preview. Your image stays in this tab. Export a Request JSON and use the Kaggle notebook to run Patram.</p>
 <div id="live-controls" hidden><button type="button" id="verify-live" class="primary">Verify this page</button><small id="live-meta"></small></div>
 <div id="own-result" aria-live="polite"></div>
 <label for="ocr">OCR text · paste if automatic text detection is unavailable</label><textarea id="ocr" rows="4"></textarea><pre id="plain"></pre>
 <a class="primary" href="https://github.com/ROWSURE/ROWSURE/blob/main/kaggle/judge_demo.ipynb">Open live Patram notebook ↗</a>
 </article></div></section>
-</main><footer class="wrap bar"><b>RowSure</b><span>Frozen verifier · <a href="https://github.com/ROWSURE/ROWSURE/tree/718f17fd810229644d90fcd6902eec8453e6788c">718f17fd</a> · freeze-v1-r2</span></footer>
+</main><footer class="wrap bar"><b>RowSure</b><span>Shipped reference · Frozen S · <a href="https://github.com/ROWSURE/ROWSURE/tree/718f17fd810229644d90fcd6902eec8453e6788c">freeze-v1-r2</a> · allow_common=false</span></footer>
 </body></html>

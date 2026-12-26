@@ -274,8 +274,80 @@ B1 value,"64,623",release/phase4/traces.csv,eval-7-1-hard/B1/value,phase4,synthe
 currency omission,"720,894",release/post_freeze/fintabnetqa/README.md,DGX_2012_page_117.pdf1355_2,FinTabNetQA,post-freeze
 expected currency,"$720,894",release/post_freeze/fintabnetqa/README.md,DGX_2012_page_117.pdf1355_2,FinTabNetQA,post-freeze
 tests collected,226,pyproject.toml,pytest --collect-only -q / testpaths,suite,software-test
-numeric text SHA256,763ed3eb63134d012a3e67779b36c1076d3a27c71b4761f9e92e3b3ca01cfddd,README.md,ordered lines containing digits,publication,software-test
-numeric text SHA256,6a3dbd8cfdf6848a7c67ea5edf7ca02ddc4d6adf8eb53a506d6eac635ce94e94,REPORT.md,ordered lines containing digits,publication,software-test
-numeric text SHA256,afba63b431a7c516f93d578b6f4f0657ae2d6dabd5372249cadc8df5a9794db0,scripts/demo.html,ordered lines containing digits,publication,software-test
-numeric text SHA256,c9ceb4634d31f6014b9af7870929a26b209f59767626667abb6e8c9de6b75b84,site/app.js,ordered lines containing digits,publication,software-test
-numeric text SHA256,b424cb4b817bd16b0fd68529b2025255949fe23ee323e5897e3d1a6d68fb3d1e,site/index.html,ordered lines containing digits,publication,software-test
+institutions,10,release/post_freeze/fresh_holdout_prerun_lock.json,counts.institutions,Sprint B,post-freeze
+requests,90,release/post_freeze/fresh_holdout_prerun_lock.json,counts.requests,Sprint B,post-freeze
+answerable,60,release/post_freeze/fresh_holdout_prerun_lock.json,counts.answerable,Sprint B,post-freeze
+traps,30,release/post_freeze/fresh_holdout_prerun_lock.json,counts.traps,Sprint B,post-freeze
+B0 right,51,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.right,Sprint B,post-freeze
+B0 wrong,16,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.wrong,Sprint B,post-freeze
+B0 review,23,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.review,Sprint B,post-freeze
+B0 abstain,0,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.abstain,Sprint B,post-freeze
+B0 accepted_accuracy,0.7611940298507462,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.accepted_accuracy,Sprint B,post-freeze
+B0 coverage,0.7444444444444445,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.coverage,Sprint B,post-freeze
+B0 trap_wrong_accepts,16,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.trap_wrong_accepts,Sprint B,post-freeze
+B0 trap_catch_rate,0.4666666666666667,release/post_freeze/fresh_holdout_results.json,arms.B0.overall.trap_catch_rate,Sprint B,post-freeze
+B1 right,53,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.right,Sprint B,post-freeze
+B1 wrong,16,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.wrong,Sprint B,post-freeze
+B1 review,12,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.review,Sprint B,post-freeze
+B1 abstain,9,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.abstain,Sprint B,post-freeze
+B1 accepted_accuracy,0.7681159420289855,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.accepted_accuracy,Sprint B,post-freeze
+B1 coverage,0.7666666666666667,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.coverage,Sprint B,post-freeze
+B1 trap_wrong_accepts,14,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.trap_wrong_accepts,Sprint B,post-freeze
+B1 trap_catch_rate,0.5333333333333333,release/post_freeze/fresh_holdout_results.json,arms.B1.overall.trap_catch_rate,Sprint B,post-freeze
+Ask twice right,50,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.right,Sprint B,post-freeze
+Ask twice wrong,13,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.wrong,Sprint B,post-freeze
+Ask twice review,27,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.review,Sprint B,post-freeze
+Ask twice abstain,0,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.abstain,Sprint B,post-freeze
+Ask twice accepted_accuracy,0.7936507936507936,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.accepted_accuracy,Sprint B,post-freeze
+Ask twice coverage,0.7,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.coverage,Sprint B,post-freeze
+Ask twice trap_wrong_accepts,13,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.trap_wrong_accepts,Sprint B,post-freeze
+Ask twice trap_catch_rate,0.5666666666666667,release/post_freeze/fresh_holdout_results.json,arms.Ask twice.overall.trap_catch_rate,Sprint B,post-freeze
+Frozen O right,1,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.right,Sprint B,post-freeze
+Frozen O wrong,0,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.wrong,Sprint B,post-freeze
+Frozen O review,89,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.review,Sprint B,post-freeze
+Frozen O abstain,0,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.abstain,Sprint B,post-freeze
+Frozen O accepted_accuracy,1.0,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.accepted_accuracy,Sprint B,post-freeze
+Frozen O coverage,0.011111111111111112,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.coverage,Sprint B,post-freeze
+Frozen O trap_wrong_accepts,0,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.trap_wrong_accepts,Sprint B,post-freeze
+Frozen O trap_catch_rate,1.0,release/post_freeze/fresh_holdout_results.json,arms.Frozen O.overall.trap_catch_rate,Sprint B,post-freeze
+Improved OCR right,0,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.right,Sprint B,post-freeze
+Improved OCR wrong,0,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.wrong,Sprint B,post-freeze
+Improved OCR review,90,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.review,Sprint B,post-freeze
+Improved OCR abstain,0,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.abstain,Sprint B,post-freeze
+Improved OCR accepted_accuracy,null,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.accepted_accuracy,Sprint B,post-freeze
+Improved OCR coverage,0.0,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.coverage,Sprint B,post-freeze
+Improved OCR trap_wrong_accepts,0,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.trap_wrong_accepts,Sprint B,post-freeze
+Improved OCR trap_catch_rate,1.0,release/post_freeze/fresh_holdout_results.json,arms.Improved OCR.overall.trap_catch_rate,Sprint B,post-freeze
+Frozen S right,3,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.right,Sprint B,post-freeze
+Frozen S wrong,0,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.wrong,Sprint B,post-freeze
+Frozen S review,87,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.review,Sprint B,post-freeze
+Frozen S abstain,0,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.abstain,Sprint B,post-freeze
+Frozen S accepted_accuracy,1.0,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.accepted_accuracy,Sprint B,post-freeze
+Frozen S coverage,0.03333333333333333,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.coverage,Sprint B,post-freeze
+Frozen S trap_wrong_accepts,0,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.trap_wrong_accepts,Sprint B,post-freeze
+Frozen S trap_catch_rate,1.0,release/post_freeze/fresh_holdout_results.json,arms.Frozen S.overall.trap_catch_rate,Sprint B,post-freeze
+Candidate B right,0,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.right,Sprint B,post-freeze
+Candidate B wrong,0,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.wrong,Sprint B,post-freeze
+Candidate B review,90,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.review,Sprint B,post-freeze
+Candidate B abstain,0,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.abstain,Sprint B,post-freeze
+Candidate B accepted_accuracy,null,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.accepted_accuracy,Sprint B,post-freeze
+Candidate B coverage,0.0,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.coverage,Sprint B,post-freeze
+Candidate B trap_wrong_accepts,0,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.trap_wrong_accepts,Sprint B,post-freeze
+Candidate B trap_catch_rate,1.0,release/post_freeze/fresh_holdout_results.json,arms.Candidate B.overall.trap_catch_rate,Sprint B,post-freeze
+Frozen S NO_CANDIDATE,7,release/post_freeze/fresh_holdout_report.md,First reason/NO_CANDIDATE/Frozen S,Sprint B,post-freeze
+Frozen S READER_FAULT,5,release/post_freeze/fresh_holdout_report.md,First reason/READER_FAULT/Frozen S,Sprint B,post-freeze
+Frozen S TABLE_NOT_UNIQUE,57,release/post_freeze/fresh_holdout_report.md,First reason/TABLE_NOT_UNIQUE/Frozen S,Sprint B,post-freeze
+Frozen S UNIT_OR_SCOPE,16,release/post_freeze/fresh_holdout_report.md,First reason/UNIT_OR_SCOPE/Frozen S,Sprint B,post-freeze
+Frozen S VALUE_CONFLICT,1,release/post_freeze/fresh_holdout_report.md,First reason/VALUE_CONFLICT/Frozen S,Sprint B,post-freeze
+Frozen S WRONG_ROLE,1,release/post_freeze/fresh_holdout_report.md,First reason/WRONG_ROLE/Frozen S,Sprint B,post-freeze
+Candidate B NOTICE_NOT_CONFIRMED,90,release/post_freeze/fresh_holdout_report.md,First reason/NOTICE_NOT_CONFIRMED/Candidate B,Sprint B,post-freeze
+Improved OCR NOTICE_NOT_CONFIRMED,90,release/post_freeze/fresh_holdout_report.md,First reason/NOTICE_NOT_CONFIRMED/Improved OCR,Sprint B,post-freeze
+input SHA256,cd920a05d67567fbeccae0560e48d935cce849cec38b947d83941de02267678b,release/post_freeze/fresh_holdout_results.json,input_sha256,Sprint B,post-freeze
+output SHA256,0d795aac2f754f3c5ea3ae366fe189bd24a5e07069c4e4a3e8817273f3c620d1,release/post_freeze/fresh_holdout_report.md,Kaggle output ZIP SHA-256,Sprint B,post-freeze
+runtime,26m 43s,release/post_freeze/fresh_holdout_report.md,Total call time,Sprint B,post-freeze
+B1 parse faults,5,release/post_freeze/fresh_holdout_results.json,reader_faults,Sprint B,post-freeze
+numeric text SHA256,1b8297afafb0bd934418619c2bdd2c97ad6ad71215242866ec81d0f1fbb8e4ba,README.md,ordered lines containing digits,publication,software-test
+numeric text SHA256,c3ef139525e3efe05a73b5f01842ac0e62bce1cc1deb56434e67b4bebd820b47,REPORT.md,ordered lines containing digits,publication,software-test
+numeric text SHA256,5f1ff07f6d142ff69f757ff52e415a128b53f102dad2f0e75328f6362ce9f046,scripts/demo.html,ordered lines containing digits,publication,software-test
+numeric text SHA256,438ef3ba5d6c24b554c3cba68535f2ea7fdbc50897e281fbbc96ac5c8cd210f6,site/app.js,ordered lines containing digits,publication,software-test
+numeric text SHA256,82386b4c7f7fc62f3f783c8c7f8745d75aa9a5be081e99b14643706951e22135,site/index.html,ordered lines containing digits,publication,software-test
