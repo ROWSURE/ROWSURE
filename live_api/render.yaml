@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rowsure-live-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./live_api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: BHARATGEN_API_KEY
+        sync: false
+      - key: MAX_JUDGE_CALLS
+        value: "200"
+      - key: LIVE_API_ENABLED
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "https://rowsure.github.io"

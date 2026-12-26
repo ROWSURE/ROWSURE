@@ -273,9 +273,9 @@ B1 value,"53,954",release/phase4/traces.csv,eval-3-1-hard/B1/value,phase4,synthe
 B1 value,"64,623",release/phase4/traces.csv,eval-7-1-hard/B1/value,phase4,synthetic
 currency omission,"720,894",release/post_freeze/fintabnetqa/README.md,DGX_2012_page_117.pdf1355_2,FinTabNetQA,post-freeze
 expected currency,"$720,894",release/post_freeze/fintabnetqa/README.md,DGX_2012_page_117.pdf1355_2,FinTabNetQA,post-freeze
-tests collected,221,pyproject.toml,pytest --collect-only -q / testpaths,suite,software-test
-numeric text SHA256,557b9e5aac9621ec177e35f289e5cb4ec37250551697539a007e7264df86e7e7,README.md,ordered lines containing digits,publication,software-test
+tests collected,226,pyproject.toml,pytest --collect-only -q / testpaths,suite,software-test
+numeric text SHA256,763ed3eb63134d012a3e67779b36c1076d3a27c71b4761f9e92e3b3ca01cfddd,README.md,ordered lines containing digits,publication,software-test
 numeric text SHA256,6a3dbd8cfdf6848a7c67ea5edf7ca02ddc4d6adf8eb53a506d6eac635ce94e94,REPORT.md,ordered lines containing digits,publication,software-test
-numeric text SHA256,b8736911b5138ec9e8f4bfcab69588f3f6323349a818071e6fa065a66bc1087d,scripts/demo.html,ordered lines containing digits,publication,software-test
-numeric text SHA256,86321e8b3510aa9443bf2bc4a0a31750f3d8dcb4fb306e6937b772e1497e7475,site/app.js,ordered lines containing digits,publication,software-test
-numeric text SHA256,abecc55a100f259a3b5d7311939b207384e8b03b42d25d45ad841b514b2e966b,site/index.html,ordered lines containing digits,publication,software-test
+numeric text SHA256,afba63b431a7c516f93d578b6f4f0657ae2d6dabd5372249cadc8df5a9794db0,scripts/demo.html,ordered lines containing digits,publication,software-test
+numeric text SHA256,c9ceb4634d31f6014b9af7870929a26b209f59767626667abb6e8c9de6b75b84,site/app.js,ordered lines containing digits,publication,software-test
+numeric text SHA256,b424cb4b817bd16b0fd68529b2025255949fe23ee323e5897e3d1a6d68fb3d1e,site/index.html,ordered lines containing digits,publication,software-test

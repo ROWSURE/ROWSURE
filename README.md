@@ -40,7 +40,7 @@ Add `--split pilot` for the pilot or `--benchmark` to tally saved public benchma
 
 ## Versions and attribution
 
-The [freeze manifest](freeze.json) pins Patram 1.5-7B, dual Tesla T4 FP16 only, S and common mode off. BF16 parity was dropped. The benchmark, reproduction, trust analysis and optional notice veto were added after freezing. The local suite passed 221 tests. [Development report](REPORT.md) · [Architecture](release/figures/flow_architecture.png)
+The [freeze manifest](freeze.json) pins Patram 1.5-7B, dual Tesla T4 FP16 only, S and common mode off. BF16 parity was dropped. The benchmark, reproduction, trust analysis and optional notice veto were added after freezing. The local suite passed 226 tests. [Development report](REPORT.md) · [Architecture](release/figures/flow_architecture.png)
 
 Code is distributed under [Apache 2.0](LICENSE). Benchmark attribution and CC BY 4.0 terms appear in the [pre-run record](release/post_freeze/fintabnetqa/prerun.md). Model access is subject to its own terms. Institutional and benchmark images stay private.
 

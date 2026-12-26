@@ -22,6 +22,10 @@ POST = "release/post_freeze/"
 TRUST = POST + "trust_signals/summary.json"
 FIN = POST + "fintabnetqa/metrics.csv"
 NOTICE = POST + "notice_check/results.json"
+CANDIDATE_METRICS = POST + "candidate_dev/metrics.json"
+CANDIDATE_NOTICE = POST + "candidate_dev/notice_checks.json"
+TWO_YEARS_PNG = POST + "candidate_dev/two-years.png"
+MULTI_SUMMARY = POST + "multilingual/summary.json"
 RERUN = POST + "phase4-rerun/differences.json"
 TRACE = "release/phase4/traces.csv"
 FAULT = "release/phase4/injected-faults.json"
@@ -161,11 +165,28 @@ def generate():
         path = c["S"]["request_id"] + ".png"
         files["pages/" + path] = (Path(POST + "notice_check") / path).read_bytes()
         assert digest(files["pages/" + path]) == c["image_hash"]
+    files["pages/two-years.png"] = Path(TWO_YEARS_PNG).read_bytes()
     base, tamper = simulate(items["eval-1-1-clean"], policy)
     rerun = read(RERUN)["120"]
     assert not rerun["raw_text_changes"] and not rerun["decision_changes"]
+    cand_metrics = read(CANDIDATE_METRICS)
+    paired_dev = {
+        arm: {
+            k: cand_metrics["calibration"][arm][k]
+            for k in ("N", "A", "W", "R", "Z")
+        }
+        for arm in ("S", "B", "OCR2")
+    }
+    notice_checks = read(CANDIDATE_NOTICE)
+    multi = read(MULTI_SUMMARY)
     results = dict(
-        tiles=tiles, metrics=metrics(), calls=rerun["calls"], limits=read(NOTICE)["cases"]
+        tiles=tiles,
+        metrics=metrics(),
+        calls=rerun["calls"],
+        limits=read(NOTICE)["cases"],
+        notice_checks=notice_checks,
+        paired_dev=paired_dev,
+        multilingual=multi,
     )
     bundle = dict(cases=cases, results=results, tamper=tamper)
     for name, obj in dict(bundle, fixture=base, hashes=manifest).items():
