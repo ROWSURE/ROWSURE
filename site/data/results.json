@@ -1157,5 +1157,110 @@
         "sources": []
       }
     }
-  ]
+  ],
+  "notice_checks": {
+    "caption": {
+      "frozen_S": "ACCEPT",
+      "OCR2": "REVIEW",
+      "A": "REVIEW",
+      "B": "REVIEW",
+      "reason": "NOTICE_NOT_CONFIRMED"
+    },
+    "year": {
+      "frozen_S": "ACCEPT",
+      "OCR2": "REVIEW",
+      "A": "REVIEW",
+      "B": "REVIEW",
+      "reason": "NOTICE_NOT_CONFIRMED"
+    },
+    "two_years": {
+      "frozen_S": "ACCEPT",
+      "OCR2": "REVIEW",
+      "A": "REVIEW",
+      "B": "REVIEW",
+      "reason": "NOTICE_NOT_CONFIRMED"
+    },
+    "positive_control": {
+      "frozen_S": "ACCEPT",
+      "OCR2": "ACCEPT",
+      "A": "ACCEPT",
+      "B": "ACCEPT",
+      "reason": "ORIGINAL"
+    }
+  },
+  "paired_dev": {
+    "S": {
+      "N": 87,
+      "A": 8,
+      "W": 0,
+      "R": 79,
+      "Z": 0
+    },
+    "B": {
+      "N": 87,
+      "A": 10,
+      "W": 0,
+      "R": 77,
+      "Z": 0
+    },
+    "OCR2": {
+      "N": 87,
+      "A": 10,
+      "W": 0,
+      "R": 77,
+      "Z": 0
+    }
+  },
+  "multilingual": {
+    "version": "1.0",
+    "groups": 20,
+    "phrasings": 60,
+    "split": "development",
+    "scope": "Question parsing only. INR from page context. A named missing row remains a lookup.",
+    "sample": "release/replay/phase4/pages/eval-1-1-clean.png",
+    "languages": {
+      "English": {
+        "n": 20,
+        "exact": 20,
+        "field_match_rate": 1.0,
+        "clarification_correct": 20,
+        "clarification_accuracy": 1.0,
+        "required": 10,
+        "caught": 10,
+        "errors": []
+      },
+      "Hindi": {
+        "n": 20,
+        "exact": 20,
+        "field_match_rate": 1.0,
+        "clarification_correct": 20,
+        "clarification_accuracy": 1.0,
+        "required": 10,
+        "caught": 10,
+        "errors": []
+      },
+      "Hinglish": {
+        "n": 20,
+        "exact": 20,
+        "field_match_rate": 1.0,
+        "clarification_correct": 20,
+        "clarification_accuracy": 1.0,
+        "required": 10,
+        "caught": 10,
+        "errors": []
+      }
+    },
+    "shared_saved_example": {
+      "matched_languages": [
+        "English",
+        "Hindi",
+        "Hinglish"
+      ],
+      "saved_decision": "ACCEPT",
+      "source": "eval-1-1-clean/t1/r4/c3",
+      "value": "57,916",
+      "independent_image_reads": 1,
+      "new_model_calls": 0
+    }
+  }
 }
