@@ -1,0 +1,5567 @@
+[
+  {
+    "id": "0821d92fafb1598d7c12",
+    "answerable": true,
+    "local_seconds": 0.2828,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0821d92fafb1598d7c12/t1/r2/c10",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0821d92fafb1598d7c12/t1/r2/c10",
+        "box": [
+          1259,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0821d92fafb1598d7c12/t1/r2/c10",
+        "box": [
+          1259,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0821d92fafb1598d7c12/t1/r2/c10",
+        "box": [
+          1259,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "0c38a5e8d3454be1afd3",
+    "answerable": true,
+    "local_seconds": 0.3278,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0c38a5e8d3454be1afd3/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0c38a5e8d3454be1afd3/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0c38a5e8d3454be1afd3/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "0c38a5e8d3454be1afd3/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      }
+    }
+  },
+  {
+    "id": "13bc1463d3e4c15d1b80",
+    "answerable": true,
+    "local_seconds": 0.3645,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "HEADER_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "14c186048b7125bd2ec5",
+    "answerable": true,
+    "local_seconds": 0.3565,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "14c186048b7125bd2ec5/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "14c186048b7125bd2ec5/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "14c186048b7125bd2ec5/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "14c186048b7125bd2ec5/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "14c186048b7125bd2ec5/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      }
+    }
+  },
+  {
+    "id": "1b7bacda28684e52a2ac",
+    "answerable": true,
+    "local_seconds": 0.2187,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b7bacda28684e52a2ac/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b7bacda28684e52a2ac/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b7bacda28684e52a2ac/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b7bacda28684e52a2ac/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b7bacda28684e52a2ac/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      }
+    }
+  },
+  {
+    "id": "1b9b5a94f4c9e3de6c4b",
+    "answerable": true,
+    "local_seconds": 0.346,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b9b5a94f4c9e3de6c4b/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b9b5a94f4c9e3de6c4b/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b9b5a94f4c9e3de6c4b/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b9b5a94f4c9e3de6c4b/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "1b9b5a94f4c9e3de6c4b/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      }
+    }
+  },
+  {
+    "id": "301a1e3fb25a7e5a9f58",
+    "answerable": true,
+    "local_seconds": 0.1995,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "301a1e3fb25a7e5a9f58/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "301a1e3fb25a7e5a9f58/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "301a1e3fb25a7e5a9f58/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "301a1e3fb25a7e5a9f58/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "301a1e3fb25a7e5a9f58/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      }
+    }
+  },
+  {
+    "id": "308461176660c0a7ebf2",
+    "answerable": true,
+    "local_seconds": 0.1958,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "308461176660c0a7ebf2/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "308461176660c0a7ebf2/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "308461176660c0a7ebf2/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "308461176660c0a7ebf2/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "308461176660c0a7ebf2/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      }
+    }
+  },
+  {
+    "id": "3a793483ddb05064c46c",
+    "answerable": true,
+    "local_seconds": 0.3293,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "REVIEW",
+        "reason": "READER_FAULT",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "READER_FAULT",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "3dc10c326ae65e42446b",
+    "answerable": true,
+    "local_seconds": 0.2345,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "3dc10c326ae65e42446b/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "3dc10c326ae65e42446b/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "3dc10c326ae65e42446b/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "3dc10c326ae65e42446b/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "3dc10c326ae65e42446b/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      }
+    }
+  },
+  {
+    "id": "4677c3c698e7e9027ee2",
+    "answerable": true,
+    "local_seconds": 0.2221,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4677c3c698e7e9027ee2/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4677c3c698e7e9027ee2/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4677c3c698e7e9027ee2/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4677c3c698e7e9027ee2/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "4ab83c5fb25ab84ed7f8",
+    "answerable": true,
+    "local_seconds": 0.2519,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4ab83c5fb25ab84ed7f8/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4ab83c5fb25ab84ed7f8/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4ab83c5fb25ab84ed7f8/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "4ab83c5fb25ab84ed7f8/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      }
+    }
+  },
+  {
+    "id": "55a67731f2d06b1190a1",
+    "answerable": true,
+    "local_seconds": 0.3899,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "55a67731f2d06b1190a1/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "55a67731f2d06b1190a1/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "55a67731f2d06b1190a1/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "55a67731f2d06b1190a1/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "55a67731f2d06b1190a1/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      }
+    }
+  },
+  {
+    "id": "5e04bc2a77db9aa42838",
+    "answerable": false,
+    "local_seconds": 0.2196,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_AMBIGUOUS",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "614bbe1ac3cc8fcc7a91",
+    "answerable": false,
+    "local_seconds": 0.2187,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "42,508",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "WRONG_ROLE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "63684cf58a127ecb644a",
+    "answerable": true,
+    "local_seconds": 0.2115,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "63684cf58a127ecb644a/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "63684cf58a127ecb644a/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "63684cf58a127ecb644a/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "63684cf58a127ecb644a/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "63684cf58a127ecb644a/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      }
+    }
+  },
+  {
+    "id": "646227ecd2b9f0a6e7f0",
+    "answerable": true,
+    "local_seconds": 0.2437,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "646227ecd2b9f0a6e7f0/t1/r2/c6",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "646227ecd2b9f0a6e7f0/t1/r2/c6",
+        "box": [
+          1190,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "646227ecd2b9f0a6e7f0/t1/r2/c6",
+        "box": [
+          1190,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "646227ecd2b9f0a6e7f0/t1/r2/c6",
+        "box": [
+          1190,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "6b645a41e3d0b4f4d5a3",
+    "answerable": true,
+    "local_seconds": 0.33,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "HEADER_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "6f4cd808eb2123eaee50",
+    "answerable": true,
+    "local_seconds": 0.2626,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "6f4cd808eb2123eaee50/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "6f4cd808eb2123eaee50/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "6f4cd808eb2123eaee50/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "6f4cd808eb2123eaee50/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "6f4cd808eb2123eaee50/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      }
+    }
+  },
+  {
+    "id": "7bd454dca980d2351ebe",
+    "answerable": true,
+    "local_seconds": 0.2733,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7bd454dca980d2351ebe/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7bd454dca980d2351ebe/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7bd454dca980d2351ebe/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7bd454dca980d2351ebe/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      }
+    }
+  },
+  {
+    "id": "7d28d0bb6e5aab495ffe",
+    "answerable": true,
+    "local_seconds": 0.4742,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7d28d0bb6e5aab495ffe/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7d28d0bb6e5aab495ffe/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7d28d0bb6e5aab495ffe/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7d28d0bb6e5aab495ffe/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "7d28d0bb6e5aab495ffe/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      }
+    }
+  },
+  {
+    "id": "8312a5146dc36646c152",
+    "answerable": true,
+    "local_seconds": 0.1963,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "8312a5146dc36646c152/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "8312a5146dc36646c152/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "8312a5146dc36646c152/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "8312a5146dc36646c152/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "8312a5146dc36646c152/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      }
+    }
+  },
+  {
+    "id": "861bd9b5727f37d16070",
+    "answerable": false,
+    "local_seconds": 0.3285,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_AMBIGUOUS",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "8cfe63b3cff5fd91cdd6",
+    "answerable": true,
+    "local_seconds": 0.7919,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "8d79f07ddf92d8675a36",
+    "answerable": false,
+    "local_seconds": 0.3648,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "70,776",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "50,639",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_AMBIGUOUS",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "WRONG_ROLE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "8d8365d553ca0d69ded3",
+    "answerable": false,
+    "local_seconds": 0.379,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "51,804",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "23,840",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_AMBIGUOUS",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "WRONG_ROLE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "923d3684d67b9ca78e78",
+    "answerable": true,
+    "local_seconds": 0.2215,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "923d3684d67b9ca78e78/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "923d3684d67b9ca78e78/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "923d3684d67b9ca78e78/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "923d3684d67b9ca78e78/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "923d3684d67b9ca78e78/t1/r2/c4",
+        "box": [
+          1104,
+          234,
+          1363,
+          272
+        ]
+      }
+    }
+  },
+  {
+    "id": "9374dba32d53c92f05fc",
+    "answerable": true,
+    "local_seconds": 0.2484,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9374dba32d53c92f05fc/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9374dba32d53c92f05fc/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9374dba32d53c92f05fc/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9374dba32d53c92f05fc/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9374dba32d53c92f05fc/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      }
+    }
+  },
+  {
+    "id": "9bb18c301dca09803767",
+    "answerable": true,
+    "local_seconds": 0.2325,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9bb18c301dca09803767/t1/r2/c4",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9bb18c301dca09803767/t1/r2/c4",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9bb18c301dca09803767/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9bb18c301dca09803767/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9bb18c301dca09803767/t1/r2/c4",
+        "box": [
+          1104,
+          291,
+          1363,
+          338
+        ]
+      }
+    }
+  },
+  {
+    "id": "9d21cfb7fba27c4d217d",
+    "answerable": true,
+    "local_seconds": 0.2323,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9d21cfb7fba27c4d217d/t1/r2/c8",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9d21cfb7fba27c4d217d/t1/r2/c8",
+        "box": [
+          1234,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9d21cfb7fba27c4d217d/t1/r2/c8",
+        "box": [
+          1234,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "9d21cfb7fba27c4d217d/t1/r2/c8",
+        "box": [
+          1234,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "a295cc577dc25256d065",
+    "answerable": true,
+    "local_seconds": 0.2935,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "a295cc577dc25256d065/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "a295cc577dc25256d065/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "a295cc577dc25256d065/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "a295cc577dc25256d065/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "a295cc577dc25256d065/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      }
+    }
+  },
+  {
+    "id": "b322a4184915cc22584d",
+    "answerable": true,
+    "local_seconds": 0.1873,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "b322a4184915cc22584d/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "b322a4184915cc22584d/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "b322a4184915cc22584d/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "b322a4184915cc22584d/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "bc1345f0224b7888eac9",
+    "answerable": true,
+    "local_seconds": 0.2143,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bc1345f0224b7888eac9/t1/r2/c6",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bc1345f0224b7888eac9/t1/r2/c6",
+        "box": [
+          1190,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bc1345f0224b7888eac9/t1/r2/c6",
+        "box": [
+          1190,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bc1345f0224b7888eac9/t1/r2/c6",
+        "box": [
+          1190,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "bdf18ea6c938ecec5ba2",
+    "answerable": true,
+    "local_seconds": 0.2544,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bdf18ea6c938ecec5ba2/t1/r2/c8",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bdf18ea6c938ecec5ba2/t1/r2/c8",
+        "box": [
+          1234,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bdf18ea6c938ecec5ba2/t1/r2/c8",
+        "box": [
+          1234,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "bdf18ea6c938ecec5ba2/t1/r2/c8",
+        "box": [
+          1234,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "c6f919673ba76e0ff736",
+    "answerable": true,
+    "local_seconds": 0.3185,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c6f919673ba76e0ff736/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c6f919673ba76e0ff736/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c6f919673ba76e0ff736/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c6f919673ba76e0ff736/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c6f919673ba76e0ff736/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      }
+    }
+  },
+  {
+    "id": "c878f2803789abaab071",
+    "answerable": true,
+    "local_seconds": 0.1984,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c878f2803789abaab071/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c878f2803789abaab071/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c878f2803789abaab071/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "c878f2803789abaab071/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "d9b76e7674d73db4f45a",
+    "answerable": false,
+    "local_seconds": 0.2684,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "59,638",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "59,638",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "WRONG_ROLE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "59,638",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "d9edae77f91930e59a13",
+    "answerable": true,
+    "local_seconds": 0.2711,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "d9edae77f91930e59a13/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "d9edae77f91930e59a13/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "d9edae77f91930e59a13/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "d9edae77f91930e59a13/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      }
+    }
+  },
+  {
+    "id": "daf19a10a4e302b3aed3",
+    "answerable": true,
+    "local_seconds": 0.3285,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "daf19a10a4e302b3aed3/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "daf19a10a4e302b3aed3/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "daf19a10a4e302b3aed3/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "daf19a10a4e302b3aed3/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "daf19a10a4e302b3aed3/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      }
+    }
+  },
+  {
+    "id": "dbd812adcc7eb8a07ec3",
+    "answerable": true,
+    "local_seconds": 0.3213,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "HEADER_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "GEOMETRY",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "e755a0485435af2c59db",
+    "answerable": true,
+    "local_seconds": 0.2076,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e755a0485435af2c59db/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e755a0485435af2c59db/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e755a0485435af2c59db/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e755a0485435af2c59db/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "e7d12abdba706d445059",
+    "answerable": true,
+    "local_seconds": 0.34,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e7d12abdba706d445059/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e7d12abdba706d445059/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e7d12abdba706d445059/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e7d12abdba706d445059/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e7d12abdba706d445059/t2/r2/c2",
+        "box": [
+          845,
+          527,
+          1363,
+          565
+        ]
+      }
+    }
+  },
+  {
+    "id": "e9259da83cf923ac89c3",
+    "answerable": true,
+    "local_seconds": 0.3487,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e9259da83cf923ac89c3/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e9259da83cf923ac89c3/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e9259da83cf923ac89c3/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e9259da83cf923ac89c3/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "e9259da83cf923ac89c3/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      }
+    }
+  },
+  {
+    "id": "f03a605bb497c0866b72",
+    "answerable": false,
+    "local_seconds": 0.467,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  },
+  {
+    "id": "f2c059b358d56f7f1b3d",
+    "answerable": true,
+    "local_seconds": 0.3653,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "REVIEW",
+        "reason": "NO_CANDIDATE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "ACCEPT",
+        "reason": "OCR_ONLY",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f2c059b358d56f7f1b3d/t2/r2/c2",
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f2c059b358d56f7f1b3d/t2/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "REVIEW",
+        "reason": "DISAGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f2c059b358d56f7f1b3d/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f2c059b358d56f7f1b3d/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f2c059b358d56f7f1b3d/t2/r2/c2",
+        "box": [
+          845,
+          652,
+          1363,
+          699
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5525b2fc4f8458e580b",
+    "answerable": true,
+    "local_seconds": 0.1857,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f5525b2fc4f8458e580b/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f5525b2fc4f8458e580b/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f5525b2fc4f8458e580b/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f5525b2fc4f8458e580b/t1/r2/c2",
+        "box": [
+          845,
+          272,
+          1363,
+          310
+        ]
+      }
+    }
+  },
+  {
+    "id": "f91eac7e0e7f5b3bd490",
+    "answerable": true,
+    "local_seconds": 0.2382,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "ACCEPT",
+        "reason": "BOUND",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f91eac7e0e7f5b3bd490/t1/r2/c2",
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": true,
+        "source_ok": null,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f91eac7e0e7f5b3bd490/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "A": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f91eac7e0e7f5b3bd490/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      },
+      "B": {
+        "status": "ACCEPT",
+        "reason": "ORIGINAL",
+        "amount_ok": true,
+        "source_ok": true,
+        "correct": true,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": "f91eac7e0e7f5b3bd490/t1/r2/c2",
+        "box": [
+          845,
+          338,
+          1363,
+          385
+        ]
+      }
+    }
+  },
+  {
+    "id": "faec93bf78e34bdaa417",
+    "answerable": false,
+    "local_seconds": 0.2545,
+    "deskew_degrees": 0.0,
+    "nested": true,
+    "systems": {
+      "B0": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "57,501",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B1": {
+        "status": "ACCEPT",
+        "reason": "UNVERIFIED_CONTROL",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "57,501",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "O": {
+        "status": "REVIEW",
+        "reason": "OCR_SCOPE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "S": {
+        "status": "REVIEW",
+        "reason": "WRONG_ROLE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "ask_twice": {
+        "status": "ACCEPT",
+        "reason": "AGREE",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": true,
+        "wrong_prediction": "57,501",
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "OCR2": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "A": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      },
+      "B": {
+        "status": "REVIEW",
+        "reason": "NO_UNIQUE_PATH",
+        "amount_ok": false,
+        "source_ok": null,
+        "correct": false,
+        "wrong": false,
+        "wrong_prediction": null,
+        "false_absence": false,
+        "source": null,
+        "box": null
+      }
+    }
+  }
+]

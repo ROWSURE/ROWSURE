@@ -1,0 +1,30 @@
+{
+  "caption": {
+    "frozen_S": "ACCEPT",
+    "OCR2": "REVIEW",
+    "A": "REVIEW",
+    "B": "REVIEW",
+    "reason": "NOTICE_NOT_CONFIRMED"
+  },
+  "year": {
+    "frozen_S": "ACCEPT",
+    "OCR2": "REVIEW",
+    "A": "REVIEW",
+    "B": "REVIEW",
+    "reason": "NOTICE_NOT_CONFIRMED"
+  },
+  "two_years": {
+    "frozen_S": "ACCEPT",
+    "OCR2": "REVIEW",
+    "A": "REVIEW",
+    "B": "REVIEW",
+    "reason": "NOTICE_NOT_CONFIRMED"
+  },
+  "positive_control": {
+    "frozen_S": "ACCEPT",
+    "OCR2": "ACCEPT",
+    "A": "ACCEPT",
+    "B": "ACCEPT",
+    "reason": "ORIGINAL"
+  }
+}
