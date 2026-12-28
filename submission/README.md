@@ -12,6 +12,6 @@ Open the local server. The story works without scripts. Tamper mode downloads Py
 
 Review changes to evidence before using the claims checker's explicit `--write` option. The ledger includes numeric prose checksums to catch changes outside the result tables. Run pytest separately to verify the collected tests pass.
 
-After staging the intended files, run `python -B scripts/build_submission_zips.py`. The builder reads tracked files from the working tree, checks public images against the approved Step 2 inventory and writes both ZIPs under the ignored private submission_zips folder. The audit bundle reserves the first entry for the write-up when WRITEUP.pdf becomes available. No write-up is included at Step 3.
+After staging the intended files, run `python -B scripts/build_submission_zips.py`. The builder reads tracked files from the working tree, checks public images against the [approved inventory](public-images.sha256) and writes both ZIPs under the ignored private submission_zips folder. It includes [the write-up](../WRITEUP.pdf) as `WRITEUP.pdf` in the source archive and `00_WRITEUP.pdf` in the audit bundle.
 
 Enable GitHub Actions as the Pages source. A push to main publishes the checked static directory. The workflow also supports manual dispatch from main.
