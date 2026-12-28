@@ -17,3 +17,7 @@ docs/*.md
 docs/*.zip
 !docs/status/
 !docs/phase1.md
+!docs/README.md
+!docs/phase2.md
+!docs/reproduction.md
+!docs/kaggle.md

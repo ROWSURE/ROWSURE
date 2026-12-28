@@ -1,8 +1,25 @@
 # RowSure
 
-**Two readers, one address, or a person decides.** RowSure checks a printed fee against independent OCR and returns its page, table, row and column when the evidence agrees.
+**Two readers, one address, or a person decides.**
 
-![A fictional pilot lookup for Seat rent returns the amount for Seat rental. RowSure holds the answer.](release/figures/V1_hero.png)
+RowSure checks numeric answers in printed fee tables. BharatGen’s Patram proposes an amount. Independent OCR locates the printed row and column. The shipped verifier, **Frozen S**, returns the amount and its source only when the evidence agrees.
+
+[Try the demo](https://rowsure.github.io/ROWSURE/) · [Two-page write-up](WRITEUP.pdf) · [Results and methods](docs/README.md) · [Judge notebook](kaggle/judge_demo.ipynb) · [Reproduce](docs/reproduction.md)
+
+![Patram gives the Seat rental amount for a missing Seat rent row. RowSure sends the request to review.](release/figures/V1_hero.png)
+
+## Try a lookup
+
+In the demo, select **Accepted** to see the UG residence charge for Plan C. The page shows ₹57,916 per semester at table 1, row 4, column 3. Choose **Try to fool it** and change one digit. The verifier sends the disagreement to **REVIEW**. Select **Confirmed absent** to see **ABSTAIN** on a page where both readers confirm the requested row is missing.
+
+The browser uses saved examples. For a fresh Patram run, open the [Kaggle notebook](kaggle/judge_demo.ipynb). For a CPU replay, use Python 3.12 in a virtual environment and run
+
+```sh
+python -m pip install -r requirements-cpu.lock
+python -B scripts/reproduce.py --all
+```
+
+The replay checks 960 status and value pairs against saved Phase 4 traces. A match measures repeatability. See the [reproduction guide](docs/reproduction.md) for additional splits and tests.
 
 ## Results
 
@@ -16,10 +33,6 @@ Each cell shows **right / wrong / review / abstain**. B0 asks Patram directly. B
 | FinTabNetQA · post-freeze | 40 | 4 / 0 / 36 / 0 | 27 / 7 / 6 / 0 | 3 / 0 / 37 / 0 | 2 / 1 / 37 / 0 |
 
 **REVIEW is normal on real notices.** RowSure answered 8/87. On FinTabNetQA it released three answers and missed the currency symbol on one. The OCR-only arm releases zero on question-only inputs without a row label. [Benchmark protocol and results](release/post_freeze/fintabnetqa/README.md)
-
-[Interactive demo](https://rowsure.github.io/ROWSURE/)
-
-[Write-up](WRITEUP.pdf) (forthcoming)
 
 ## Post-Freeze 10-Institution Fresh Holdout (Sprint B)
 
@@ -43,26 +56,22 @@ Sprint B graded normalized INR amounts on 60 answerable requests and counted any
 
 [Holdout report and replay provenance](release/post_freeze/fresh_holdout_report.md) · Dual Tesla T4 FP16 · 26m 43s · 180 calls · 5 B1 parse faults · input lock `cd920a05…` · output ZIP `0d795aac…`
 
-## Reproduce on CPU
+## Post-freeze studies
 
-Use Python 3.12 and install `requirements-cpu.lock`. The default command verifies all eight arms on the public synthetic replay.
-
-```sh
-python -B scripts/reproduce.py
-```
-
-Add `--split pilot` for the pilot or `--benchmark` to tally saved public benchmark outcomes. The [20-page reproduction](release/post_freeze/phase4-rerun/README.md) uses previously opened pages. [Replay guide](release/replay/README.md) · [Publication figures](release/figures/) · [Development diagnostics](release/post_freeze/trust_signals/README.md)
+- [Five-prompt study](release/post_freeze/prompt_study/README.md). On 72 fictional requests, Frozen S with current JSON recovery and the injected Ideal B1 control released the same 48 correct answers and zero wrong answers. The injected control is separate from model inference.
+- [Notice checks](release/post_freeze/notice_ablation.md). The post-hoc analysis explains why Candidate B reviewed every fresh request. The shipped policy remains unchanged.
+- [Multilingual questions](release/post_freeze/multilingual/README.md). English, Hindi and Hinglish parsing matched 60/60 phrasings in 20 development groups. Hindi document OCR remains untested.
 
 ## What the evidence supports
 
 - **Wrong notice (L1).** A unique cell can match the requested labels and amount even when the page prints a different group or year. Two fictional code tests reproduced this with injected reader records and local OCR. [RowSure+N, post-freeze candidate](release/post_freeze/notice_check/README.md) held both. It can still miss a mismatch when both titles appear on one page.
 - **Withdrawn crop gain.** The five `eval-7-*-hard` pages retain readable amounts despite the missing border. We dispute the sealed labels and withdraw the apparent five-error advantage. S also held five correct small-print answers. OCR alone released the same 95 pages. [Phase 4 audit](release/phase4/README.md)
 - **Development history.** Our first pilot replay released 0 of 48. We then repaired the OCR matching, the verifier rules and the step that recovers Patram's answer from its own cells, and replayed the same saved Patram readings. The frozen version released 35 of 48, none wrong. The pilot is therefore development evidence only.
-- **Scope.** The supported target is English ruled fee tables. Real notices received a single audited pass with human signoff pending. The synthetic evaluation was self-sealed. Photographs, handwriting and Hindi remain untested. The fixture API routes unfamiliar uploads to review.
+- **Scope.** The supported target is English ruled fee tables. Real notices received a single audited pass with human signoff pending. The synthetic evaluation was self-sealed. Route prose, handwriting and math-heavy pages to review. Photographs and Hindi documents remain untested. The fixture API routes unfamiliar uploads to review.
 
 ## Versions and attribution
 
-The [freeze manifest](freeze.json) pins Patram 1.5-7B, dual Tesla T4 FP16 only, S and common mode off. BF16 parity was dropped. The benchmark, reproduction, trust analysis and optional notice veto were added after freezing. The local suite passed 226 tests. [Development report](REPORT.md) · [Architecture](release/figures/flow_architecture.png)
+The [freeze manifest](freeze.json) pins Patram 1.5-7B, dual Tesla T4 FP16 only, S and common mode off. BF16 parity was dropped. The benchmark, reproduction, trust analysis and optional notice veto were added after freezing. The default suite passed 226 tests. The candidate, multilingual and prompt-study suites passed another 52, for 278 in total. [Claims ledger](release/claims/06_CLAIMS.csv) · [Development report](REPORT.md) · [Architecture](release/figures/flow_architecture.png)
 
 Code is distributed under [Apache 2.0](LICENSE). Benchmark attribution and CC BY 4.0 terms appear in the [pre-run record](release/post_freeze/fintabnetqa/prerun.md). Model access is subject to its own terms. Institutional and benchmark images stay private.
 
